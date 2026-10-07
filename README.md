@@ -133,22 +133,6 @@ flowchart LR
     classDef tntStyle fill:#fff3e0,stroke:#f57c00,stroke-width:1.5px,color:#e65100
     classDef helpStyle fill:#f3e5f5,stroke:#8e24aa,stroke-width:1px,stroke-dasharray: 4 2,color:#4a148c
 ```
-
-### 1.2.3. Bảng phân tích và luận chứng các mối quan hệ Use Case
-
-| STT | Use Case nguồn | Quan hệ | Use Case đích | Luận cứ khoa học và điều kiện nghiệp vụ |
-|:---:|:---|:---:|:---|:---|
-| **1** | Các chức năng quản lý / tra cứu | `<<include>>` | `Đăng nhập & Phân quyền` | Kiểm soát truy cập (Access Control) bắt buộc; đảm bảo chỉ người dùng hợp lệ mới được truy xuất dữ liệu trong phân vùng của mình. |
-| **2** | `Lập hợp đồng thuê phòng` | `<<include>>` | `Kiểm tra phòng trống` | Ràng buộc toàn vẹn dữ liệu: một phòng chỉ được lập hợp đồng khi trường `trang_thai` là `'TRONG'`, ngăn ngừa trùng lặp người thuê. |
-| **3** | `Lập hợp đồng thuê phòng` | `<<include>>` | `Xác thực CCCD khách thuê` | Tuân thủ Luật Cư trú số 68/2020/QH14: thông tin người đại diện ký hợp đồng bắt buộc phải có số định danh CCCD 12 chữ số hợp lệ. |
-| **4** | `Thanh lý hợp đồng` | `<<include>>` | `Quyết toán cọc & công nợ` | Bắt buộc đối soát cấn trừ giữa tiền cọc ban đầu với tiền phòng, điện nước tồn đọng và phí bồi thường hư hỏng (nếu có) trước khi đóng hợp đồng. |
-| **5** | `Ghi nhận chỉ số điện / nước` | `<<include>>` | `Kiểm tra hợp lệ chỉ số mới >= cũ` | Ràng buộc kiểm định số học: công tơ điện và đồng hồ nước tăng tịnh tiến theo thời gian; hệ thống chặn lưu nếu chỉ số chốt mới nhỏ hơn chỉ số cũ. |
-| **6** | `Khởi tạo hóa đơn tháng` | `<<include>>` | `Tính toán điện, nước & dịch vụ` | Thuật toán bắt buộc tính tổng tiền: `Tổng = Tiền phòng + (Chỉ số mới - Chỉ số cũ) * Đơn giá + Tổng phí dịch vụ`. |
-| **7** | `Khởi tạo hóa đơn tháng` | `<<extend>>` | `Áp dụng giảm trừ / Phụ thu` | Điểm mở rộng: thực hiện khi quản lý chủ động chiết khấu giá phòng (khuyến mãi, hỗ trợ mùa dịch) hoặc cộng tiền phạt vi phạm nội quy. |
-| **8** | `Khởi tạo hóa đơn tháng` | `<<extend>>` | `Gửi thông báo hóa đơn tới khách` | Điểm mở rộng: kích hoạt sau khi hóa đơn được lập thành công và người quản lý bấm gửi thông báo cho khách trọ qua hệ thống. |
-| **9** | `Xem chi tiết hóa đơn` | `<<extend>>` | `Gửi khiếu nại sai lệch số liệu` | Điểm mở rộng: kích hoạt khi khách thuê đối chiếu hóa đơn và phát hiện sự sai lệch giữa số điện/nước trên ứng dụng so với thực tế công tơ. |
-| **10**| `Gửi yêu cầu báo hỏng/sửa chữa`| `<<extend>>` | `Đính kèm ảnh hiện trường` | Điểm mở rộng: khách thuê có thể tùy chọn chụp và đính kèm ảnh thiết bị hư hỏng để quản lý nắm rõ hiện trường trước khi điều phối thợ sửa. |
-
 ---
 
 ## 1.3. Các màn hình ứng dụng và sơ đồ liên kết các màn hình
