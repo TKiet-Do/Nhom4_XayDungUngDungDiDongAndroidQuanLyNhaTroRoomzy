@@ -16,7 +16,7 @@
 
 Mọi phân tích chi tiết về bài toán nghiệp vụ, ca sử dụng hệ thống, quy trình điều hướng và thiết kế cơ sở dữ liệu đã được biên soạn đầy đủ tại thư mục `Docs/`:
 
-* 📖 **[Báo cáo Chi tiết — Chương 1: Mô tả bài toán và Sơ đồ chức năng](Docs/Reported.md)**
+* 📖 **[Báo cáo Chi tiết — Chương 1: Mô tả bài toán và Sơ đồ chức năng](Docs/Report.md)**
   * **1.1. Mô tả bài toán:** Đặt vấn đề, tính cấp thiết và mục tiêu cụ thể đối với Quản lý, Người thuê và An toàn thông tin.
   * **1.2. Sơ đồ chức năng (Use Case Diagram):** Biểu đồ UML 2.5 phân định rõ 2 tác nhân và các mối quan hệ `<<include>>`, `<<extend>>`.
   * **1.3. Màn hình ứng dụng & Screen Flow Diagram:** Danh mục 19 màn hình chức năng và sơ đồ liên kết điều hướng trực quan.
@@ -66,8 +66,8 @@ Dự án được tổ chức theo kiến trúc phân tầng rõ ràng (**Layere
 Android_RoomRentalManagement/
 │
 ├── Docs/                                    # Thư mục lưu trữ tài liệu báo cáo & nghiên cứu
-│   ├── Reported_01.md                       # Báo cáo toàn văn Chương 1 (Bài toán, UseCase, Screen Flow, ERD)
-│   ├── Report_01.docx                       # Bản thảo tài liệu định dạng Word
+│   ├── Report.md                            # Báo cáo toàn văn Chương 1 (Bài toán, UseCase, Screen Flow, ERD)
+│   ├── Report.docx                          # Bản thảo tài liệu định dạng Word
 │   ├── LapTrinhDiDongTrenMoiTruongAndroid_LeVanHanh.md  # Giáo trình Android tham khảo
 │   └── Promt_TieuLuan.md                    # Tài liệu ghi chú yêu cầu và prompt đồ án
 │
@@ -291,4 +291,4 @@ res/
 
 ---
 
-> 📌 *Chi tiết đầy đủ về toàn bộ nội dung thuyết minh học thuật, ca sử dụng và đặc tả dữ liệu, vui lòng xem tại:* **[Docs/Reported.md](Docs/Reported.md)**
+> 📌 *Chi tiết đầy đủ về toàn bộ nội dung thuyết minh học thuật, ca sử dụng và đặc tả dữ liệu, vui lòng xem tại:* **[Docs/Report.md](Docs/Report.md)**
