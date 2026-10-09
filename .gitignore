@@ -15,6 +15,7 @@ local.properties
 *.ipr
 .vscode/
 
-# OS
+# OS & Office temp files
 .DS_Store
 Thumbs.db
+~$*
