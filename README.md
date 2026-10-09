@@ -16,7 +16,7 @@
 
 Mọi phân tích chi tiết về bài toán nghiệp vụ, ca sử dụng hệ thống, quy trình điều hướng và thiết kế cơ sở dữ liệu đã được biên soạn đầy đủ tại thư mục `Docs/`:
 
-* 📖 **[Báo cáo Chi tiết — Chương 1: Mô tả bài toán và Sơ đồ chức năng](Docs/Reported_01.md)**
+* 📖 **[Báo cáo Chi tiết — Chương 1: Mô tả bài toán và Sơ đồ chức năng](Docs/Reported.md)**
   * **1.1. Mô tả bài toán:** Đặt vấn đề, tính cấp thiết và mục tiêu cụ thể đối với Quản lý, Người thuê và An toàn thông tin.
   * **1.2. Sơ đồ chức năng (Use Case Diagram):** Biểu đồ UML 2.5 phân định rõ 2 tác nhân và các mối quan hệ `<<include>>`, `<<extend>>`.
   * **1.3. Màn hình ứng dụng & Screen Flow Diagram:** Danh mục 19 màn hình chức năng và sơ đồ liên kết điều hướng trực quan.
@@ -30,10 +30,28 @@ Mọi phân tích chi tiết về bài toán nghiệp vụ, ca sử dụng hệ 
 
 ```mermaid
 flowchart LR
-    subgraph Actors["Tác nhân chính của Roomzy"]
-        QL["🔑 Quản lý (Chủ trọ)<br>• Tự đăng ký & sở hữu dữ liệu<br>• Quản lý phòng & khách thuê<br>• Lập hợp đồng & chốt số điện nước<br>• Tự động tạo hóa đơn & theo dõi thu chi"]
-        NT["📱 Người thuê (Khách trọ)<br>• Đăng nhập tài khoản được cấp<br>• Tra cứu hợp đồng thuê phòng<br>• Xem chi tiết hóa đơn & lịch sử điện nước<br>• Gửi phản ánh sự cố kèm hình ảnh"]
-    end
+    NT["NGƯỜI THUÊ (Khách trọ)<br>• Đăng nhập tài khoản được cấp<br>• Tra cứu hợp đồng thuê phòng<br>• Kiểm tra chi tiết hóa đơn tháng<br>• Theo dõi chỉ số điện nước<br>• Gửi phản ánh sự cố kèm hình ảnh"]
+    
+    ROOMZY(("HỆ THỐNG<br>ROOMZY"))
+    
+    QL["QUẢN LÝ (Chủ nhà trọ)<br>• Tự chủ đăng ký tài khoản<br>• Quản lý phòng và hồ sơ khách<br>• Lập hợp đồng và chốt số điện nước<br>• Phát hành hóa đơn và theo dõi thu chi<br>• Tiếp nhận và xử lý báo hỏng"]
+
+    NT -->|1. Tra cứu hợp đồng và hóa đơn| ROOMZY
+    NT -->|2. Báo hỏng cơ sở vật chất| ROOMZY
+    
+    ROOMZY <--|3. Cấu hình phòng và hợp đồng| QL
+    ROOMZY <--|4. Chốt số điện nước và hóa đơn| QL
+    ROOMZY <--|5. Xác nhận thu tiền và sự cố| QL
+
+    NT <===>|Tương tác hai chiều số hóa và minh bạch| QL
+
+    classDef ntStyle fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100
+    classDef sysStyle fill:#e8eaf6,stroke:#3f51b5,stroke-width:2px,color:#1a237e
+    classDef qlStyle fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+
+    class NT ntStyle
+    class ROOMZY sysStyle
+    class QL qlStyle
 ```
 
 ---
@@ -273,4 +291,4 @@ res/
 
 ---
 
-> 📌 *Chi tiết đầy đủ về toàn bộ nội dung thuyết minh học thuật, ca sử dụng và đặc tả dữ liệu, vui lòng xem tại:* **[Docs/Reported_01.md](Docs/Reported_01.md)**
+> 📌 *Chi tiết đầy đủ về toàn bộ nội dung thuyết minh học thuật, ca sử dụng và đặc tả dữ liệu, vui lòng xem tại:* **[Docs/Reported.md](Docs/Reported.md)**
