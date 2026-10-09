@@ -39,11 +39,11 @@ flowchart LR
     NT -->|1. Tra cứu hợp đồng và hóa đơn| ROOMZY
     NT -->|2. Báo hỏng cơ sở vật chất| ROOMZY
     
-    ROOMZY <--|3. Cấu hình phòng và hợp đồng| QL
-    ROOMZY <--|4. Chốt số điện nước và hóa đơn| QL
-    ROOMZY <--|5. Xác nhận thu tiền và sự cố| QL
+    QL -->|3. Cấu hình phòng và hợp đồng| ROOMZY
+    QL -->|4. Chốt số điện nước và hóa đơn| ROOMZY
+    QL -->|5. Xác nhận thu tiền và sự cố| ROOMZY
 
-    NT <===>|Tương tác hai chiều số hóa và minh bạch| QL
+    NT <==>|Tương tác hai chiều số hóa và minh bạch| QL
 
     classDef ntStyle fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100
     classDef sysStyle fill:#e8eaf6,stroke:#3f51b5,stroke-width:2px,color:#1a237e
@@ -109,19 +109,19 @@ flowchart LR
     NguoiThue ---> UC_NT_GuiPhanHoi
 
     %% Tương tác Quản lý: từ PHẢI qua TRÁI
-    UC_DangNhap <--- QuanLy
-    UC_DangKy <--- QuanLy
-    UC_QuenMatKhau <--- QuanLy
-    UC_DoiMatKhau <--- QuanLy
-    UC_QL_Phong <--- QuanLy
-    UC_QL_Khach <--- QuanLy
-    UC_QL_HopDong <--- QuanLy
-    UC_ThanhLy_HD <--- QuanLy
-    UC_Ghi_ChiSo <--- QuanLy
-    UC_Lap_HoaDon <--- QuanLy
-    UC_XacNhan_TT <--- QuanLy
-    UC_XuLy_PhanHoi <--- QuanLy
-    UC_ThongKe <--- QuanLy
+    QuanLy ---> UC_DangNhap
+    QuanLy ---> UC_DangKy
+    QuanLy ---> UC_QuenMatKhau
+    QuanLy ---> UC_DoiMatKhau
+    QuanLy ---> UC_QL_Phong
+    QuanLy ---> UC_QL_Khach
+    QuanLy ---> UC_QL_HopDong
+    QuanLy ---> UC_ThanhLy_HD
+    QuanLy ---> UC_Ghi_ChiSo
+    QuanLy ---> UC_Lap_HoaDon
+    QuanLy ---> UC_XacNhan_TT
+    QuanLy ---> UC_XuLy_PhanHoi
+    QuanLy ---> UC_ThongKe
 
     %% Mối quan hệ <<include>>
     UC_DangKy -.->|"<<include>>"| UC_XacMinh_OTP
