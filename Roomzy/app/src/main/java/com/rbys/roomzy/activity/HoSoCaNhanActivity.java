@@ -7,7 +7,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -17,7 +17,7 @@ import com.rbys.roomzy.dao.TaiKhoanDAO;
 import com.rbys.roomzy.model.TaiKhoan;
 import com.rbys.roomzy.utils.SessionManager;
 
-public class HoSoCaNhanActivity extends AppCompatActivity {
+public class HoSoCaNhanActivity extends BaseActivity {
 
     private TextView tvAvatarInitial, tvUserFullName, tvUserRole;
     private TextInputEditText etFullName, etPhone;

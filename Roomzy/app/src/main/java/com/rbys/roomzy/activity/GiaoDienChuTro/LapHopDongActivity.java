@@ -1,4 +1,4 @@
-package com.rbys.roomzy.activity;
+package com.rbys.roomzy.activity.GiaoDienChuTro;
 
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -7,7 +7,7 @@ import android.widget.ImageButton;
 import android.widget.Spinner;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.rbys.roomzy.activity.BaseActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -28,7 +28,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-public class LapHopDongActivity extends AppCompatActivity {
+public class LapHopDongActivity extends BaseActivity {
 
     private ImageButton btnBack;
     private Spinner spRooms, spTenants, spCycle;

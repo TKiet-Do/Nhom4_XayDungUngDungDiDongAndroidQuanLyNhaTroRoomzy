@@ -1,11 +1,11 @@
-package com.rbys.roomzy.activity;
+package com.rbys.roomzy.activity.GiaoDienNguoiThue;
 
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.rbys.roomzy.activity.BaseActivity;
 
 import com.google.android.material.card.MaterialCardView;
 import com.rbys.roomzy.R;
@@ -17,7 +17,7 @@ import com.rbys.roomzy.utils.SessionManager;
 
 import java.text.DecimalFormat;
 
-public class NguoiThueHopDongActivity extends AppCompatActivity {
+public class NguoiThueHopDongActivity extends BaseActivity {
 
     private ImageButton btnBack;
     private MaterialCardView cardContract;

@@ -6,7 +6,7 @@ import android.text.TextUtils;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -20,7 +20,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.Random;
 
-public class QuenMatKhauActivity extends AppCompatActivity {
+public class QuenMatKhauActivity extends BaseActivity {
 
     private TextInputEditText etPhone;
     private TextInputLayout tilPhone;

@@ -1,4 +1,4 @@
-package com.rbys.roomzy.activity;
+package com.rbys.roomzy.activity.GiaoDienChuTro;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -8,7 +8,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
+import com.rbys.roomzy.activity.BaseActivity;
 import androidx.core.content.ContextCompat;
 
 import com.google.android.material.button.MaterialButton;
@@ -20,7 +20,7 @@ import com.rbys.roomzy.model.HoaDon;
 import java.text.DecimalFormat;
 import java.util.List;
 
-public class ChiTietHoaDonActivity extends AppCompatActivity {
+public class ChiTietHoaDonActivity extends BaseActivity {
 
     private ImageButton btnBack;
     private TextView tvRoomAndMonth, tvPaymentStatus, tvTenantName, tvPaymentDate;

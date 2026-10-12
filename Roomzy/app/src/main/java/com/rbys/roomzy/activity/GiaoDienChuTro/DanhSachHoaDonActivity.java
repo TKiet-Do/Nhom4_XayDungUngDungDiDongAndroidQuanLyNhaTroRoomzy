@@ -1,4 +1,4 @@
-package com.rbys.roomzy.activity;
+package com.rbys.roomzy.activity.GiaoDienChuTro;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.rbys.roomzy.activity.BaseActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,7 +21,7 @@ import com.rbys.roomzy.utils.SessionManager;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DanhSachHoaDonActivity extends AppCompatActivity {
+public class DanhSachHoaDonActivity extends BaseActivity {
 
     private RecyclerView rvInvoices;
     private TextView tvEmptyState;

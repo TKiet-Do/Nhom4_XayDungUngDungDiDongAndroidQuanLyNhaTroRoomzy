@@ -1,11 +1,12 @@
-package com.rbys.roomzy.activity;
+package com.rbys.roomzy.activity.GiaoDienChuTro;
+import com.rbys.roomzy.activity.HoSoCaNhanActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.rbys.roomzy.activity.BaseActivity;
 
 import com.google.android.material.card.MaterialCardView;
 import com.rbys.roomzy.R;
@@ -14,7 +15,7 @@ import com.rbys.roomzy.dao.PhanHoiDAO;
 import com.rbys.roomzy.dao.PhongTroDAO;
 import com.rbys.roomzy.utils.SessionManager;
 
-public class ManagerDashboardActivity extends AppCompatActivity {
+public class ManagerDashboardActivity extends BaseActivity {
 
     private TextView tvWelcomeManager, tvTotalRooms, tvRentedRooms, tvEmptyRooms;
     private TextView tvUnpaidInvoices, tvPendingFeedbacks;

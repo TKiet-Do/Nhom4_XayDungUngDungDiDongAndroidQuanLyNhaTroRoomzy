@@ -1,4 +1,4 @@
-package com.rbys.roomzy.activity;
+package com.rbys.roomzy.activity.GiaoDienChuTro;
 
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -8,7 +8,7 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.rbys.roomzy.activity.BaseActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -18,7 +18,7 @@ import com.rbys.roomzy.dao.PhongTroDAO;
 import com.rbys.roomzy.model.PhongTro;
 import com.rbys.roomzy.utils.SessionManager;
 
-public class ThemSuaPhongActivity extends AppCompatActivity {
+public class ThemSuaPhongActivity extends BaseActivity {
 
     private TextView tvTitle;
     private ImageButton btnBack;

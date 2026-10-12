@@ -1,4 +1,4 @@
-package com.rbys.roomzy.activity;
+package com.rbys.roomzy.activity.GiaoDienChuTro;
 
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -8,7 +8,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
+import com.rbys.roomzy.activity.BaseActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -17,7 +17,7 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.dao.KhachThueDAO;
 import com.rbys.roomzy.model.KhachThue;
 
-public class ThemSuaKhachThueActivity extends AppCompatActivity {
+public class ThemSuaKhachThueActivity extends BaseActivity {
 
     private TextView tvTitle;
     private ImageButton btnBack;

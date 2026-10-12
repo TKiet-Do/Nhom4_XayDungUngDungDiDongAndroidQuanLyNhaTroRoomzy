@@ -6,7 +6,7 @@ import android.text.TextUtils;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -15,8 +15,10 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.dao.TaiKhoanDAO;
 import com.rbys.roomzy.model.TaiKhoan;
 import com.rbys.roomzy.utils.SessionManager;
+import com.rbys.roomzy.activity.GiaoDienChuTro.ManagerDashboardActivity;
+import com.rbys.roomzy.activity.GiaoDienNguoiThue.NguoiThueTrangChuActivity;
 
-public class DangNhapActivity extends AppCompatActivity {
+public class DangNhapActivity extends BaseActivity {
 
     private TextInputEditText etUsername, etPassword;
     private TextInputLayout tilUsername, tilPassword;

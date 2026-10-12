@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -13,7 +13,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.rbys.roomzy.R;
 import com.rbys.roomzy.dao.TaiKhoanDAO;
 
-public class DatLaiMatKhauActivity extends AppCompatActivity {
+public class DatLaiMatKhauActivity extends BaseActivity {
 
     private TextInputEditText etNewPassword, etConfirmPassword;
     private TextInputLayout tilNewPassword, tilConfirmPassword;

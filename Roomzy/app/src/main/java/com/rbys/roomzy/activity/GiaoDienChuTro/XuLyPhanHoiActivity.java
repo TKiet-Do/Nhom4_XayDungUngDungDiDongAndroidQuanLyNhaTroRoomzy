@@ -1,4 +1,4 @@
-package com.rbys.roomzy.activity;
+package com.rbys.roomzy.activity.GiaoDienChuTro;
 
 import android.os.Bundle;
 import android.view.View;
@@ -7,7 +7,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
+import com.rbys.roomzy.activity.BaseActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,7 +21,7 @@ import com.rbys.roomzy.utils.SessionManager;
 import java.util.ArrayList;
 import java.util.List;
 
-public class XuLyPhanHoiActivity extends AppCompatActivity {
+public class XuLyPhanHoiActivity extends BaseActivity {
 
     private RecyclerView rvFeedbacks;
     private TextView tvEmptyState;

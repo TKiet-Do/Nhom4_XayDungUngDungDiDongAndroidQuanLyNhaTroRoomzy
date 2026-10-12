@@ -1,4 +1,7 @@
-package com.rbys.roomzy.activity;
+package com.rbys.roomzy.activity.GiaoDienNguoiThue;
+import com.rbys.roomzy.activity.HoSoCaNhanActivity;
+import com.rbys.roomzy.activity.GiaoDienChuTro.ChiTietHoaDonActivity;
+
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -6,7 +9,7 @@ import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.rbys.roomzy.activity.BaseActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
@@ -22,7 +25,7 @@ import com.rbys.roomzy.utils.SessionManager;
 import java.text.DecimalFormat;
 import java.util.List;
 
-public class NguoiThueTrangChuActivity extends AppCompatActivity {
+public class NguoiThueTrangChuActivity extends BaseActivity {
 
     private TextView tvWelcomeTenant, tvRoomInfo;
     private MaterialCardView cardLatestInvoice, cardMenuTenantContract, cardMenuTenantInvoices, cardMenuSendFeedback;

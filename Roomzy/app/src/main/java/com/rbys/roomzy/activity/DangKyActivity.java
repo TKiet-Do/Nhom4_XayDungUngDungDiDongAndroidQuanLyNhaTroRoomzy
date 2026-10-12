@@ -6,7 +6,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -15,7 +15,7 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.dao.TaiKhoanDAO;
 import com.rbys.roomzy.model.TaiKhoan;
 
-public class DangKyActivity extends AppCompatActivity {
+public class DangKyActivity extends BaseActivity {
 
     private TextInputEditText etFullName, etPhone, etUsername, etPassword, etConfirmPassword;
     private TextInputLayout tilFullName, tilPhone, tilUsername, tilPassword, tilConfirmPassword;

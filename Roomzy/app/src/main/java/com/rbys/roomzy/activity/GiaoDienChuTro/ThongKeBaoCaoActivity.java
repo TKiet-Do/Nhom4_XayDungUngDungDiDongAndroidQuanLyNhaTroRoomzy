@@ -1,11 +1,11 @@
-package com.rbys.roomzy.activity;
+package com.rbys.roomzy.activity.GiaoDienChuTro;
 
 import android.os.Bundle;
 import android.widget.ImageButton;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.rbys.roomzy.activity.BaseActivity;
 
 import com.rbys.roomzy.R;
 import com.rbys.roomzy.dao.HoaDonDAO;
@@ -16,7 +16,7 @@ import com.rbys.roomzy.utils.SessionManager;
 import java.text.DecimalFormat;
 import java.util.List;
 
-public class ThongKeBaoCaoActivity extends AppCompatActivity {
+public class ThongKeBaoCaoActivity extends BaseActivity {
 
     private ImageButton btnBack;
     private TextView tvCollectedRevenue, tvPendingRevenue, tvOccupancyRate, tvOccupancyDetail;
