@@ -1,24 +1,36 @@
 package com.rbys.roomzy;
 
+import android.content.Intent;
 import android.os.Bundle;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import com.rbys.roomzy.activity.DangNhapActivity;
+import com.rbys.roomzy.activity.ManagerDashboardActivity;
+import com.rbys.roomzy.activity.NguoiThueTrangChuActivity;
+import com.rbys.roomzy.database.DatabaseSeeder;
+import com.rbys.roomzy.utils.SessionManager;
 
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+        DatabaseSeeder.seedIfEmpty(this);
+
+        SessionManager sessionManager = new SessionManager(this);
+        Intent intent;
+        if (sessionManager.daDangNhap()) {
+            if (sessionManager.laQuanLy()) {
+                intent = new Intent(this, ManagerDashboardActivity.class);
+            } else {
+                intent = new Intent(this, NguoiThueTrangChuActivity.class);
+            }
+        } else {
+            intent = new Intent(this, DangNhapActivity.class);
+        }
+        startActivity(intent);
+        finish();
     }
 }

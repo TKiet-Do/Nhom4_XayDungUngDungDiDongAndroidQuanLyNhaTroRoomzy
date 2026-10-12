@@ -1,0 +1,151 @@
+package com.rbys.roomzy.activity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageButton;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.rbys.roomzy.R;
+import com.rbys.roomzy.adapter.HopDongAdapter;
+import com.rbys.roomzy.dao.HopDongDAO;
+import com.rbys.roomzy.model.HopDong;
+import com.rbys.roomzy.utils.SessionManager;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class DanhSachHopDongActivity extends AppCompatActivity {
+
+    private RecyclerView rvContracts;
+    private TextView tvEmptyState;
+    private ChipGroup chipGroupStatus;
+    private ImageButton btnBack, btnAddContract;
+    private FloatingActionButton fabAddContract;
+
+    private HopDongDAO hopDongDAO;
+    private SessionManager sessionManager;
+    private HopDongAdapter adapter;
+    private int managerId;
+    private int currentFilter = 0;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_danh_sach_hop_dong);
+
+        sessionManager = new SessionManager(this);
+        managerId = sessionManager.getUserId();
+        hopDongDAO = new HopDongDAO(this);
+
+        initViews();
+        setupRecyclerView();
+        setupListeners();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadContracts();
+    }
+
+    private void initViews() {
+        rvContracts = findViewById(R.id.rvContracts);
+        tvEmptyState = findViewById(R.id.tvEmptyState);
+        chipGroupStatus = findViewById(R.id.chipGroupStatus);
+        btnBack = findViewById(R.id.btnBack);
+        btnAddContract = findViewById(R.id.btnAddContract);
+        fabAddContract = findViewById(R.id.fabAddContract);
+    }
+
+    private void setupRecyclerView() {
+        rvContracts.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new HopDongAdapter(new ArrayList<>(), new HopDongAdapter.OnHopDongListener() {
+            @Override
+            public void onItemClick(HopDong hd) {}
+
+            @Override
+            public void onLiquidateClick(HopDong hd) {
+                confirmLiquidate(hd);
+            }
+        });
+        rvContracts.setAdapter(adapter);
+    }
+
+    private void setupListeners() {
+        btnBack.setOnClickListener(v -> finish());
+
+        View.OnClickListener goAdd = v -> {
+            Intent intent = new Intent(this, LapHopDongActivity.class);
+            startActivity(intent);
+        };
+        btnAddContract.setOnClickListener(goAdd);
+        fabAddContract.setOnClickListener(goAdd);
+
+        chipGroupStatus.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.contains(R.id.chipActive)) {
+                currentFilter = 1;
+            } else if (checkedIds.contains(R.id.chipExpiring)) {
+                currentFilter = 2;
+            } else if (checkedIds.contains(R.id.chipLiquidated)) {
+                currentFilter = 3;
+            } else {
+                currentFilter = 0;
+            }
+            loadContracts();
+        });
+    }
+
+    private void loadContracts() {
+        List<HopDong> list;
+        if (currentFilter == 2) {
+            list = hopDongDAO.layHopDongSapHetHan(managerId, 30);
+        } else {
+            List<HopDong> all = hopDongDAO.layTatCaTheoQuanLy(managerId);
+            list = new ArrayList<>();
+            for (HopDong hd : all) {
+                if (currentFilter == 1 && "HIEU_LUC".equals(hd.getTrangThai())) {
+                    list.add(hd);
+                } else if (currentFilter == 3 && "THANH_LY".equals(hd.getTrangThai())) {
+                    list.add(hd);
+                } else if (currentFilter == 0) {
+                    list.add(hd);
+                }
+            }
+        }
+
+        adapter.updateData(list);
+        if (list.isEmpty()) {
+            tvEmptyState.setVisibility(View.VISIBLE);
+            rvContracts.setVisibility(View.GONE);
+        } else {
+            tvEmptyState.setVisibility(View.GONE);
+            rvContracts.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void confirmLiquidate(HopDong hd) {
+        new AlertDialog.Builder(this)
+                .setTitle("Thanh lý hợp đồng")
+                .setMessage("Bạn có chắc chắn muốn thanh lý hợp đồng phòng " + hd.getTenPhong() + "? Phòng sẽ tự động chuyển về trạng thái 'TRỐNG'.")
+                .setPositiveButton("Thanh lý", (dialog, which) -> {
+                    boolean ok = hopDongDAO.thanhLy(hd.getId());
+                    if (ok) {
+                        Toast.makeText(this, "Đã thanh lý hợp đồng và cập nhật phòng về trạng thái Trống!", Toast.LENGTH_SHORT).show();
+                        loadContracts();
+                    } else {
+                        Toast.makeText(this, "Thanh lý hợp đồng thất bại!", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Hủy", null)
+                .show();
+    }
+}

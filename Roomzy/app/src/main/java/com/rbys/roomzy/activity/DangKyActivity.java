@@ -1,0 +1,142 @@
+package com.rbys.roomzy.activity;
+
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.widget.ImageButton;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+import com.rbys.roomzy.R;
+import com.rbys.roomzy.dao.TaiKhoanDAO;
+import com.rbys.roomzy.model.TaiKhoan;
+
+public class DangKyActivity extends AppCompatActivity {
+
+    private TextInputEditText etFullName, etPhone, etUsername, etPassword, etConfirmPassword;
+    private TextInputLayout tilFullName, tilPhone, tilUsername, tilPassword, tilConfirmPassword;
+    private MaterialButton btnRegister;
+    private ImageButton btnBack;
+    private TextView tvLogin;
+    private TaiKhoanDAO taiKhoanDAO;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_dang_ky);
+
+        taiKhoanDAO = new TaiKhoanDAO(this);
+
+        initViews();
+        setupListeners();
+    }
+
+    private void initViews() {
+        etFullName = findViewById(R.id.etFullName);
+        etPhone = findViewById(R.id.etPhone);
+        etUsername = findViewById(R.id.etUsername);
+        etPassword = findViewById(R.id.etPassword);
+        etConfirmPassword = findViewById(R.id.etConfirmPassword);
+
+        tilFullName = findViewById(R.id.tilFullName);
+        tilPhone = findViewById(R.id.tilPhone);
+        tilUsername = findViewById(R.id.tilUsername);
+        tilPassword = findViewById(R.id.tilPassword);
+        tilConfirmPassword = findViewById(R.id.tilConfirmPassword);
+
+        btnRegister = findViewById(R.id.btnRegister);
+        btnBack = findViewById(R.id.btnBack);
+        tvLogin = findViewById(R.id.tvLogin);
+    }
+
+    private void setupListeners() {
+        btnBack.setOnClickListener(v -> finish());
+        tvLogin.setOnClickListener(v -> finish());
+        btnRegister.setOnClickListener(v -> handleRegister());
+    }
+
+    private void handleRegister() {
+        String fullName = etFullName.getText() != null ? etFullName.getText().toString().trim() : "";
+        String phone = etPhone.getText() != null ? etPhone.getText().toString().trim() : "";
+        String username = etUsername.getText() != null ? etUsername.getText().toString().trim() : "";
+        String password = etPassword.getText() != null ? etPassword.getText().toString().trim() : "";
+        String confirmPassword = etConfirmPassword.getText() != null ? etConfirmPassword.getText().toString().trim() : "";
+
+        tilFullName.setError(null);
+        tilPhone.setError(null);
+        tilUsername.setError(null);
+        tilPassword.setError(null);
+        tilConfirmPassword.setError(null);
+
+        if (TextUtils.isEmpty(fullName)) {
+            tilFullName.setError("Vui lòng nhập họ và tên");
+            etFullName.requestFocus();
+            return;
+        }
+
+        if (TextUtils.isEmpty(phone) || !phone.matches("0\\d{9}")) {
+            tilPhone.setError("Số điện thoại không hợp lệ (gồm 10 số, bắt đầu bằng 0)");
+            etPhone.requestFocus();
+            return;
+        }
+
+        if (TextUtils.isEmpty(username) || username.length() < 4) {
+            tilUsername.setError("Tên đăng nhập phải có ít nhất 4 ký tự");
+            etUsername.requestFocus();
+            return;
+        }
+
+        if (taiKhoanDAO.kiemTraTonTai(username)) {
+            tilUsername.setError("Tên đăng nhập đã tồn tại trong hệ thống");
+            etUsername.requestFocus();
+            return;
+        }
+
+        if (taiKhoanDAO.kiemTraSoDienThoaiTonTai(phone)) {
+            tilPhone.setError("Số điện thoại này đã được đăng ký tài khoản");
+            etPhone.requestFocus();
+            return;
+        }
+
+        if (TextUtils.isEmpty(password) || password.length() < 8) {
+            tilPassword.setError("Mật khẩu phải có ít nhất 8 ký tự");
+            etPassword.requestFocus();
+            return;
+        }
+
+        if (!password.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).+$")) {
+            tilPassword.setError("Mật khẩu phải chứa ít nhất một chữ hoa, một chữ thường và một chữ số");
+            etPassword.requestFocus();
+            return;
+        }
+
+        if (!password.equals(confirmPassword)) {
+            tilConfirmPassword.setError("Mật khẩu xác nhận không khớp");
+            etConfirmPassword.requestFocus();
+            return;
+        }
+
+        TaiKhoan tk = new TaiKhoan();
+        tk.setHoTen(fullName);
+        tk.setSoDienThoai(phone);
+        tk.setTenDangNhap(username);
+        tk.setMatKhau(password);
+        tk.setVaiTro("QUANLY");
+
+        long result = taiKhoanDAO.dangKy(tk);
+        if (result > 0) {
+            Toast.makeText(this, "Đăng ký tài khoản Quản lý thành công! Vui lòng đăng nhập.", Toast.LENGTH_LONG).show();
+            finish();
+        } else if (result == -1) {
+            tilUsername.setError("Tên đăng nhập đã được sử dụng");
+        } else if (result == -2) {
+            tilPhone.setError("Số điện thoại đã được đăng ký");
+        } else {
+            Toast.makeText(this, "Đăng ký thất bại, vui lòng thử lại!", Toast.LENGTH_SHORT).show();
+        }
+    }
+}
