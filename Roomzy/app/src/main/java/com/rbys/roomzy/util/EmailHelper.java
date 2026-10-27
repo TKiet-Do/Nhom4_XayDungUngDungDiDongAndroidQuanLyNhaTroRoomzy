@@ -17,8 +17,8 @@ import android.os.Looper;
 
 public class EmailHelper {
 
-    public static String SENDER_EMAIL = "YOUR_EMAIL@gmail.com";
-    public static final String SENDER_APP_PASSWORD = "YOUR_APP_PASSWORD";
+    public static String SENDER_EMAIL = "2324802010254@student.tdmu.edu.vn";
+    public static final String SENDER_APP_PASSWORD = "oxczjxtywlfxflry";
 
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());

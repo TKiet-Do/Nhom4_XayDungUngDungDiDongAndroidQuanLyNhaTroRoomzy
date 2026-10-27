@@ -53,9 +53,9 @@ public class DatabaseSeeder {
             ContentValues admin2 = new ContentValues();
             admin2.put(DBHelper.FIELD_TAIKHOAN_TEN_DANG_NHAP, "chutro2");
             admin2.put(DBHelper.FIELD_TAIKHOAN_MAT_KHAU, passwordHash);
-            admin2.put(DBHelper.FIELD_TAIKHOAN_HO_TEN, "Huỳnh Đăng Khoa");
-            admin2.put(DBHelper.FIELD_TAIKHOAN_SO_DIEN_THOAI, "0901234568");
-            admin2.put(DBHelper.FIELD_TAIKHOAN_EMAIL, "chutro2@gmail.com");
+            admin2.put(DBHelper.FIELD_TAIKHOAN_HO_TEN, "Đỗ Tuấn Kiệt");
+            admin2.put(DBHelper.FIELD_TAIKHOAN_SO_DIEN_THOAI, "0819450339");
+            admin2.put(DBHelper.FIELD_TAIKHOAN_EMAIL, "kietdt3@gmail.com");
             admin2.put(DBHelper.FIELD_TAIKHOAN_VAI_TRO, "QUANLY");
             admin2.put(DBHelper.FIELD_TAIKHOAN_TRANG_THAI, "HOAT_DONG");
             db.insertWithOnConflict(DBHelper.TABLE_TAIKHOAN, null, admin2, SQLiteDatabase.CONFLICT_IGNORE);
@@ -137,7 +137,7 @@ public class DatabaseSeeder {
             tenantIds[45] = insertKhachThue(db, passwordHash, "khach46", "Trương Quang Chương", "0981543180", "079203010176", "Tiền Giang", "2002-09-09");
             tenantIds[46] = insertKhachThue(db, passwordHash, "khach47", "Hoàng Nhật Long", "0981555525", "079203010276", "Cần Thơ", "2003-04-20");
             tenantIds[47] = insertKhachThue(db, passwordHash, "khach48", "Nguyễn Hoàng Phúc", "0981567870", "079203030029", "Bến Tre", "2004-11-03");
-            tenantIds[48] = insertKhachThue(db, passwordHash, "khach49", "Trần Chí Cường", "0981580215", "079203030017", "Tây Ninh", "2005-06-14");
+            tenantIds[48] = insertKhachThue(db, passwordHash, "khach49", "Trần Chí Cường", "0981580215", "079203030049", "Tây Ninh", "2005-06-14");
             tenantIds[49] = insertKhachThue(db, passwordHash, "khach50", "Lương Văn Hồng", "0981592560", "079203010232", "Lâm Đồng", "2002-01-25");
             tenantIds[50] = insertKhachThue(db, passwordHash, "khach51", "Trần Thái Hòa", "0981604905", "079203010030", "Đắk Lắk", "2003-08-08");
             tenantIds[51] = insertKhachThue(db, passwordHash, "khach52", "Lê Thế Tuấn", "0981617250", "079203010392", "Bình Định", "2004-03-19");
