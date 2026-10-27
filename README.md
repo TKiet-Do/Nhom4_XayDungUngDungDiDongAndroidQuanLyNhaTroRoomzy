@@ -6,7 +6,7 @@
 [![Target SDK](https://img.shields.io/badge/Target%20SDK-37-informational?style=flat)]()
 [![Compile SDK](https://img.shields.io/badge/Compile%20SDK-37-informational?style=flat)]()
 [![UI](https://img.shields.io/badge/UI-Material%20Design%203-7F52FF?style=flat&logo=material-design&logoColor=white)](https://m3.material.io)
-[![Database](https://img.shields.io/badge/Database-SQLite%20(3NF)-003B57?style=flat&logo=sqlite&logoColor=white)](https://www.sqlite.org)
+[![Database](https://img.shields.io/badge/Database-SQLite%20(3NF%20--%20v4)-003B57?style=flat&logo=sqlite&logoColor=white)](https://www.sqlite.org)
 [![Build](https://img.shields.io/badge/Build-Gradle%209.8%20%7C%20AGP%209.4.1-02303A?style=flat&logo=gradle&logoColor=white)](https://gradle.org)
 
 > **Roomzy** là giải pháp số hóa toàn diện quy trình vận hành và quản lý nhà trọ độc lập trên nền tảng di động Android. Ứng dụng kết nối trực tiếp hai tác nhân cốt lõi: **Quản lý (Chủ nhà trọ)** và **Người thuê (Khách thuê phòng trọ)**, loại bỏ hoàn toàn sổ sách thủ công, minh bạch hóa số liệu tài chính và tối ưu hóa thời gian tương tác.
@@ -20,9 +20,10 @@ Mọi phân tích chi tiết về bài toán nghiệp vụ, ca sử dụng hệ 
 * 📖 **[Báo cáo Chi tiết — Chương 1: Mô tả bài toán và Sơ đồ chức năng](Docs/Report.md)**:
   * **1.1. Mô tả bài toán:** Đặt vấn đề, tính cấp thiết và mục tiêu cụ thể đối với Quản lý, Người thuê và An toàn thông tin.
   * **1.2. Sơ đồ chức năng (Use Case Diagram):** Biểu đồ UML 2.5 phân định rõ 2 tác nhân và các mối quan hệ `<<include>>`, `<<extend>>`.
-  * **1.3. Màn hình ứng dụng & Screen Flow Diagram:** Danh mục 19+ màn hình chức năng và sơ đồ liên kết điều hướng trực quan.
-  * **1.4. Cơ sở dữ liệu SQLite & Bảo mật:** Sơ đồ ERD chuẩn 3NF, đặc tả 8 bảng dữ liệu quan hệ, cơ chế băm mật khẩu BCrypt, phòng chống SQL Injection và phân quyền RBAC.
+  * **1.3. Màn hình ứng dụng & Screen Flow Diagram:** Danh mục 21 màn hình chức năng và sơ đồ liên kết điều hướng trực quan.
+  * **1.4. Cơ sở dữ liệu SQLite & Bảo mật:** Sơ đồ ERD chuẩn 3NF, đặc tả 8 bảng dữ liệu quan hệ, cơ chế băm mật khẩu BCrypt, phòng chống SQL Injection, phân quyền RBAC và bộ dữ liệu thử nghiệm từ Excel.
   * **1.5. Phân công vai trò & nhiệm vụ:** Bảng phân chia công việc chi tiết giữa các thành viên theo quy chuẩn đồ án.
+* 📊 **[Dữ liệu Nguồn Excel (source_data.xlsx)](Docs/source_data.xlsx):** Danh sách 59 sinh viên trong lớp học phần được dùng để nạp vào CSDL SQLite phục vụ kiểm thử ứng dụng.
 * 📋 **[Quy tắc Lập trình Dự án (Coding Rules)](Docs/CODING_RULES.md):** Bộ tiêu chuẩn mã nguồn, quy chuẩn bảo mật, xử lý lỗi và tính toàn vẹn của dự án.
 * 📊 **[Biểu đồ Use Case Diagram (Draw.io)](Docs/Roomzy_UseCase_1.drawio):** Tệp thiết kế biểu đồ ca sử dụng hệ thống mở trên diagrams.net / draw.io.
 * 📝 **[Bản thảo Báo cáo Chương 1 (Word)](Docs/Nhom4_Chuong1.docx):** Văn bản báo cáo đồ án định dạng `.docx`.
@@ -62,14 +63,21 @@ flowchart LR
 
 ## 🔑 Tài Khoản Thử Nghiệm Mẫu (Demo Accounts)
 
-Hệ thống tích hợp sẵn cơ chế tự động nạp dữ liệu mẫu ban đầu qua lớp `DatabaseSeeder.seedIfEmpty()`. Khi ứng dụng khởi chạy lần đầu tiên trên thiết bị, bạn có thể đăng nhập ngay bằng 2 tài khoản thử nghiệm sau:
+Hệ thống tích hợp sẵn cơ chế tự động nạp dữ liệu mẫu ban đầu qua lớp `DatabaseSeeder.seedIfEmpty()`. Dữ liệu được trích xuất trực tiếp từ tệp [Docs/source_data.xlsx](Docs/source_data.xlsx) (gồm 59 sinh viên trong lớp học phần). Bạn có thể đăng nhập ngay với mật khẩu mặc định **`Password123@`**:
 
 | Vai trò | Tên đăng nhập | Mật khẩu mặc định | Số điện thoại | Quyền hạn & Chức năng kiểm thử |
 |:---|:---|:---|:---|:---|
-| **Quản lý (Chủ trọ)** | `chutro1` | `Password123@` | `0901234567` | Toàn quyền quản lý phòng (P.101, P.102, P.201), hợp đồng, bảng giá dịch vụ điện nước, lập & thu hóa đơn tháng, duyệt báo hỏng và xem thống kê báo cáo. |
-| **Người thuê (Khách trọ)** | `khach1` | `Password123@` | `0987654321` | Xem thông tin phòng đang thuê (P.101), tra cứu hợp đồng thuê, xem hóa đơn tháng 2026-10 kèm biểu phí điện nước, gửi phản ánh sửa chữa cơ sở vật chất. |
+| **Quản lý (Chủ trọ 1)** | `chutro1` | `Password123@` | `0901234567` | Toàn quyền quản lý 20 phòng trọ 4 tầng, hợp đồng, bảng giá 6 dịch vụ, lập & thu hóa đơn tháng, duyệt báo hỏng và xem thống kê báo cáo. |
+| **Quản lý (Chủ trọ 2)** | `chutro2` | `Password123@` | `0901234568` | Tài khoản quản trị viên thứ 2 (Huỳnh Đăng Khoa) để kiểm thử tính năng cô lập dữ liệu nhiều chủ trọ. |
+| **Người thuê (Khách trọ mẫu)** | `khach1` | `Password123@` | `0987654321` | Xem thông tin phòng đang thuê (P.101), tra cứu hợp đồng thuê, xem hóa đơn tháng 09 và tháng 10/2026, gửi phản ánh sửa chữa cơ sở vật chất. |
+| **Người thuê (59 sinh viên)** | `khach2` $\rightarrow$ `khach60` | `Password123@` | `098xxxxxxx` | 59 tài khoản người thuê tương ứng với các bạn sinh viên trong danh sách lớp học phần (Cao Hoàng Anh Vũ, Phạm Minh Đức, Trần Duy Long, v.v.). |
 
-> 💡 **Khởi tạo dữ liệu tự động gồm:** 3 phòng trọ mẫu, 4 dịch vụ (Điện 3.500 đ/kWh, Nước 15.000 đ/m³, Wifi 50.000 đ/tháng, Rác 30.000 đ/tháng), 1 hợp đồng thuê hiệu lực, 1 hóa đơn tháng đang chờ thu và 1 phiếu báo hỏng kỹ thuật cần xử lý.
+> 💡 **Dữ liệu khởi tạo mẫu hoàn chỉnh bao gồm:**
+> - **20 phòng trọ (P.101 $\rightarrow$ P.405):** 13 phòng đang thuê (`DANG_THUE`), 5 phòng trống (`TRONG`), 2 phòng đang sửa chữa (`SUA_CHUA`).
+> - **6 loại dịch vụ tiện ích:** Điện sinh hoạt (3.500 đ/kWh), Nước máy (15.000 đ/m³), Wifi cáp quang (50.000 đ/phòng), Rác sinh hoạt (30.000 đ/phòng), Giữ xe máy (100.000 đ/xe), Phí quản lý (50.000 đ/phòng).
+> - **17 hợp đồng:** 13 hợp đồng đang có hiệu lực (`HIEU_LUC`) và 4 hợp đồng lịch sử đã thanh lý (`DA_THANH_LY`).
+> - **Hóa đơn & Bảng kê chi tiết:** Hóa đơn tháng 09/2026 (đã thu toàn bộ) và tháng 10/2026 (gồm cả hóa đơn đã thu và chưa thu) kèm chỉ số điện nước cũ/mới và chi tiết dịch vụ (`chitiethoadon`).
+> - **10 phản ánh sự cố kỹ thuật:** Đầy đủ 3 trạng thái `CHO_XU_LY` (Chờ xử lý), `DANG_SUA` (Đang sửa) và `HOAN_TAT` (Hoàn tất).
 
 ---
 
@@ -84,6 +92,7 @@ Android_RoomRentalManagement/
 │
 ├── Docs/                                    # Thư mục lưu trữ tài liệu báo cáo & nghiên cứu
 │   ├── Report.md                            # Báo cáo toàn văn Chương 1 (Bài toán, Use Case, Screen Flow, ERD)
+│   ├── source_data.xlsx                     # Dữ liệu nguồn Excel (danh sách sinh viên nạp vào SQLite)
 │   ├── Nhom4_Chuong1.docx                   # Bản thảo tài liệu đồ án định dạng Word
 │   ├── CODING_RULES.md                      # Quy tắc lập trình và tiêu chuẩn kỹ thuật
 │   ├── Roomzy_UseCase_1.drawio              # Sơ đồ Use Case thiết kế trên Draw.io
@@ -94,7 +103,7 @@ Android_RoomRentalManagement/
 │   ├── app/                                 # Module ứng dụng chính
 │   │   ├── src/
 │   │   │   ├── main/
-│   │   │   │   ├── AndroidManifest.xml      # Khai báo cấu hình ứng dụng, 20 Activity, Theme
+│   │   │   │   ├── AndroidManifest.xml      # Khai báo cấu hình ứng dụng, 21 Activity, Theme
 │   │   │   │   ├── java/com/rbys/roomzy/    # Toàn bộ mã nguồn Java của ứng dụng (49 lớp)
 │   │   │   │   └── res/                     # Tài nguyên giao diện (Layouts, Drawables, Values)
 │   │   │   ├── androidTest/                 # Kiểm thử tự động trên thiết bị (Espresso)
@@ -118,14 +127,14 @@ Android_RoomRentalManagement/
 
 ### 2. Chi tiết Gói Mã Nguồn Java (`Roomzy/app/src/main/java/com/rbys/roomzy/`)
 
-Mã nguồn ứng dụng bao gồm **49 lớp Java** được tổ chức theo cấu trúc phân gói (packages) rõ ràng, khoa học:
+Mã nguồn ứng dụng bao gồm **49 lớp Java** được tổ chức theo cấu trúc phân tầng (Package Modular Layout) rõ ràng, khoa học:
 
 ```
 com.rbys.roomzy/
 │
 ├── MainActivity.java                        # Entry point: Nạp dữ liệu mẫu ban đầu, kiểm tra Session điều hướng
 │
-├── model/                                   # CÁC LỚP THỰC THỂ DỮ LIỆU (POJO MODELS)
+├── model/                                   # CÁC LỚP THỰC THỂ DỮ LIỆU (8 POJO MODELS)
 │   ├── TaiKhoan.java                        # Model tài khoản người dùng và vai trò (QUANLY / NGUOITHUE)
 │   ├── PhongTro.java                        # Model thông tin phòng, giá thuê gốc, diện tích, sức chứa
 │   ├── KhachThue.java                       # Model thông tin cá nhân khách thuê, số CCCD, ngày sinh, quê quán
@@ -135,9 +144,9 @@ com.rbys.roomzy/
 │   ├── ChiTietHoaDon.java                   # Model từng dòng chi tiết dịch vụ cấu thành nên tổng hóa đơn
 │   └── PhanHoi.java                         # Model phiếu báo cáo sự cố kỹ thuật cơ sở vật chất
 │
-├── data/                                    # TẦNG DỮ LIỆU & NẠP SEED DATA (DATA LAYER)
-│   ├── DBHelper.java                        # Quản lý vòng đời SQLite (roomzy.db, v3, 8 bảng, bật foreign_keys)
-│   ├── DatabaseSeeder.java                  # Tự động nạp tài khoản mẫu, phòng trọ, dịch vụ, hóa đơn khi rỗng
+├── data/                                    # TẦNG DỮ LIỆU & NẠP SEED DATA (9 DATA CLASSES)
+│   ├── DBHelper.java                        # Quản lý vòng đời SQLite (roomzy.db, v4, 8 bảng, bật foreign_keys)
+│   ├── DatabaseSeeder.java                  # Tự động nạp 60 tài khoản, 20 phòng, hợp đồng, hóa đơn, sự cố
 │   ├── TaiKhoanDataSource.java              # Nghiệp vụ tài khoản: Đăng ký, đăng nhập (BCrypt), OTP, đổi mật khẩu
 │   ├── PhongTroDataSource.java              # Thao tác phòng trọ: CRUD, lọc phòng trống/đang thuê, thống kê số lượng
 │   ├── KhachThueDataSource.java             # Quản lý khách thuê: Thêm/sửa, kiểm tra trùng CCCD, tìm kiếm hồ sơ
@@ -146,17 +155,17 @@ com.rbys.roomzy/
 │   ├── HoaDonDataSource.java                # Hóa đơn & chi tiết: Tính tiền điện nước, lập hóa đơn, xác nhận thu tiền
 │   └── PhanHoiDataSource.java               # Phản hồi sự cố: Tiếp nhận báo hỏng, đổi trạng thái Đang/Đã xử lý
 │
-├── adapter/                                 # CÁC BỘ ADAPTER HIỂN THỊ RECYCLERVIEW
+├── adapter/                                 # CÁC BỘ ADAPTER HIỂN THỊ RECYCLERVIEW (5 ADAPTERS)
 │   ├── PhongTroAdapter.java                 # Adapter hiển thị danh sách thẻ phòng trọ kèm badge màu trạng thái
 │   ├── KhachThueAdapter.java                # Adapter hiển thị danh sách thẻ khách thuê kèm SĐT và CCCD
 │   ├── HopDongAdapter.java                  # Adapter hiển thị danh sách hợp đồng thuê nhà
 │   ├── HoaDonAdapter.java                   # Adapter hiển thị thẻ hóa đơn tháng kèm trạng thái thanh toán
 │   └── PhanHoiAdapter.java                  # Adapter hiển thị phiếu phản ánh sự cố kèm tiến độ xử lý
 │
-├── util/                                    # TIỆN ÍCH DÙNG CHUNG (UTILITIES)
+├── util/                                    # TIỆN ÍCH DÙNG CHUNG (1 UTILITY)
 │   └── SessionManager.java                  # Quản lý phiên làm việc bằng EncryptedSharedPreferences (AES-256)
 │
-└── ui/                                      # TẦNG GIAO DIỆN & ĐIỀU KHIỂN (UI LAYER)
+└── ui/                                      # TẦNG GIAO DIỆN & ĐIỀU KHIỂN (25 ACTIVITIES)
     ├── BaseActivity.java                    # Lớp Activity cơ sở: Tự động ẩn bàn phím ảo khi chạm ngoài EditText
     │
     ├── auth/                                # PHÂN HỆ XÁC THỰC & HỒ SƠ (7 ACTIVITIES)
@@ -238,12 +247,12 @@ res/
 │       └── item_phan_hoi.xml                # Layout thẻ phản ánh (tiêu đề, ngày gửi, trạng thái)
 │
 ├── drawable/                                # HÌNH NỀN VECTOR & CARD STYLING
-│   ├── bg_card_rounded.xml                  # Nền bo góc CardView với viền viền nhẹ
+│   ├── bg_card_rounded.xml                  # Nền bo góc CardView với viền nhẹ
 │   ├── bg_circle_primary.xml                # Nền tròn điểm nhấn màu thương hiệu
 │   ├── bg_gradient_primary.xml              # Nền chuyển sắc Gradient thanh tiêu đề AppBar
-│   ├── bg_status_blue.xml                   # Badge trạng thái màu xanh dương (Chờ xử lý)
-│   ├── bg_status_green.xml                  # Badge trạng thái màu xanh lá (Đang thuê / Đã thu / Đã xử lý)
-│   ├── bg_status_orange.xml                 # Badge trạng thái màu cam (Đang xử lý / Chưa thu)
+│   ├── bg_status_blue.xml                   # Badge trạng thái màu xanh dương (Chờ xử lý / Đang thuê)
+│   ├── bg_status_green.xml                  # Badge trạng thái màu xanh lá (Trống / Đã thu / Hoàn tất)
+│   ├── bg_status_orange.xml                 # Badge trạng thái màu cam (Sửa chữa / Chưa thu)
 │   └── bg_status_red.xml                    # Badge trạng thái màu đỏ (Hết hạn / Khẩn cấp)
 │
 └── values/                                  # TÀI NGUYÊN GIÁ TRỊ TẬP TRUNG
@@ -264,7 +273,7 @@ res/
 | **Giao diện (UI)** | **Material Design 3 (`1.14.0`)** | Cung cấp hệ thống Material Component chuẩn Google: `MaterialCardView`, `TextInputEditText`, `LinearProgressIndicator`, màu sắc hài hòa. |
 | **Bố cục màn hình** | **ConstraintLayout (`2.2.2`)** | Thiết kế giao diện phẳng, tối ưu hiệu năng render không lồng ghép View sâu, hỗ trợ responsive tốt. |
 | **Danh sách cuộn** | **RecyclerView + Custom Adapters** | Tái sử dụng ViewHolder mượt mà cho danh sách phòng, hợp đồng, hóa đơn và sự cố. |
-| **Cơ sở dữ liệu** | **SQLite nhúng (`SQLiteOpenHelper`)** | Thiết kế CSDL quan hệ chuẩn 3NF, lưu trữ cục bộ không phụ thuộc Internet, toàn vẹn dữ liệu với `PRAGMA foreign_keys=ON;`. |
+| **Cơ sở dữ liệu** | **SQLite nhúng (`SQLiteOpenHelper` v4)** | Thiết kế CSDL quan hệ chuẩn 3NF, lưu trữ cục bộ không phụ thuộc Internet, toàn vẹn dữ liệu với `PRAGMA foreign_keys=ON;`. |
 | **Bảo mật mật khẩu** | **BCrypt (`at.favre.lib:bcrypt:0.10.2`)** | Thuật toán băm một chiều mật khẩu an toàn với Salt tự sinh (work factor = 12), chống tấn công Rainbow Table. |
 | **Bảo mật phiên lưu trữ** | **AndroidX Security Crypto (`1.1.0-alpha06`)** | Quản lý phiên đăng nhập an toàn bằng `EncryptedSharedPreferences` bảo vệ bởi Android Keystore (AES-256). |
 | **Build System** | **Gradle 9.8 + AGP 9.4.1** | Hệ thống biên dịch hiện đại nhất với Kotlin DSL (`.gradle.kts`) và Gradle Version Catalog (`libs.versions.toml`). |
@@ -322,4 +331,3 @@ res/
 ---
 
 > 📌 *Chi tiết đầy đủ về toàn bộ nội dung thuyết minh học thuật, sơ đồ ca sử dụng và đặc tả dữ liệu, vui lòng xem tại:* **[Docs/Report.md](Docs/Report.md)**
-

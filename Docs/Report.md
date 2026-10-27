@@ -3,30 +3,30 @@
 ## 1.1. Mô tả bài toán
 
 ### 1.1.1. Đặt vấn đề và tính cấp thiết
-Tại các khu đô thị và khu vực tập trung nhiều khu công nghiệp, trường đại học lớn như Bình Dương và TP. Hồ Chí Minh, nhu cầu thuê nhà trọ, căn hộ mini và phòng dịch vụ của sinh viên và người lao động luôn ở mức rất cao. Quy mô các cơ sở kinh doanh dịch vụ lưu trú ngày càng mở rộng, từ các hộ gia đình kinh doanh vài phòng đơn lẻ đến những khu trọ tập trung có từ 20 đến hơn 50 phòng.
+Tại các khu đô thị và các địa phương tập trung nhiều trường đại học, khu chế xuất lớn như TP. Hồ Chí Minh và Bình Dương, nhu cầu thuê nhà trọ, căn hộ dịch vụ và phòng trọ lưu trú của sinh viên, người lao động luôn duy trì ở mức cao. Quy mô các cơ sở kinh doanh dịch vụ lưu trú ngày càng phát triển đa dạng, từ các dãy nhà trọ truyền thống đến những mô hình nhà chung cư mini có quy mô từ 15 đến hơn 40 phòng.
 
-Tuy nhiên, qua khảo sát thực tế tại các dãy trọ sinh viên và người lao động, phần lớn các chủ cơ sở hiện nay vẫn duy trì phương thức quản lý thủ công hoặc bán thủ công, bộc lộ nhiều điểm hạn chế:
-- Việc ghi chép hồ sơ người thuê bằng sổ tay hoặc các tệp bảng tính cá nhân tiềm ẩn nguy cơ thất lạc dữ liệu theo thời gian. Theo quy định pháp luật về cư trú, chủ cơ sở có trách nhiệm đăng ký và quản lý thông tin lưu trú của khách thuê; việc lưu trữ giấy tờ tùy thân như Căn cước công dân (CCCD) trên hồ sơ giấy vừa gây khó khăn khi đối soát nhân khẩu với cơ quan chức năng, vừa dễ làm phát sinh nguy cơ rò rỉ thông tin cá nhân của người thuê.
-- Cuối mỗi chu kỳ thanh toán, chủ trọ hoặc người quản lý phải trực tiếp đến từng phòng chốt chỉ số công tơ điện và đồng hồ nước, sau đó cộng dồn tiền phòng cùng các khoản phụ phí (tiền rác, dịch vụ vệ sinh, internet). Quy trình tính toán thủ công rất dễ xảy ra nhầm lẫn, không lưu trữ được dữ liệu đối chứng sản lượng tiêu thụ giữa các tháng, từ đó dễ làm phát sinh tranh chấp tài chính giữa chủ trọ và khách thuê.
-- Kênh trao đổi và phản ánh thông tin giữa hai bên còn nhiều bất cập. Khách thuê thường ở vị thế bị động, chỉ nhận được thông báo tổng số tiền phải nộp qua giấy báo hoặc tin nhắn ngắn mà không kiểm tra được chi tiết từng khoản thu. Đồng thời, khi cơ sở vật chất gặp sự cố (cháy bóng đèn, rò rỉ nước, hỏng thiết bị vệ sinh), khách thuê phải gọi điện hoặc nhắn tin trực tiếp; việc này khiến thông tin dễ bị trôi, chủ trọ chậm tiếp nhận và thiếu công cụ theo dõi tiến độ khắc phục.
-- Thiết bị di động thông minh chạy hệ điều hành Android hiện nay đã trở thành công cụ phổ biến hàng ngày của cả chủ nhà trọ lẫn người thuê. Do đó, nhu cầu xây dựng một ứng dụng di động gọn nhẹ, dễ sử dụng, hoạt động ổn định và xử lý dữ liệu trực tiếp trên thiết bị là giải pháp thiết thực nhằm giải quyết triệt để các tồn tại trên.
+Tuy nhiên, qua khảo sát thực tế tại các cơ sở cho thuê phòng trọ, phương thức quản lý vận hành hiện nay vẫn còn mang nặng tính thủ công hoặc bán thủ công, bộc lộ nhiều hạn chế đáng kể:
+- Việc quản lý hồ sơ nhân thân người thuê chủ yếu thực hiện qua sổ ghi chép hoặc bảng tính cá nhân rời rạc. Theo quy định pháp luật hiện hành về cư trú, chủ cơ sở có nghĩa vụ đăng ký và quản lý thông tin lưu trú của khách thuê; việc lưu trữ giấy tờ tùy thân như Căn cước công dân (CCCD) trên hồ sơ giấy vừa gây trở ngại khi đối soát nhân khẩu với cơ quan chức năng, vừa tiềm ẩn rủi ro lộ lọt dữ liệu cá nhân của người thuê.
+- Quy trình chốt chỉ số công tơ điện và đồng hồ nước định kỳ hàng tháng đòi hỏi chủ cơ sở hoặc người quản lý phải trực tiếp đến từng phòng ghi chép vào sổ tay, sau đó tính toán thủ công cùng các khoản chi phí cố định (tiền rác, dịch vụ vệ sinh, internet). Thao tác thủ công này rất dễ dẫn đến sai sót số liệu, thiếu cơ chế lưu trữ lịch sử tiêu thụ để đối chiếu giữa các chu kỳ, từ đó dễ làm phát sinh mâu thuẫn tài chính giữa chủ trọ và khách thuê.
+- Kênh giao tiếp và phản hồi thông tin giữa người thuê và bên quản lý còn thiếu tính hệ thống. Khách thuê thường ở vị thế bị động, chỉ nhận thông báo tổng số tiền thanh toán qua giấy báo hoặc tin nhắn ngắn mà không thể kiểm tra chi tiết các thành phần cấu thành giá. Đồng thời, khi cơ sở vật chất gặp sự cố kỹ thuật (hỏng khóa cửa, cháy bóng đèn, rò rỉ nước, thiết bị điện quá tải), việc phản ánh qua các kênh nhắn tin thông thường dễ bị trôi thông tin, khiến tiến độ xử lý bị chậm trễ và thiếu công cụ theo dõi trạng thái khắc phục.
+- Thiết bị di động thông minh chạy hệ điều hành Android hiện nay đã trở thành phương tiện phổ biến hàng ngày của cả chủ cơ sở lưu trú và khách thuê. Do đó, việc xây dựng một ứng dụng di động độc lập, hoạt động ổn định, giao diện trực quan và lưu trữ dữ liệu an toàn trên thiết bị là giải pháp cấp thiết nhằm chuẩn hóa toàn diện quy trình vận hành nhà trọ.
 
-Xuất phát từ thực tiễn đó, đề tài tập trung xây dựng ứng dụng di động **Roomzy** trên môi trường Android. Ứng dụng cung cấp giải pháp số hóa toàn diện quy trình vận hành nhà trọ, kết nối trực tiếp hai nhóm đối tượng cốt lõi: **Quản lý (Chủ nhà trọ / người trực tiếp vận hành cơ sở)** và **Người thuê (Khách thuê phòng trọ)**.
+Xuất phát từ yêu cầu thực tiễn đó, đề tài tập trung nghiên cứu và phát triển ứng dụng di động **Roomzy** trên môi trường Android. Ứng dụng cung cấp giải pháp số hóa quy trình quản lý nhà trọ, kết nối hai nhóm tác nhân cốt lõi: **Quản lý (Chủ nhà trọ / người trực tiếp vận hành cơ sở)** và **Người thuê (Khách thuê phòng trọ)**.
 
 ### 1.1.2. Mục tiêu của ứng dụng
-Đề tài hướng tới việc giải quyết các tồn tại trên thông qua các mục tiêu cụ thể:
-- **Đối với Quản lý (Chủ nhà trọ):** Tin học hóa toàn diện nghiệp vụ quản lý nhà trọ trực tiếp trên điện thoại Android; chủ động đăng ký tài khoản quản lý, quản lý thông tin danh mục phòng, lưu trữ hồ sơ pháp lý khách thuê, tạo lập hợp đồng thuê phòng, cấu hình biểu giá dịch vụ, ghi nhận chỉ số công tơ với cơ chế kiểm tra hợp lệ (chỉ số mới phải lớn hơn hoặc bằng chỉ số cũ), tự động tính tiền và lập hóa đơn hàng tháng, tiếp nhận và theo dõi tiến độ sửa chữa sự cố kỹ thuật.
-- **Đối với Người thuê:** Cung cấp ứng dụng tra cứu thông tin minh bạch; hỗ trợ tra cứu điều khoản hợp đồng thuê đã ký kết, theo dõi lịch sử tiêu thụ điện nước qua từng chu kỳ, kiểm tra bảng kê chi tiết từng khoản thu trên hóa đơn và gửi phiếu phản ánh sự cố kèm hình ảnh hiện trường tới người quản lý.
-- **Mục tiêu kỹ thuật và an toàn thông tin:** Hiện thực cơ chế xác thực người dùng hoàn chỉnh (đăng nhập, đăng ký, khôi phục mật khẩu bằng mã OTP, đổi mật khẩu); bảo mật thông tin nhạy cảm trên cơ sở dữ liệu SQLite cục bộ; áp dụng kỹ thuật băm mật khẩu một chiều BCrypt kết hợp chuỗi muối (Salt); phòng chống tấn công chèn mã SQL (SQL Injection); phân quyền truy cập nghiêm ngặt giữa hai vai trò và bảo vệ an toàn phiên làm việc của người dùng.
+Đề tài hướng tới việc giải quyết các bất cập nêu trên thông qua các mục tiêu cụ thể:
+- **Đối với Quản lý (Chủ nhà trọ):** Tin học hóa toàn bộ nghiệp vụ quản lý trực tiếp trên thiết bị Android; chủ động quản lý danh mục phòng trọ kèm trạng thái thời gian thực, lưu trữ hồ sơ pháp lý của khách thuê, thiết lập hợp đồng thuê phòng, cấu hình biểu giá dịch vụ, ghi nhận chỉ số công tơ điện nước với cơ chế ràng buộc logic (chỉ số mới bắt buộc lớn hơn hoặc bằng chỉ số cũ), tự động kết xuất hóa đơn hàng tháng, quản lý dòng tiền và theo dõi tiến độ xử lý sự cố cơ sở vật chất.
+- **Đối với Người thuê (Khách thuê phòng trọ):** Cung cấp phương tiện tra cứu dữ liệu minh bạch; cho phép tra cứu thông tin hợp đồng thuê phòng đã ký kết, theo dõi lịch sử và sản lượng tiêu thụ điện nước, kiểm tra chi tiết từng khoản phụ thu trên hóa đơn và gửi phiếu phản ánh sự cố kỹ thuật kèm hình ảnh hiện trường tới ban quản lý.
+- **Mục tiêu kỹ thuật và an toàn thông tin:** Hiện thực cơ chế xác thực người dùng hoàn chỉnh (đăng nhập, đăng ký tài khoản quản lý, khôi phục mật khẩu hai bước qua mã xác thực OTP, đổi mật khẩu); áp dụng thuật toán băm mật khẩu một chiều BCrypt kết hợp chuỗi muối (Salt); phòng chống tấn công chèn mã SQL (SQL Injection); phân quyền truy cập nghiêm ngặt dựa trên vai trò (RBAC) và cô lập dữ liệu theo từng tài khoản quản lý.
 
 ---
 
 ## 1.2. Sơ đồ chức năng (UseCase Diagram)
 
 ### 1.2.1. Xác định tác nhân hệ thống (Actors)
-Hệ thống xác định 2 tác nhân chính tham gia tương tác:
-1. **Quản lý (Chủ nhà trọ):** Người sở hữu hoặc trực tiếp vận hành cơ sở lưu trú, chủ động đăng ký tài khoản trên ứng dụng để quản lý danh mục phòng, thông tin khách thuê, hợp đồng, biểu giá dịch vụ, ghi nhận chỉ số công tơ, khởi tạo hóa đơn và theo dõi dòng tiền khu trọ.
-2. **Người thuê (Khách thuê phòng trọ):** Khách hàng cư trú tại phòng trọ, được cấp tài khoản để sử dụng ứng dụng tra cứu hợp đồng, theo dõi mức độ tiêu thụ điện nước, kiểm tra chi tiết hóa đơn và gửi phiếu yêu cầu hỗ trợ sửa chữa cơ sở vật chất.
+Hệ thống phân định rõ hai tác nhân chính tham gia tương tác:
+1. **Quản lý (Chủ nhà trọ):** Tác nhân đại diện cho bên cho thuê, sở hữu hoặc vận hành cơ sở lưu trú. Tác nhân này thực hiện đăng ký tài khoản quản lý, khởi tạo danh mục phòng trọ, tiếp nhận hồ sơ khách thuê, lập hợp đồng cho thuê, chốt số công tơ điện nước, phát hành hóa đơn hàng tháng, xác nhận thanh toán và điều phối xử lý phản ánh kỹ thuật.
+2. **Người thuê (Khách thuê phòng trọ):** Tác nhân đại diện cho khách hàng cư trú tại phòng trọ. Tác nhân này sử dụng tài khoản được cấp để đăng nhập vào ứng dụng, tra cứu các điều khoản hợp đồng thuê, theo dõi sản lượng điện nước tiêu thụ, kiểm tra chi tiết hóa đơn tháng và gửi phản ánh sự cố kèm hình ảnh hiện trường.
 
 ```mermaid
 flowchart LR
@@ -68,51 +68,51 @@ flowchart LR
     subgraph System["HỆ THỐNG QUẢN LÝ NHÀ TRỌ ROOMZY"]
         %% Use Cases Xác thực dùng chung (ở giữa)
         UC_DangNhap(["Đăng nhập hệ thống"]):::authStyle
-        UC_DangKy(["Đăng ký tài khoản"]):::authStyle
+        UC_DangKy(["Đăng ký tài khoản quản lý"]):::authStyle
         UC_QuenMatKhau(["Quên mật khẩu"]):::authStyle
         UC_XacMinh_OTP(["Xác minh mã OTP"]):::helpStyle
+        UC_DatLaiMatKhau(["Đặt lại mật khẩu"]):::helpStyle
         UC_DoiMatKhau(["Đổi mật khẩu"]):::authStyle
+        UC_HoSo(["Quản lý hồ sơ cá nhân"]):::authStyle
 
-        %% Use Cases của Người thuê (bố trí lệch trái)
+        %% Use Cases của Người thuê (bên trái)
         UC_NT_XemHD(["Tra cứu hợp đồng"]):::tntStyle
         UC_NT_XemHDon(["Xem chi tiết hóa đơn"]):::tntStyle
-        UC_NT_KhieuNai(["Gửi khiếu nại số liệu"]):::helpStyle
-        UC_NT_TheoDoi(["Theo dõi điện nước"]):::tntStyle
+        UC_NT_TheoDoi(["Theo dõi chỉ số điện nước"]):::tntStyle
         UC_NT_GuiPhanHoi(["Gửi phản ánh sự cố"]):::tntStyle
         UC_DinhKem_Anh(["Đính kèm ảnh hiện trường"]):::helpStyle
 
-        %% Use Cases của Quản lý (bố trí lệch phải)
+        %% Use Cases của Quản lý (bên phải)
         UC_QL_Phong(["Quản lý danh mục phòng"]):::mngStyle
-        UC_QL_Khach(["Quản lý hồ sơ khách"]):::mngStyle
-        UC_QL_HopDong(["Lập hợp đồng thuê"]):::mngStyle
+        UC_QL_Khach(["Quản lý hồ sơ khách thuê"]):::mngStyle
+        UC_QL_HopDong(["Lập hợp đồng cho thuê"]):::mngStyle
         UC_KiemTra_Phong(["Kiểm tra phòng trống"]):::helpStyle
-        UC_XacThuc_CCCD(["Xác thực CCCD"]):::helpStyle
         UC_ThanhLy_HD(["Thanh lý hợp đồng"]):::mngStyle
-        UC_QuyetToan_Coc(["Quyết toán cọc"]):::helpStyle
         UC_Ghi_ChiSo(["Ghi số điện nước"]):::mngStyle
         UC_KiemTra_ChiSo(["Kiểm tra số mới >= cũ"]):::helpStyle
-        UC_Lap_HoaDon(["Khởi tạo hóa đơn"]):::mngStyle
-        UC_Tinh_Tien(["Tính tiền điện, nước"]):::helpStyle
-        UC_ApDung_GiamTru(["Giảm trừ / Phụ thu"]):::helpStyle
+        UC_Lap_HoaDon(["Khởi tạo hóa đơn tháng"]):::mngStyle
+        UC_Tinh_Tien(["Tính tiền điện nước & phụ phí"]):::helpStyle
         UC_XacNhan_TT(["Xác nhận thanh toán"]):::mngStyle
-        UC_XuLy_PhanHoi(["Xử lý phản ánh"]):::mngStyle
+        UC_XuLy_PhanHoi(["Cập nhật tiến độ sự cố"]):::mngStyle
         UC_ThongKe(["Báo cáo thống kê"]):::mngStyle
     end
 
-    %% Tương tác Người thuê: từ TRÁI qua PHẢI
+    %% Tương tác Người thuê
     NguoiThue ---> UC_DangNhap
     NguoiThue ---> UC_QuenMatKhau
     NguoiThue ---> UC_DoiMatKhau
+    NguoiThue ---> UC_HoSo
     NguoiThue ---> UC_NT_XemHD
     NguoiThue ---> UC_NT_XemHDon
     NguoiThue ---> UC_NT_TheoDoi
     NguoiThue ---> UC_NT_GuiPhanHoi
 
-    %% Tương tác Quản lý: từ PHẢI qua TRÁI
+    %% Tương tác Quản lý
     QuanLy ---> UC_DangNhap
     QuanLy ---> UC_DangKy
     QuanLy ---> UC_QuenMatKhau
     QuanLy ---> UC_DoiMatKhau
+    QuanLy ---> UC_HoSo
     QuanLy ---> UC_QL_Phong
     QuanLy ---> UC_QL_Khach
     QuanLy ---> UC_QL_HopDong
@@ -126,15 +126,12 @@ flowchart LR
     %% Mối quan hệ <<include>>
     UC_DangKy -.->|"<<include>>"| UC_XacMinh_OTP
     UC_QuenMatKhau -.->|"<<include>>"| UC_XacMinh_OTP
+    UC_XacMinh_OTP -.->|"<<include>>"| UC_DatLaiMatKhau
     UC_QL_HopDong -.->|"<<include>>"| UC_KiemTra_Phong
-    UC_QL_HopDong -.->|"<<include>>"| UC_XacThuc_CCCD
-    UC_ThanhLy_HD -.->|"<<include>>"| UC_QuyetToan_Coc
     UC_Ghi_ChiSo -.->|"<<include>>"| UC_KiemTra_ChiSo
     UC_Lap_HoaDon -.->|"<<include>>"| UC_Tinh_Tien
 
     %% Mối quan hệ <<extend>>
-    UC_ApDung_GiamTru -.->|"<<extend>>"| UC_Lap_HoaDon
-    UC_NT_KhieuNai -.->|"<<extend>>"| UC_NT_XemHDon
     UC_DinhKem_Anh -.->|"<<extend>>"| UC_NT_GuiPhanHoi
 
     classDef tntActor fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100
@@ -149,37 +146,38 @@ flowchart LR
 
 ## 1.3. Các màn hình ứng dụng và sơ đồ liên kết các màn hình
 
-### 1.3.1. Danh sách các màn hình ứng dụng dự kiến
-Giao diện người dùng của Roomzy được xây dựng theo ngôn ngữ thiết kế Material Design 3 trên Android, tổ chức thành ba phân hệ chính tương ứng với các nhóm nghiệp vụ:
+### 1.3.1. Danh sách các màn hình ứng dụng
+Giao diện người dùng của Roomzy được xây dựng theo chuẩn Material Design 3 trên Android, được tổ chức thành ba phân hệ màn hình tương ứng với từng nhóm nghiệp vụ:
 
-1. **Nhóm màn hình Xác thực và Bảo mật tài khoản:**
-   - **Màn hình Đăng nhập (`DangNhapActivity`):** Tiếp nhận thông tin định danh (tên đăng nhập hoặc số điện thoại và mật khẩu), xác thực quyền truy cập và điều hướng người dùng tới giao diện tương ứng theo vai trò Quản lý hoặc Người thuê.
-   - **Màn hình Đăng ký (`DangKyActivity`):** Cho phép chủ nhà trọ tạo tài khoản quản lý mới trong hệ thống.
-   - **Màn hình Quên mật khẩu (`QuenMatKhauActivity`):** Tiếp nhận số điện thoại đã đăng ký để gửi yêu cầu khởi tạo mã xác thực OTP.
-   - **Màn hình Xác thực OTP (`XacThucOtpActivity`):** Kiểm tra tính hợp lệ và thời hạn hiệu lực của mã xác thực OTP 6 chữ số.
-   - **Màn hình Đặt lại mật khẩu (`DatLaiMatKhauActivity`):** Cho phép thiết lập mật khẩu mới sau khi xác thực OTP thành công.
-   - **Màn hình Đổi mật khẩu (`DoiMatKhauActivity`):** Cho phép người dùng chủ động cập nhật mật khẩu định kỳ sau khi đăng nhập.
-   - **Màn hình Hồ sơ cá nhân (`HoSoCaNhanActivity`):** Hiển thị và cập nhật thông tin cá nhân của người dùng.
+1. **Phân hệ Xác thực và Quản lý tài khoản (7 Activities):**
+   - **`DangNhapActivity` (Màn hình Đăng nhập):** Tiếp nhận thông tin đăng nhập (tên đăng nhập hoặc số điện thoại kèm mật khẩu), thực hiện kiểm tra băm BCrypt và điều hướng người dùng tới Bảng điều khiển quản lý hoặc Trang chủ người thuê.
+   - **`DangKyActivity` (Màn hình Đăng ký):** Cho phép chủ cơ sở tạo tài khoản quản lý mới với đầy đủ thông tin cá nhân và số điện thoại.
+   - **`QuenMatKhauActivity` (Màn hình Quên mật khẩu):** Tiếp nhận số điện thoại đã đăng ký để khởi tạo mã xác thực OTP 6 số.
+   - **`XacThucOtpActivity` (Màn hình Xác thực OTP):** Kiểm tra tính hợp lệ và thời hạn hiệu lực của mã xác thực OTP.
+   - **`DatLaiMatKhauActivity` (Màn hình Đặt lại mật khẩu):** Cho phép thiết lập mật khẩu mới sau khi xác thực OTP thành công.
+   - **`DoiMatKhauActivity` (Màn hình Đổi mật khẩu):** Cho phép người dùng chủ động cập nhật mật khẩu định kỳ sau khi đăng nhập.
+   - **`HoSoCaNhanActivity` (Màn hình Hồ sơ cá nhân):** Hiển thị và cập nhật thông tin cá nhân của người dùng.
 
-2. **Nhóm màn hình dành cho Quản lý (Chủ nhà trọ):**
-   - **Màn hình Bảng điều khiển Quản lý (`ManagerDashboardActivity`):** Trung tâm tổng hợp số liệu vận hành khu trọ: tổng số phòng, số phòng trống, số phòng đang cho thuê, hóa đơn chờ thanh toán và phản ánh kỹ thuật chưa xử lý.
-   - **Màn hình Danh sách phòng (`DanhSachPhongActivity`):** Hiển thị danh mục toàn bộ phòng trọ kèm trạng thái trực quan (Trống, Đang thuê, Đang sửa chữa) cùng bộ lọc tìm kiếm nhanh.
-   - **Màn hình Chi tiết phòng (`ChiTietPhongActivity`):** Cung cấp thông số cấu hình phòng, giá thuê niêm yết, hợp đồng hiện hành và lịch sử thuê phòng.
-   - **Màn hình Thêm/Sửa phòng (`ThemSuaPhongActivity`):** Biểu mẫu tạo mới hoặc chỉnh sửa thông số phòng trọ (số phòng, giá thuê gốc, diện tích, sức chứa tối đa).
-   - **Màn hình Quản lý khách thuê (`DanhSachKhachThueActivity`):** Danh bạ hồ sơ nhân thân khách thuê, hỗ trợ tra cứu thông tin theo số CCCD và số điện thoại liên hệ.
-   - **Màn hình Quản lý hợp đồng (`DanhSachHopDongActivity`):** Theo dõi danh sách hợp đồng cho thuê, lọc danh sách các hợp đồng sắp đến hạn thanh lý trong vòng 30 ngày.
-   - **Màn hình Lập hợp đồng mới (`LapHopDongActivity`):** Biểu mẫu thiết lập hợp đồng thuê: chọn phòng trống, chọn khách thuê đại diện, định ngày hiệu lực, thời hạn thuê và số tiền đặt cọc.
-   - **Màn hình Ghi số điện nước (`GhiChiSoDienNuocActivity`):** Giao diện ghi nhận chỉ số công tơ điện và đồng hồ nước định kỳ của từng phòng, tự động tính sản lượng tiêu thụ và kiểm tra logic chống ghi lùi số.
-   - **Màn hình Quản lý hóa đơn (`DanhSachHoaDonActivity`):** Danh sách hóa đơn tổng hợp theo từng tháng, phân loại theo trạng thái chưa thanh toán và đã thanh toán.
-   - **Màn hình Chi tiết hóa đơn (`ChiTietHoaDonActivity`):** Bảng kê chi tiết từng khoản thu cấu thành hóa đơn, hỗ trợ xác nhận thu tiền và chia sẻ thông tin thanh toán.
-   - **Màn hình Xử lý phản ánh sửa chữa (`XuLyPhanHoiActivity`):** Tiếp nhận danh sách phiếu báo hỏng cơ sở vật chất từ khách thuê và cập nhật tiến độ khắc phục (Chờ xử lý, Đang sửa, Hoàn tất).
-   - **Màn hình Báo cáo thống kê (`ThongKeBaoCaoActivity`):** Biểu đồ thể hiện biến động doanh thu theo thời gian và tỷ lệ lấp đầy phòng trọ.
+2. **Phân hệ chức năng dành cho Quản lý (13 Activities):**
+   - **`ManagerDashboardActivity` (Bảng điều khiển Quản lý):** Trung tâm tổng hợp số liệu vận hành khu trọ: tổng số phòng, số phòng trống, số phòng đang thuê, số hóa đơn chưa thanh toán và các phản ánh sự cố đang chờ xử lý.
+   - **`DanhSachPhongActivity` (Danh sách phòng trọ):** Hiển thị danh mục toàn bộ phòng trọ kèm huy hiệu trạng thái (Trống, Đang thuê, Sửa chữa) cùng thanh lọc theo trạng thái.
+   - **`ChiTietPhongActivity` (Chi tiết phòng trọ):** Cung cấp thông số cấu hình phòng, giá thuê gốc, hợp đồng hiện hành và thông tin khách thuê đại diện.
+   - **`ThemSuaPhongActivity` (Thêm / Sửa phòng trọ):** Biểu mẫu tạo mới hoặc cập nhật thông số phòng (số phòng, giá thuê gốc, diện tích, sức chứa tối đa, ghi chú nội thất).
+   - **`DanhSachKhachThueActivity` (Danh sách khách thuê):** Danh bạ quản lý hồ sơ nhân thân khách thuê, hỗ trợ tìm kiếm nhanh theo họ tên, số điện thoại hoặc số CCCD.
+   - **`ThemSuaKhachThueActivity` (Thêm / Sửa khách thuê):** Biểu mẫu tiếp nhận và chỉnh sửa thông tin nhân thân khách thuê (họ tên, số điện thoại, số CCCD, quê quán, ngày sinh).
+   - **`DanhSachHopDongActivity` (Danh sách hợp đồng):** Theo dõi danh sách hợp đồng cho thuê, phân loại hợp đồng đang có hiệu lực và hợp đồng đã thanh lý.
+   - **`LapHopDongActivity` (Lập hợp đồng mới):** Biểu mẫu thiết lập hợp đồng thuê: chọn phòng còn trống, chọn khách thuê đại diện, ấn định ngày bắt đầu, ngày kết thúc, tiền đặt cọc và chu kỳ đóng tiền.
+   - **`GhiChiSoDienNuocActivity` (Ghi chỉ số điện nước & Tạo hóa đơn):** Giao diện ghi nhận chỉ số công tơ điện nước định kỳ của từng phòng, tự động tính sản lượng tiêu thụ, kiểm tra số mới lớn hơn hoặc bằng số cũ và khởi tạo hóa đơn tháng kèm chi tiết dịch vụ.
+   - **`DanhSachHoaDonActivity` (Danh sách hóa đơn):** Danh mục hóa đơn theo từng tháng, lọc theo trạng thái Chưa thu hoặc Đã thu.
+   - **`ChiTietHoaDonActivity` (Chi tiết hóa đơn):** Bảng kê chi tiết từng khoản thu cấu thành hóa đơn (tiền phòng, tiền điện, tiền nước, wifi, rác), hỗ trợ xác nhận thu tiền và chia sẻ thông tin thanh toán.
+   - **`XuLyPhanHoiActivity` (Xử lý phản ánh kỹ thuật):** Tiếp nhận danh sách phiếu báo hỏng cơ sở vật chất từ người thuê và cập nhật tiến độ xử lý (Chờ xử lý, Đang sửa, Hoàn tất).
+   - **`ThongKeBaoCaoActivity` (Báo cáo thống kê):** Tổng hợp doanh thu thực tế, doanh thu chờ thu và tỷ lệ lấp đầy phòng trọ.
 
-3. **Nhóm màn hình dành cho Người thuê (Khách thuê trọ):**
-   - **Màn hình Trang chủ người thuê (`NguoiThueTrangChuActivity`):** Trang tổng quan hiển thị thông tin phòng đang cư trú và thông báo hóa đơn mới nhất cần thanh toán.
-   - **Màn hình Tra cứu hợp đồng (`NguoiThueHopDongActivity`):** Xem chi tiết điều khoản hợp đồng thuê phòng số hóa đã ký kết với bên quản lý.
-   - **Màn hình Tra cứu chi tiết hóa đơn (`NguoiThueHoaDonActivity`):** Bảng phân tích chi tiết tiền phòng, tiền điện, tiền nước và các khoản phí dịch vụ theo từng tháng.
-   - **Màn hình Gửi yêu cầu sửa chữa (`GuiPhanHoiActivity`):** Biểu mẫu tiếp nhận thông tin báo hỏng thiết bị, cho phép đính kèm ảnh chụp hiện trường gửi tới bên quản lý.
+3. **Phân hệ chức năng dành cho Người thuê (4 Activities):**
+   - **`NguoiThueTrangChuActivity` (Trang chủ người thuê):** Trang tổng quan hiển thị thông tin phòng đang cư trú, hợp đồng hiện tại và tình trạng hóa đơn tháng mới nhất.
+   - **`NguoiThueHopDongActivity` (Tra cứu hợp đồng):** Xem chi tiết điều khoản hợp đồng thuê phòng số hóa đã ký kết với ban quản lý.
+   - **`NguoiThueHoaDonActivity` (Tra cứu hóa đơn):** Xem bảng kê chi tiết tiền phòng, sản lượng điện nước tiêu thụ và các khoản phí dịch vụ theo từng tháng.
+   - **`GuiPhanHoiActivity` (Gửi phản ánh sự cố):** Biểu mẫu báo hỏng thiết bị, cho phép nhập tiêu đề, nội dung mô tả chi tiết và đính kèm hình ảnh chụp hiện trường gửi tới bên quản lý.
 
 ### 1.3.2. Sơ đồ liên kết các màn hình (Screen Flow Diagram)
 
@@ -195,27 +193,34 @@ flowchart LR
     VerifyOtp --> ResetPass["DatLaiMatKhauActivity<br>(Đặt lại mật khẩu)"]
     ResetPass --> Login
 
-    %% Phân nhánh 1: Người thuê phòng
-    Login ==>|Vai trò: Người thuê| TenHome["NguoiThueTrangChuActivity<br>(Trang chủ người thuê)"]
+    %% Phân nhánh 1: Người thuê phòng (Tenant)
+    Login ==>|Vai trò: NGUOITHUE| TenHome["NguoiThueTrangChuActivity<br>(Trang chủ người thuê)"]
     TenHome --> TenContract["NguoiThueHopDongActivity<br>(Tra cứu hợp đồng)"]
     TenHome --> TenInvoice["NguoiThueHoaDonActivity<br>(Chi tiết hóa đơn)"]
     TenHome --> SendFeedback["GuiPhanHoiActivity<br>(Báo hỏng sự cố)"]
-    TenHome --> Profile["HoSoCaNhanActivity<br>(Hồ sơ & Đổi mật khẩu)"]
+    TenHome --> ProfileTenant["HoSoCaNhanActivity<br>(Hồ sơ & Đổi mật khẩu)"]
 
-    %% Phân nhánh 2: Quản lý nhà trọ
-    Login ==>|Vai trò: Quản lý| MngHome["ManagerDashboardActivity<br>(Bảng điều khiển quản lý)"]
+    %% Phân nhánh 2: Quản lý nhà trọ (Manager)
+    Login ==>|Vai trò: QUANLY| MngHome["ManagerDashboardActivity<br>(Bảng điều khiển quản lý)"]
     MngHome --> RoomList["DanhSachPhongActivity<br>(Danh mục phòng)"]
-    RoomList --> RoomAction["ChiTietPhong / ThemSuaPhong"]
+    RoomList --> RoomDetail["ChiTietPhongActivity<br>(Chi tiết phòng)"]
+    RoomList --> RoomEdit["ThemSuaPhongActivity<br>(Thêm/Sửa phòng)"]
+    
     MngHome --> TenantList["DanhSachKhachThueActivity<br>(Danh bạ khách thuê)"]
+    TenantList --> TenantEdit["ThemSuaKhachThueActivity<br>(Thêm/Sửa khách thuê)"]
+    
     MngHome --> ContractList["DanhSachHopDongActivity<br>(Quản lý hợp đồng)"]
     ContractList --> CreateContract["LapHopDongActivity<br>(Lập hợp đồng mới)"]
+    
     MngHome --> MeterInput["GhiChiSoDienNuocActivity<br>(Chốt số điện nước)"]
-    MeterInput --> InvoiceList
+    MeterInput --> InvoiceDetailDirect["ChiTietHoaDonActivity<br>(Hóa đơn vừa tạo)"]
+    
     MngHome --> InvoiceList["DanhSachHoaDonActivity<br>(Quản lý hóa đơn)"]
     InvoiceList --> InvoiceDetail["ChiTietHoaDonActivity<br>(Chi tiết hóa đơn)"]
+    
     MngHome --> FeedbackMng["XuLyPhanHoiActivity<br>(Xử lý phản ánh)"]
     MngHome --> ReportStat["ThongKeBaoCaoActivity<br>(Báo cáo doanh thu)"]
-    MngHome --> Profile
+    MngHome --> ProfileMng["HoSoCaNhanActivity<br>(Hồ sơ & Đổi mật khẩu)"]
 
     classDef mainStyle fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b
     classDef authStyle fill:#fffde7,stroke:#fbc02d,stroke-width:1.5px,color:#5d4037
@@ -223,22 +228,23 @@ flowchart LR
     classDef mngStyle fill:#e8f5e9,stroke:#43a047,stroke-width:1.5px,color:#1b5e20
 
     class Start,Login mainStyle
-    class Register,ForgotPass,VerifyOtp,ResetPass,Profile authStyle
+    class Register,ForgotPass,VerifyOtp,ResetPass,ProfileTenant,ProfileMng authStyle
     class TenHome,TenContract,TenInvoice,SendFeedback tntStyle
-    class MngHome,RoomList,RoomAction,TenantList,ContractList,CreateContract,MeterInput,InvoiceList,InvoiceDetail,FeedbackMng,ReportStat mngStyle
+    class MngHome,RoomList,RoomDetail,RoomEdit,TenantList,TenantEdit,ContractList,CreateContract,MeterInput,InvoiceDetailDirect,InvoiceList,InvoiceDetail,FeedbackMng,ReportStat mngStyle
 ```
 
 ---
 
 ## 1.4. Cơ sở dữ liệu của ứng dụng
-Cơ sở dữ liệu của ứng dụng được xây dựng trên hệ quản trị cơ sở dữ liệu quan hệ nhúng **SQLite** có sẵn trong hệ điều hành Android, được thao tác thông qua lớp trợ giúp `SQLiteOpenHelper`. Cấu trúc các bảng dữ liệu được chuẩn hóa đạt **Dạng chuẩn 3 (3NF)** nhằm loại bỏ dư thừa thông tin, duy trì tính toàn vẹn tham chiếu và tối ưu hóa hiệu năng truy vấn trên thiết bị di động.
+
+Cơ sở dữ liệu của ứng dụng được xây dựng trên hệ quản trị cơ sở dữ liệu quan hệ nhúng **SQLite** có sẵn trong Android SDK, được quản lý thông qua lớp `DBHelper` (kế thừa từ `SQLiteOpenHelper`). Hệ thống áp dụng phiên bản cơ sở dữ liệu `DATABASE_VERSION = 4` với 8 bảng dữ liệu quan hệ được chuẩn hóa đạt **Dạng chuẩn 3 (3NF)** nhằm loại bỏ dư thừa thông tin, duy trì tính toàn vẹn tham chiếu và tối ưu hóa hiệu năng truy vấn trên thiết bị di động.
 
 ### 1.4.1. Sơ đồ thực thể - mối quan hệ (ERD Diagram)
 
 ```mermaid
 erDiagram
     taikhoan ||--o{ phongtro : "so_huu"
-    taikhoan ||--o{ khachthue : "lien_ket_dang_nhap"
+    taikhoan ||--o{ khachthue : "lien_ket_tai_khoan"
     taikhoan ||--o{ dichvu : "thiet_lap_bieu_gia"
     phongtro ||--o{ hopdong : "duoc_thue_trong"
     khachthue ||--o{ hopdong : "dai_dien_ky"
@@ -253,7 +259,7 @@ erDiagram
         string ten_dang_nhap UK
         string mat_khau
         string ho_ten
-        string so_dien_thoai
+        string so_dien_thoai UK
         string vai_tro
         string trang_thai
         string ma_otp
@@ -320,6 +326,8 @@ erDiagram
         int id_dich_vu FK
         real so_luong
         real thanh_tien
+        real chi_so_cu
+        real chi_so_moi
     }
 
     phanhoi {
@@ -328,6 +336,7 @@ erDiagram
         int id_khach_thue FK
         string tieu_de
         string noi_dung
+        string hinh_anh
         string ngay_gui
         string trang_thai_xu_ly
     }
@@ -335,34 +344,36 @@ erDiagram
 
 ### 1.4.2. Thiết kế chi tiết các bảng cơ sở dữ liệu
 
-#### 1. Bảng `taikhoan` (Tài khoản người dùng & bảo mật phân quyền)
-Lưu trữ thông tin xác thực, bảo mật và vai trò của hai nhóm người dùng trong hệ thống (Quản lý và Người thuê).
+#### 1. Bảng `taikhoan` (Tài khoản người dùng & phân quyền)
+Lưu trữ thông tin xác thực, bảo mật và phân quyền của người dùng trong hệ thống (Quản lý và Người thuê).
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Diễn giải |
 |:---|:---|:---|:---|
 | `id` | `INTEGER` | PRIMARY KEY AUTOINCREMENT | Mã định danh tài khoản tự tăng |
-| `ten_dang_nhap` | `TEXT` | NOT NULL UNIQUE | Tên đăng nhập hoặc số điện thoại |
-| `mat_khau` | `TEXT` | NOT NULL | Mật khẩu tài khoản (lưu dạng băm BCrypt + Salt) |
+| `ten_dang_nhap` | `TEXT` | NOT NULL UNIQUE | Tên đăng nhập duy nhất |
+| `mat_khau` | `TEXT` | NOT NULL | Mật khẩu tài khoản (chuỗi băm BCrypt + Salt) |
 | `ho_ten` | `TEXT` | NOT NULL | Họ và tên người sử dụng |
-| `so_dien_thoai` | `TEXT` | NOT NULL | Số điện thoại liên lạc chính thức |
+| `so_dien_thoai` | `TEXT` | NOT NULL UNIQUE | Số điện thoại liên lạc chính thức (duy nhất) |
 | `vai_tro` | `TEXT` | NOT NULL | Quyền hạn: `'QUANLY'`, `'NGUOITHUE'` |
 | `trang_thai` | `TEXT` | NOT NULL DEFAULT 'HOAT_DONG' | Trạng thái: `'HOAT_DONG'`, `'KHOA'` |
 | `ma_otp` | `TEXT` | NULL | Mã xác thực OTP 6 số phục vụ quên/đặt lại mật khẩu |
 | `thoi_gian_otp` | `TEXT` | NULL | Thời hạn hiệu lực của mã OTP (`YYYY-MM-DD HH:MM:SS`) |
 
 #### 2. Bảng `phongtro` (Danh mục phòng trọ)
-Quản lý các phòng trọ thuộc quyền sở hữu của từng chủ nhà trọ.
+Quản lý các phòng trọ thuộc quyền sở hữu của từng tài khoản quản lý.
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Diễn giải |
 |:---|:---|:---|:---|
 | `id` | `INTEGER` | PRIMARY KEY AUTOINCREMENT | Mã định danh phòng trọ |
-| `id_quan_ly` | `INTEGER` | NOT NULL, FK(`taikhoan.id`) | Khóa ngoại xác định quản lý sở hữu phòng |
+| `id_quan_ly` | `INTEGER` | NOT NULL, FK(`taikhoan.id`) ON DELETE CASCADE | Khóa ngoại xác định quản lý sở hữu phòng |
 | `so_phong` | `TEXT` | NOT NULL | Ký hiệu số phòng (VD: "P.101", "P.202") |
 | `gia_thue_goc` | `REAL` | NOT NULL | Đơn giá thuê phòng mỗi tháng (VNĐ) |
 | `dien_tich` | `REAL` | NULL | Diện tích sử dụng (m²) |
 | `suc_chua_toi_da`| `INTEGER` | NOT NULL DEFAULT 2 | Số lượng người ở tối đa |
 | `trang_thai` | `TEXT` | NOT NULL DEFAULT 'TRONG' | Tình trạng: `'TRONG'`, `'DANG_THUE'`, `'SUA_CHUA'` |
-| `ghi_chu` | `TEXT` | NULL | Mô tả trang thiết bị, nội thất đi kèm |
+| `ghi_chu` | `TEXT` | NULL | Mô tả trang thiết bị, tiện nghi phòng |
+
+*Ràng buộc kết hợp:* `UNIQUE(id_quan_ly, so_phong)` đảm bảo mỗi chủ trọ không bị trùng lặp số phòng.
 
 #### 3. Bảng `khachthue` (Hồ sơ khách thuê trọ)
 Lưu trữ thông tin căn cước công dân và nhân thân của khách thuê phòng.
@@ -370,10 +381,10 @@ Lưu trữ thông tin căn cước công dân và nhân thân của khách thuê
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Diễn giải |
 |:---|:---|:---|:---|
 | `id` | `INTEGER` | PRIMARY KEY AUTOINCREMENT | Mã định danh khách thuê |
-| `id_tai_khoan` | `INTEGER` | NULL, FK(`taikhoan.id`) | Khóa ngoại trỏ về tài khoản đăng nhập (nếu có) |
+| `id_tai_khoan` | `INTEGER` | UNIQUE, FK(`taikhoan.id`) ON DELETE SET NULL | Khóa ngoại liên kết tài khoản đăng nhập (nếu có) |
 | `ho_va_ten` | `TEXT` | NOT NULL | Họ và tên khách thuê |
 | `so_dien_thoai` | `TEXT` | NOT NULL | Số điện thoại liên lạc |
-| `so_cccd` | `TEXT` | NOT NULL UNIQUE | Số Căn cước công dân (12 chữ số) |
+| `so_cccd` | `TEXT` | NOT NULL UNIQUE | Số Căn cước công dân (12 chữ số duy nhất) |
 | `que_quan` | `TEXT` | NULL | Quê quán ghi trên CCCD |
 | `ngay_sinh` | `TEXT` | NULL | Ngày sinh (`YYYY-MM-DD`) |
 
@@ -383,13 +394,13 @@ Thiết lập thỏa thuận pháp lý giữa bên Quản lý và Khách thuê �
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Diễn giải |
 |:---|:---|:---|:---|
 | `id` | `INTEGER` | PRIMARY KEY AUTOINCREMENT | Mã định danh hợp đồng thuê |
-| `id_phong` | `INTEGER` | NOT NULL, FK(`phongtro.id`) | Mã phòng trọ cho thuê |
-| `id_khach_thue`| `INTEGER` | NOT NULL, FK(`khachthue.id`)| Khách thuê đại diện ký hợp đồng |
+| `id_phong` | `INTEGER` | NOT NULL, FK(`phongtro.id`) ON DELETE CASCADE | Khóa ngoại mã phòng trọ cho thuê |
+| `id_khach_thue`| `INTEGER` | NOT NULL, FK(`khachthue.id`) ON DELETE CASCADE | Khóa ngoại khách thuê đại diện ký hợp đồng |
 | `ngay_bat_dau` | `TEXT` | NOT NULL | Ngày bắt đầu hiệu lực (`YYYY-MM-DD`) |
 | `ngay_ket_thuc`| `TEXT` | NOT NULL | Ngày kết thúc thời hạn (`YYYY-MM-DD`) |
 | `tien_dat_coc` | `REAL` | NOT NULL DEFAULT 0 | Tiền đặt cọc giữ chỗ và đảm bảo tài sản (VNĐ) |
-| `ky_han_dong_tien`| `INTEGER` | NOT NULL DEFAULT 1 | Chu kỳ thu tiền (1 tháng / 3 tháng / 6 tháng) |
-| `trang_thai` | `TEXT` | NOT NULL DEFAULT 'HIEU_LUC' | Trạng thái: `'HIEU_LUC'`, `'HET_HAN'`, `'THANH_LY'` |
+| `ky_han_dong_tien`| `INTEGER` | NOT NULL DEFAULT 1 | Chu kỳ thu tiền (1 tháng / 3 tháng) |
+| `trang_thai` | `TEXT` | NOT NULL DEFAULT 'HIEU_LUC' | Trạng thái: `'HIEU_LUC'`, `'DA_THANH_LY'` |
 
 #### 5. Bảng `dichvu` (Biểu giá dịch vụ và tiện ích đi kèm)
 Quản lý các loại hình dịch vụ phát sinh, phân định rõ dịch vụ đo lường theo công tơ và dịch vụ định mức cố định.
@@ -397,19 +408,21 @@ Quản lý các loại hình dịch vụ phát sinh, phân định rõ dịch v�
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Diễn giải |
 |:---|:---|:---|:---|
 | `id` | `INTEGER` | PRIMARY KEY AUTOINCREMENT | Mã định danh dịch vụ |
-| `id_quan_ly` | `INTEGER` | NOT NULL, FK(`taikhoan.id`) | Quản lý thiết lập biểu giá dịch vụ này |
+| `id_quan_ly` | `INTEGER` | NOT NULL, FK(`taikhoan.id`) ON DELETE CASCADE | Quản lý thiết lập biểu giá dịch vụ này |
 | `ten_dich_vu` | `TEXT` | NOT NULL | Tên dịch vụ (Điện sinh hoạt, Nước máy, Wifi, Rác) |
 | `don_gia` | `REAL` | NOT NULL | Đơn giá cho một đơn vị tính (VNĐ) |
-| `don_vi_tinh` | `TEXT` | NOT NULL | Đơn vị tính: `'kWh'`, `'Khối'`, `'Phòng'`, `'Người'` |
+| `don_vi_tinh` | `TEXT` | NOT NULL | Đơn vị tính: `'kWh'`, `'Khối'`, `'Phòng'`, `'Xe'` |
 | `la_dich_vu_dong_ho`| `INTEGER`| NOT NULL DEFAULT 0 | 1: Tính theo công tơ (điện, nước); 0: Phí cố định |
 
+*Ràng buộc kết hợp:* `UNIQUE(id_quan_ly, ten_dich_vu)` ngăn trùng lặp tên dịch vụ của cùng một chủ trọ.
+
 #### 6. Bảng `hoadon` (Hóa đơn thanh toán định kỳ hàng tháng)
-Lưu tổng hợp tài chính phát sinh theo từng chu kỳ tháng của hợp đồng.
+Lưu tổng hợp tài chính phát sinh theo từng chu kỳ tháng của hợp đồng thuê.
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Diễn giải |
 |:---|:---|:---|:---|
 | `id` | `INTEGER` | PRIMARY KEY AUTOINCREMENT | Mã định danh duy nhất của hóa đơn |
-| `id_hop_dong` | `INTEGER` | NOT NULL, FK(`hopdong.id`) | Hợp đồng thuê tương ứng |
+| `id_hop_dong` | `INTEGER` | NOT NULL, FK(`hopdong.id`) ON DELETE CASCADE | Khóa ngoại hợp đồng thuê tương ứng |
 | `thang_nam` | `TEXT` | NOT NULL | Chu kỳ tính cước hóa đơn (`YYYY-MM`) |
 | `tong_tien` | `REAL` | NOT NULL DEFAULT 0 | Tổng tiền phải thanh toán (VNĐ) |
 | `trang_thai_thanh_toan`| `TEXT` | NOT NULL DEFAULT 'CHUA_THU' | Tình trạng: `'CHUA_THU'`, `'DA_THU'` |
@@ -419,30 +432,34 @@ Lưu tổng hợp tài chính phát sinh theo từng chu kỳ tháng của hợp
 | `chi_so_nuoc_cu` | `REAL` | NOT NULL DEFAULT 0 | Chỉ số nước đầu kỳ (m³) |
 | `chi_so_nuoc_moi`| `REAL` | NOT NULL DEFAULT 0 | Chỉ số nước cuối kỳ (m³, >= chỉ số cũ) |
 
+*Ràng buộc kết hợp:* `UNIQUE(id_hop_dong, thang_nam)` đảm bảo mỗi hợp đồng chỉ có một hóa đơn trong cùng một chu kỳ tháng.
+
 #### 7. Bảng `chitiethoadon` (Bảng kê chi tiết từng dòng hóa đơn)
-Bóc tách chi tiết từng khoản phụ thu trên hóa đơn, phục vụ công tác đối soát và minh bạch tài chính. Thiết kế hỗ trợ lưu vết lịch sử biến động đơn giá và chỉ số đo lường công tơ.
+Bóc tách chi tiết từng dịch vụ cấu thành hóa đơn, lưu trữ sản lượng tiêu thụ thực tế, chỉ số đồng hồ và thành tiền để phục vụ đối chiếu minh bạch.
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Diễn giải |
 |:---|:---|:---|:---|
 | `id` | `INTEGER` | PRIMARY KEY AUTOINCREMENT | Mã định danh dòng chi tiết hóa đơn |
-| `id_hoa_don` | `INTEGER` | NOT NULL, FK(`hoadon.id`) | Khóa ngoại trỏ về hóa đơn tổng |
-| `id_dich_vu` | `INTEGER` | NOT NULL, FK(`dichvu.id`) | Khóa ngoại trỏ về danh mục dịch vụ |
+| `id_hoa_don` | `INTEGER` | NOT NULL, FK(`hoadon.id`) ON DELETE CASCADE | Khóa ngoại trỏ về hóa đơn tổng |
+| `id_dich_vu` | `INTEGER` | NOT NULL, FK(`dichvu.id`) ON DELETE CASCADE | Khóa ngoại trỏ về danh mục dịch vụ |
 | `so_luong` | `REAL` | NOT NULL DEFAULT 1 | Sản lượng sử dụng thực tế trong kỳ |
-| `don_gia` | `REAL` | NOT NULL | Đơn giá dịch vụ tại thời điểm lập hóa đơn |
-| `chi_so_cu` | `REAL` | NOT NULL DEFAULT 0 | Chỉ số công tơ đầu kỳ (đối với dịch vụ đồng hồ) |
-| `chi_so_moi` | `REAL` | NOT NULL DEFAULT 0 | Chỉ số công tơ cuối kỳ (đối với dịch vụ đồng hồ) |
-| `thanh_tien` | `REAL` | NOT NULL | Thành tiền chi tiết = `so_luong * don_gia` (VNĐ) |
+| `thanh_tien` | `REAL` | NOT NULL | Thành tiền chi tiết của dịch vụ (VNĐ) |
+| `chi_so_cu` | `REAL` | DEFAULT 0 | Chỉ số công tơ đầu kỳ (đối với dịch vụ đồng hồ) |
+| `chi_so_moi` | `REAL` | DEFAULT 0 | Chỉ số công tơ cuối kỳ (đối với dịch vụ đồng hồ) |
 
-#### 8. Bảng `phanhoi` (Phiếu phản ánh sự cố kỹ thuật hạ tầng)
+*Ràng buộc kết hợp:* `UNIQUE(id_hoa_don, id_dich_vu)` đảm bảo mỗi dịch vụ chỉ xuất hiện một lần trong một hóa đơn.
+
+#### 8. Bảng `phanhoi` (Phiếu phản ánh sự cố kỹ thuật)
 Kênh tiếp nhận chính thức các yêu cầu sửa chữa, khắc phục cơ sở vật chất từ khách thuê tới bên quản lý.
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Diễn giải |
 |:---|:---|:---|:---|
 | `id` | `INTEGER` | PRIMARY KEY AUTOINCREMENT | Mã định danh phiếu phản ánh |
-| `id_phong` | `INTEGER` | NOT NULL, FK(`phongtro.id`) | Phòng phát sinh sự cố |
-| `id_khach_thue`| `INTEGER` | NOT NULL, FK(`khachthue.id`)| Khách thuê gửi phiếu báo hỏng |
-| `tieu_de` | `TEXT` | NOT NULL | Tóm tắt sự cố (VD: "Cháy bóng đèn", "Rò rỉ vòi nước") |
-| `noi_dung` | `TEXT` | NOT NULL | Mô tả chi tiết mức độ hư hại thiết bị |
+| `id_phong` | `INTEGER` | NOT NULL, FK(`phongtro.id`) ON DELETE CASCADE | Khóa ngoại phòng phát sinh sự cố |
+| `id_khach_thue`| `INTEGER` | NOT NULL, FK(`khachthue.id`) ON DELETE CASCADE | Khóa ngoại khách thuê gửi phiếu báo hỏng |
+| `tieu_de` | `TEXT` | NOT NULL | Tóm tắt sự cố (VD: "Vòi nước bồn rửa chén rò rỉ") |
+| `noi_dung` | `TEXT` | NOT NULL | Mô tả chi tiết hiện tượng hư hỏng |
+| `hinh_anh` | `TEXT` | NULL | Đường dẫn tệp ảnh / Base64 ảnh hiện trường chụp đính kèm |
 | `ngay_gui` | `TEXT` | NOT NULL | Thời điểm gửi phiếu (`YYYY-MM-DD HH:MM:SS`) |
 | `trang_thai_xu_ly`| `TEXT` | NOT NULL DEFAULT 'CHO_XU_LY' | Tiến độ: `'CHO_XU_LY'`, `'DANG_SUA'`, `'HOAN_TAT'` |
 
@@ -453,61 +470,74 @@ Hệ thống cơ sở dữ liệu SQLite của Roomzy được thiết kế và 
    - Mỗi bảng đều sở hữu khóa chính định danh duy nhất (`id` kiểu `INTEGER PRIMARY KEY AUTOINCREMENT`).
 2. **Dạng chuẩn 2 (2NF - Second Normal Form):**
    - Đạt chuẩn 1NF.
-   - Toàn bộ các bảng sử dụng khóa chính đơn tính chất (`id`), do đó không tồn tại phụ thuộc hàm bộ phận vào một phần của khóa chính (Partial functional dependency). Mọi thuộc tính không khóa đều phụ thuộc đầy đủ vào khóa chính của bảng.
+   - Toàn bộ các bảng sử dụng khóa chính đơn thuộc tính (`id`), do đó không tồn tại phụ thuộc hàm bộ phận vào một phần của khóa chính (Partial functional dependency). Mọi thuộc tính không khóa đều phụ thuộc hàm đầy đủ vào khóa chính của bảng.
 3. **Dạng chuẩn 3 (3NF - Third Normal Form):**
    - Đạt chuẩn 2NF.
    - Không tồn tại phụ thuộc hàm bắc cầu (Transitive functional dependency) giữa các thuộc tính không khóa. Mọi thuộc tính không khóa đều phụ thuộc trực tiếp vào khóa chính.
-   - Cụ thể: Bảng `chitiethoadon` lưu trữ chỉ số tiêu thụ (`chi_so_cu`, `chi_so_moi`) gắn liền với bản ghi dịch vụ phát sinh của từng kỳ, độc lập với các dịch vụ khác. Nếu khu trọ mở rộng bổ sung đồng hồ sạc xe điện, nước nóng năng lượng mặt trời, cấu trúc bảng không bị xáo trộn. Bảng `hoadon` lưu trữ tổng giá trị thanh toán thực tế của chu kỳ để duy trì tính bất biến của chứng từ tài chính mà không suy diễn bắc cầu từ các bảng cấu hình hiện tại.
+   - Bảng `chitiethoadon` lưu trữ sản lượng tiêu thụ và thành tiền độc lập của từng dịch vụ; bảng `hoadon` lưu trữ tổng giá trị thanh toán thực tế của chu kỳ để duy trì tính bất biến của chứng từ tài chính mà không suy diễn bắc cầu từ các bảng cấu hình hiện tại.
 
-### 1.4.4. Kiến trúc tổ chức mã nguồn và quản lý dữ liệu (Kế thừa từ dự án mẫu EmployeeManagement)
-Để đảm bảo tính nhất quán, đơn giản, dễ đọc và dễ bảo trì, dự án áp dụng mô hình tổ chức phẳng chuẩn mực như dự án tham chiếu `EmployeeManagement`:
-1. **Bố trí gói mã nguồn phẳng (Flat Package Layout):**
-   - Toàn bộ các lớp giao diện (`Activity`), mô hình (`Model`), nguồn dữ liệu (`*DataSource`), bộ tiếp hợp (`*Adapter`) và tiện ích hệ thống được đặt trực tiếp trong package gốc `com.rbys.roomzy`, không chia tách thành các subpackage con phân mảnh.
-2. **Lớp trợ giúp CSDL `DBHelper`:**
-   - Kế thừa trực tiếp `SQLiteOpenHelper`, khai báo các hằng số tên bảng (`TABLE_*`), tên cột (`FIELD_*`), câu lệnh `CREATE TABLE` trong mảng `query_list` và hàm `seedDefaultData()` khởi tạo dữ liệu quản trị viên mẫu.
-3. **Mô hình truy xuất dữ liệu `*DataSource`:**
-   - Thay thế mô hình DAO truyền thống bằng các lớp quản lý nguồn dữ liệu trực tiếp: `TaiKhoanDataSource`, `PhongTroDataSource`, `KhachThueDataSource`, `HopDongDataSource`, `DichVuDataSource`, `HoaDonDataSource`, `PhanHoiDataSource`.
-   - Mỗi DataSource đảm bảo cơ chế đóng/mở kết nối rõ ràng (`open()`, `close()`), kích hoạt ràng buộc khóa ngoại `PRAGMA foreign_keys=ON;`, và thao tác với `ContentValues`, `Cursor` theo các phương thức CRUD an toàn.
-4. **Mô hình dữ liệu (Models):**
-   - Hiện thực giao diện `Serializable`, hỗ trợ truyền/nhận đối tượng nguyên vẹn giữa các `Activity` thông qua `Intent` và `Bundle`.
+### 1.4.4. Kiến trúc tổ chức mã nguồn và quản lý dữ liệu
+Mã nguồn ứng dụng bao gồm **49 lớp Java** được tổ chức theo cấu trúc phân tầng rõ ràng (Modular Package Layout):
+1. **Gói mô hình thực thể (`com.rbys.roomzy.model` - 8 POJO Models):**
+   - Định nghĩa các lớp thực thể: `TaiKhoan`, `PhongTro`, `KhachThue`, `HopDong`, `DichVu`, `HoaDon`, `ChiTietHoaDon`, `PhanHoi`.
+   - Các lớp hiện thực giao diện `Serializable`, hỗ trợ truyền/nhận đối tượng nguyên vẹn giữa các `Activity` thông qua `Intent` và `Bundle`.
+2. **Gói truy xuất dữ liệu (`com.rbys.roomzy.data` - 9 Classes):**
+   - `DBHelper`: Kế thừa `SQLiteOpenHelper`, quản lý vòng đời tạo bảng, nâng cấp phiên bản (`DATABASE_VERSION = 4`) và bật ràng buộc khóa ngoại `PRAGMA foreign_keys=ON;`.
+   - `DatabaseSeeder`: Cung cấp hàm `seedIfEmpty()`, tự động nạp dữ liệu khởi tạo phong phú và tối ưu băm mật khẩu một lần.
+   - Các lớp nguồn dữ liệu chuyên trách (`*DataSource`): `TaiKhoanDataSource`, `PhongTroDataSource`, `KhachThueDataSource`, `HopDongDataSource`, `DichVuDataSource`, `HoaDonDataSource`, `PhanHoiDataSource`. Đảm bảo đóng mở kết nối rõ ràng (`open()`, `close()`), thao tác với `ContentValues`, `Cursor` theo các phương thức CRUD an toàn.
+3. **Gói giao diện (`com.rbys.roomzy.ui` - 25 Classes):**
+   - `BaseActivity`: Lớp nền quản lý trạng thái chung.
+   - `ui.auth` (7 Activities): Phân hệ xác thực, đăng nhập, đăng ký, OTP và hồ sơ cá nhân.
+   - `ui.manager` (13 Activities): Phân hệ nghiệp vụ dành cho chủ nhà trọ.
+   - `ui.tenant` (4 Activities): Phân hệ nghiệp vụ dành cho người thuê trọ.
+4. **Gói bộ tiếp hợp danh sách (`com.rbys.roomzy.adapter` - 5 Adapters):**
+   - Quản lý hiển thị `RecyclerView`: `PhongTroAdapter`, `KhachThueAdapter`, `HopDongAdapter`, `HoaDonAdapter`, `PhanHoiAdapter`.
+5. **Gói tiện ích (`com.rbys.roomzy.util` - 1 Class):**
+   - `SessionManager`: Quản lý phiên làm việc của người dùng bằng `SharedPreferences`, lưu thông tin đăng nhập, vai trò và trạng thái phiên.
 
 ### 1.4.5. Giải pháp an toàn thông tin và bảo mật cơ sở dữ liệu
-Để đảm bảo an toàn cho ứng dụng và bảo vệ dữ liệu nhạy cảm của khách thuê trên thiết bị di động, hệ thống triển khai các giải pháp bảo mật kỹ thuật sau:
-
-1. **Bảo mật lưu trữ mật khẩu (Password Hashing with Salt):**
-   - Mật khẩu người dùng không lưu trữ dưới dạng văn bản rõ (plaintext).
-   - Hệ thống áp dụng thuật toán băm một chiều an toàn `BCrypt` kết hợp chuỗi muối (Salt) ngẫu nhiên trước khi lưu vào cột `mat_khau` của bảng `taikhoan`. Khi đăng nhập, hệ thống xác thực chuỗi băm, triệt tiêu nguy cơ lộ mật khẩu ngay cả khi tệp tin CSDL SQLite bị trích xuất ngoài ý muốn.
-
+Hệ thống triển khai các giải pháp an toàn thông tin kỹ thuật sau:
+1. **Bảo mật lưu trữ mật khẩu (BCrypt Password Hashing with Salt):**
+   - Mật khẩu người dùng hoàn toàn không lưu dưới dạng văn bản rõ (plaintext).
+   - Hệ thống áp dụng thuật toán băm một chiều an toàn `BCrypt` kết hợp chuỗi muối ngẫu nhiên (Salt) với độ phức tạp `cost = 12` trước khi lưu vào cột `mat_khau`. Khi đăng nhập, phương thức `BCrypt.verifyer().verify()` được sử dụng để xác thực, triệt tiêu nguy cơ lộ mật khẩu ngay cả khi tệp CSDL SQLite bị trích xuất.
 2. **Phòng chống tấn công chèn mã SQL (SQL Injection Prevention):**
-   - Nghiêm cấm hoàn toàn hành vi nối chuỗi văn bản trực tiếp vào câu lệnh SQL (`rawQuery("SELECT ... WHERE user = '" + input + "'")`).
-   - Mọi thao tác truy vấn và cập nhật dữ liệu với `SQLiteDatabase` đều được thực thi thông qua cơ chế tham số hóa dữ liệu (Parameterized Queries) sử dụng mảng `selectionArgs` hoặc các phương thức chuẩn của Android SDK (`insert()`, `update()`, `delete()`, `query()`).
-
+   - Tuyệt đối không nối chuỗi trực tiếp vào câu lệnh SQL. Mọi thao tác truy vấn và cập nhật dữ liệu với `SQLiteDatabase` đều thực thi thông qua cơ chế tham số hóa dữ liệu (Parameterized Queries) sử dụng mảng `selectionArgs` hoặc các phương thức chuẩn của Android SDK (`insertWithOnConflict()`, `update()`, `delete()`, `query()`).
 3. **Kiểm soát truy cập dựa trên vai trò (RBAC) & Cô lập dữ liệu:**
-   - Hệ thống thực thi phân quyền nghiêm ngặt giữa hai vai trò: `QUANLY` và `NGUOITHUE`.
-   - Ngăn ngừa lỗ hổng tham chiếu đối tượng trực tiếp không an toàn (IDOR - Insecure Direct Object References): Mọi câu lệnh truy vấn dữ liệu phòng, khách thuê, hợp đồng và hóa đơn của chủ trọ đều bắt buộc gán kèm điều kiện `WHERE id_quan_ly = current_user_id` của tài khoản quản lý đang đăng nhập, đảm bảo không thể xem hoặc can thiệp trái phép vào dữ liệu ngoài phạm vi cho phép.
-
-4. **Bảo mật lưu trữ phiên đăng nhập cục bộ (Secure Local Storage):**
-   - Thông tin phiên làm việc và trạng thái ghi nhớ đăng nhập được lưu trữ an toàn bằng thư viện `androidx.security.crypto.EncryptedSharedPreferences`.
-   - Cơ chế này tận dụng hệ thống lưu trữ khóa phần cứng **Android Keystore System** với chuẩn mã hóa AES-256-GCM, bảo vệ thông tin đăng nhập không bị trích xuất ngay cả trên các thiết bị đã bị can thiệp quyền quản trị (Rooted devices).
-
-5. **Xác thực khôi phục mật khẩu hai bước qua OTP:**
+   - Phân quyền nghiêm ngặt giữa hai vai trò: `QUANLY` và `NGUOITHUE`.
+   - Ngăn ngừa lỗ hổng tham chiếu đối tượng trực tiếp không an toàn (IDOR): Mọi câu lệnh truy vấn dữ liệu phòng, khách thuê, hợp đồng và hóa đơn của chủ trọ đều bắt buộc kèm điều kiện `WHERE id_quan_ly = ?`, đảm bảo không thể xem hoặc can thiệp trái phép vào dữ liệu ngoài phạm vi cho phép.
+4. **Xác thực khôi phục mật khẩu hai bước qua OTP:**
    - Quy trình khôi phục mật khẩu bắt buộc phải trải qua bước xác minh mã OTP 6 chữ số có giới hạn thời gian hiệu lực (thời hạn 5 phút kể từ lúc khởi tạo) được kiểm soát qua cột `ma_otp` và `thoi_gian_otp`. Mật khẩu chỉ được phép cập nhật mới khi mã OTP còn hạn và trùng khớp chính xác.
+5. **Kiểm định dữ liệu đầu vào (Input Validation):**
+   - Kiểm tra định dạng số điện thoại (10 chữ số), số CCCD (12 chữ số) và độ mạnh mật khẩu ngay tại tầng giao diện trước khi lưu vào cơ sở dữ liệu.
 
-6. **Kiểm định dữ liệu đầu vào (Input Validation):**
-   - Thiết lập quy tắc kiểm tra nghiêm ngặt ngay tại tầng giao diện và tầng logic:
-     - Mật khẩu: Tối thiểu 8 ký tự, bao gồm ít nhất một chữ hoa, một chữ thường, một chữ số.
-     - Số điện thoại: Định dạng chuẩn 10 chữ số của các nhà mạng viễn thông Việt Nam.
-     - Số CCCD: Đúng định dạng 12 chữ số định danh cá nhân hợp lệ.
+### 1.4.6. Bộ dữ liệu thử nghiệm và kiểm thử hệ thống (Dataset Seeding)
+Để phục vụ công tác kiểm thử toàn diện các chức năng ứng dụng, lớp [DatabaseSeeder.java](file:///c:/Personal/School/Android/Android_RoomRentalManagement/Roomzy/app/src/main/java/com/rbys/roomzy/data/DatabaseSeeder.java) tích hợp bộ dữ liệu thực tế được trích xuất trực tiếp từ tệp bảng tính [source_data.xlsx](file:///c:/Personal/School/Android/Android_RoomRentalManagement/Docs/source_data.xlsx):
+1. **Dữ liệu tài khoản & khách thuê:**
+   - 2 tài khoản Quản lý: `chutro1` (Nguyễn Văn Quản Lý - SĐT `0901234567`) và `chutro2` (Huỳnh Đăng Khoa - SĐT `0901234568`).
+   - 60 tài khoản Người thuê: Gồm tài khoản mặc định `khach1` (Trần Thị Thuê Phòng) và 59 tài khoản `khach2` đến `khach60` tương ứng với 59 sinh viên trong danh sách lớp học phần (Cao Hoàng Anh Vũ, Phạm Minh Đức, Trần Duy Long, Nguyễn Việt Tiến, Nguyễn Trọng Hiếu, v.v.). Mật khẩu đồng bộ cho toàn bộ tài khoản thử nghiệm là `Password123@`.
+   - Mỗi khách thuê đều sở hữu mã định danh CCCD 12 số duy nhất (dựa trên MSSV), quê quán tại các tỉnh thành thực tế và ngày sinh hợp lệ.
+2. **Dữ liệu phòng trọ:**
+   - Khởi tạo 20 phòng trọ thuộc 4 tầng (P.101 đến P.405) với diện tích từ 16m² đến 35m², đơn giá thuê từ 2.000.000đ đến 3.800.000đ/tháng, bao gồm 13 phòng đang thuê (`DANG_THUE`), 5 phòng còn trống (`TRONG`) và 2 phòng đang sửa chữa (`SUA_CHUA`).
+3. **Dữ liệu hợp đồng:**
+   - 13 hợp đồng đang có hiệu lực (`HIEU_LUC`) liên kết các phòng đang thuê với khách thuê đại diện.
+   - 4 hợp đồng đã thanh lý (`DA_THANH_LY`) trong năm 2025 phục vụ kiểm thử tính năng tra cứu lịch sử hợp đồng.
+4. **Dữ liệu dịch vụ & hóa đơn:**
+   - 6 loại dịch vụ tiện ích hoàn chỉnh: Điện sinh hoạt (3.500 đ/kWh), Nước máy (15.000 đ/Khối), Wifi cáp quang (50.000 đ/Phòng), Vệ sinh - Rác (30.000 đ/Phòng), Giữ xe máy (100.000 đ/Xe), Phí quản lý & bảo trì (50.000 đ/Phòng).
+   - Hóa đơn tháng `2026-09` đã thu toàn bộ (`DA_THU`) và hóa đơn tháng `2026-10` kết hợp trạng thái `DA_THU` và `CHUA_THU`, kèm đầy đủ bản ghi bóc tách chi tiết dịch vụ (`chitiethoadon`) để kiểm thử tính năng tính toán dòng tiền và xác nhận thanh toán.
+5. **Dữ liệu phản hồi sự cố kỹ thuật:**
+   - 10 phiếu phản ánh sự cố thực tế với đầy đủ 3 trạng thái: `CHO_XU_LY` (Chờ xử lý), `DANG_SUA` (Đang sửa chữa) và `HOAN_TAT` (Hoàn tất).
 
 ---
 
 ## 1.5. Vai trò các thành viên
 
-*Tên nhóm: Nhóm Roomzy*
+*Tên nhóm: Nhóm Roomzy (Nhóm 4)*  
+*Học phần: Phát triển ứng dụng di động*  
+*Giảng viên hướng dẫn: ThS. Nguyễn Kim Duy*
 
 Kế hoạch phân công nhiệm vụ của các thành viên trong nhóm được xác định dựa trên thế mạnh chuyên môn và vai trò trong đồ án:
 
 | STT | MSSV | Họ tên | Vai trò | Nội dung thực hiện |
 |:---:|:---:|:---|:---|:---|
-| **1** | **2324802010254** | **Huỳnh Đăng Khoa** | **Leader**<br>**Database Developer**<br>**Android Developer** | - Chịu trách nhiệm điều phối tiến độ, phân chia nhiệm vụ cho các thành viên trong nhóm.<br>- Khảo sát yêu cầu nghiệp vụ và thiết kế mô hình cơ sở dữ liệu quan hệ SQLite chuẩn 3NF.<br>- Thiết lập kiến trúc an toàn thông tin: Mã hóa băm mật khẩu BCrypt, phòng chống SQL Injection, phân quyền RBAC và kiểm soát dữ liệu theo tài khoản quản lý (`id_quan_ly`).<br>- Xây dựng các lớp khởi tạo CSDL (`SQLiteOpenHelper`) và các lớp thao tác dữ liệu (Data Access Object - DAO).<br>- Hiện thực lập trình các màn hình chính: Bảng điều khiển Quản lý, Quản lý danh mục phòng trọ, Ghi nhận chỉ số điện nước, Khởi tạo và quản lý hóa đơn tháng.<br>- Quản lý kho mã nguồn dự án trên GitHub và thực hiện tích hợp mã nguồn. |
+| **1** | **2324802010254** | **Huỳnh Đăng Khoa** | **Leader**<br>**Database Developer**<br>**Android Developer** | - Chịu trách nhiệm điều phối tiến độ, phân chia nhiệm vụ cho các thành viên trong nhóm.<br>- Khảo sát yêu cầu nghiệp vụ và thiết kế mô hình cơ sở dữ liệu quan hệ SQLite chuẩn 3NF.<br>- Thiết lập kiến trúc an toàn thông tin: Băm mật khẩu BCrypt, phòng chống SQL Injection, phân quyền RBAC và kiểm soát dữ liệu theo tài khoản quản lý (`id_quan_ly`).<br>- Xây dựng các lớp khởi tạo CSDL (`DBHelper` v4) và các lớp nguồn dữ liệu (`*DataSource`).<br>- Hiện thực lập trình các màn hình: Bảng điều khiển Quản lý, Quản lý danh mục phòng trọ, Ghi nhận chỉ số điện nước, Khởi tạo và quản lý hóa đơn tháng.<br>- Quản lý kho mã nguồn dự án trên GitHub và thực hiện tích hợp mã nguồn. |
 | **2** | **2324802010265** | **Đỗ Tuấn Kiệt** | **Reporter**<br>**Presenter**<br>**Android Developer** | - Khảo sát thực tế nghiệp vụ, xây dựng hệ thống ca sử dụng (Use Case UML) và làm rõ các mối quan hệ `<<include>>`, `<<extend>>`.<br>- Thiết kế layout giao diện người dùng (XML) theo quy chuẩn Material Design 3 trên Android Studio.<br>- Hiện thực lập trình phân hệ Xác thực & Bảo mật: Màn hình Đăng nhập, Đăng ký, Quên mật khẩu, Xác thực OTP, Đặt lại mật khẩu, Đổi mật khẩu và Quản lý hồ sơ cá nhân.<br>- Hiện thực các màn hình: Quản lý khách thuê, Quản lý hợp đồng, Phản ánh sự cố và Báo cáo thống kê thu chi.<br>- Soạn thảo toàn văn tài liệu báo cáo Đồ án môn học theo đúng mẫu quy định của nhà trường.<br>- Thiết kế slide thuyết trình và chuẩn bị kịch bản demo ứng dụng trong buổi báo cáo bảo vệ đồ án. |
