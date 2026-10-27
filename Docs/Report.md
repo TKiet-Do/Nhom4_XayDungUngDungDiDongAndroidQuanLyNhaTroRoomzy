@@ -420,7 +420,7 @@ Lưu tổng hợp tài chính phát sinh theo từng chu kỳ tháng của hợp
 | `chi_so_nuoc_moi`| `REAL` | NOT NULL DEFAULT 0 | Chỉ số nước cuối kỳ (m³, >= chỉ số cũ) |
 
 #### 7. Bảng `chitiethoadon` (Bảng kê chi tiết từng dòng hóa đơn)
-Bóc tách chi tiết từng khoản phụ thu trên hóa đơn, phục vụ công tác đối soát và minh bạch tài chính.
+Bóc tách chi tiết từng khoản phụ thu trên hóa đơn, phục vụ công tác đối soát và minh bạch tài chính. Thiết kế hỗ trợ lưu vết lịch sử biến động đơn giá và chỉ số đo lường công tơ.
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Diễn giải |
 |:---|:---|:---|:---|
@@ -428,6 +428,9 @@ Bóc tách chi tiết từng khoản phụ thu trên hóa đơn, phục vụ cô
 | `id_hoa_don` | `INTEGER` | NOT NULL, FK(`hoadon.id`) | Khóa ngoại trỏ về hóa đơn tổng |
 | `id_dich_vu` | `INTEGER` | NOT NULL, FK(`dichvu.id`) | Khóa ngoại trỏ về danh mục dịch vụ |
 | `so_luong` | `REAL` | NOT NULL DEFAULT 1 | Sản lượng sử dụng thực tế trong kỳ |
+| `don_gia` | `REAL` | NOT NULL | Đơn giá dịch vụ tại thời điểm lập hóa đơn |
+| `chi_so_cu` | `REAL` | NOT NULL DEFAULT 0 | Chỉ số công tơ đầu kỳ (đối với dịch vụ đồng hồ) |
+| `chi_so_moi` | `REAL` | NOT NULL DEFAULT 0 | Chỉ số công tơ cuối kỳ (đối với dịch vụ đồng hồ) |
 | `thanh_tien` | `REAL` | NOT NULL | Thành tiền chi tiết = `so_luong * don_gia` (VNĐ) |
 
 #### 8. Bảng `phanhoi` (Phiếu phản ánh sự cố kỹ thuật hạ tầng)
@@ -443,7 +446,32 @@ Kênh tiếp nhận chính thức các yêu cầu sửa chữa, khắc phục c�
 | `ngay_gui` | `TEXT` | NOT NULL | Thời điểm gửi phiếu (`YYYY-MM-DD HH:MM:SS`) |
 | `trang_thai_xu_ly`| `TEXT` | NOT NULL DEFAULT 'CHO_XU_LY' | Tiến độ: `'CHO_XU_LY'`, `'DANG_SUA'`, `'HOAN_TAT'` |
 
-### 1.4.3. Giải pháp an toàn thông tin và bảo mật cơ sở dữ liệu
+### 1.4.3. Đánh giá chuẩn hóa cơ sở dữ liệu (Chuẩn 3NF - Third Normal Form)
+Hệ thống cơ sở dữ liệu SQLite của Roomzy được thiết kế và kiểm chứng tuân thủ nghiêm ngặt **Dạng chuẩn 3 (3NF)**:
+1. **Dạng chuẩn 1 (1NF - First Normal Form):**
+   - Mọi thuộc tính trong tất cả các bảng đều có giá trị nguyên tố (Atomic values), không chứa thuộc tính phức hợp hoặc danh sách giá trị lặp (Repeating groups).
+   - Mỗi bảng đều sở hữu khóa chính định danh duy nhất (`id` kiểu `INTEGER PRIMARY KEY AUTOINCREMENT`).
+2. **Dạng chuẩn 2 (2NF - Second Normal Form):**
+   - Đạt chuẩn 1NF.
+   - Toàn bộ các bảng sử dụng khóa chính đơn tính chất (`id`), do đó không tồn tại phụ thuộc hàm bộ phận vào một phần của khóa chính (Partial functional dependency). Mọi thuộc tính không khóa đều phụ thuộc đầy đủ vào khóa chính của bảng.
+3. **Dạng chuẩn 3 (3NF - Third Normal Form):**
+   - Đạt chuẩn 2NF.
+   - Không tồn tại phụ thuộc hàm bắc cầu (Transitive functional dependency) giữa các thuộc tính không khóa. Mọi thuộc tính không khóa đều phụ thuộc trực tiếp vào khóa chính.
+   - Cụ thể: Bảng `chitiethoadon` lưu trữ chỉ số tiêu thụ (`chi_so_cu`, `chi_so_moi`) gắn liền với bản ghi dịch vụ phát sinh của từng kỳ, độc lập với các dịch vụ khác. Nếu khu trọ mở rộng bổ sung đồng hồ sạc xe điện, nước nóng năng lượng mặt trời, cấu trúc bảng không bị xáo trộn. Bảng `hoadon` lưu trữ tổng giá trị thanh toán thực tế của chu kỳ để duy trì tính bất biến của chứng từ tài chính mà không suy diễn bắc cầu từ các bảng cấu hình hiện tại.
+
+### 1.4.4. Kiến trúc tổ chức mã nguồn và quản lý dữ liệu (Kế thừa từ dự án mẫu EmployeeManagement)
+Để đảm bảo tính nhất quán, đơn giản, dễ đọc và dễ bảo trì, dự án áp dụng mô hình tổ chức phẳng chuẩn mực như dự án tham chiếu `EmployeeManagement`:
+1. **Bố trí gói mã nguồn phẳng (Flat Package Layout):**
+   - Toàn bộ các lớp giao diện (`Activity`), mô hình (`Model`), nguồn dữ liệu (`*DataSource`), bộ tiếp hợp (`*Adapter`) và tiện ích hệ thống được đặt trực tiếp trong package gốc `com.rbys.roomzy`, không chia tách thành các subpackage con phân mảnh.
+2. **Lớp trợ giúp CSDL `DBHelper`:**
+   - Kế thừa trực tiếp `SQLiteOpenHelper`, khai báo các hằng số tên bảng (`TABLE_*`), tên cột (`FIELD_*`), câu lệnh `CREATE TABLE` trong mảng `query_list` và hàm `seedDefaultData()` khởi tạo dữ liệu quản trị viên mẫu.
+3. **Mô hình truy xuất dữ liệu `*DataSource`:**
+   - Thay thế mô hình DAO truyền thống bằng các lớp quản lý nguồn dữ liệu trực tiếp: `TaiKhoanDataSource`, `PhongTroDataSource`, `KhachThueDataSource`, `HopDongDataSource`, `DichVuDataSource`, `HoaDonDataSource`, `PhanHoiDataSource`.
+   - Mỗi DataSource đảm bảo cơ chế đóng/mở kết nối rõ ràng (`open()`, `close()`), kích hoạt ràng buộc khóa ngoại `PRAGMA foreign_keys=ON;`, và thao tác với `ContentValues`, `Cursor` theo các phương thức CRUD an toàn.
+4. **Mô hình dữ liệu (Models):**
+   - Hiện thực giao diện `Serializable`, hỗ trợ truyền/nhận đối tượng nguyên vẹn giữa các `Activity` thông qua `Intent` và `Bundle`.
+
+### 1.4.5. Giải pháp an toàn thông tin và bảo mật cơ sở dữ liệu
 Để đảm bảo an toàn cho ứng dụng và bảo vệ dữ liệu nhạy cảm của khách thuê trên thiết bị di động, hệ thống triển khai các giải pháp bảo mật kỹ thuật sau:
 
 1. **Bảo mật lưu trữ mật khẩu (Password Hashing with Salt):**

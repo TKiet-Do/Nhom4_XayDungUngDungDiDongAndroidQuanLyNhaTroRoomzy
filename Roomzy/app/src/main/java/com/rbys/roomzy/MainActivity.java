@@ -5,12 +5,6 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.rbys.roomzy.activity.DangNhapActivity;
-import com.rbys.roomzy.activity.GiaoDienChuTro.ManagerDashboardActivity;
-import com.rbys.roomzy.activity.GiaoDienNguoiThue.NguoiThueTrangChuActivity;
-import com.rbys.roomzy.database.DatabaseSeeder;
-import com.rbys.roomzy.utils.SessionManager;
-
 public class MainActivity extends AppCompatActivity {
 
     @Override

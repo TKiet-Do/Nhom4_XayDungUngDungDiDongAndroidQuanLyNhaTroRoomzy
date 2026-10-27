@@ -23,124 +23,124 @@
         </activity>
 
         <activity
-            android:name=".activity.DangNhapActivity"
+            android:name=".DangNhapActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.DangKyActivity"
+            android:name=".DangKyActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.QuenMatKhauActivity"
+            android:name=".QuenMatKhauActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.XacThucOtpActivity"
+            android:name=".XacThucOtpActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.DatLaiMatKhauActivity"
+            android:name=".DatLaiMatKhauActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.DoiMatKhauActivity"
+            android:name=".DoiMatKhauActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.HoSoCaNhanActivity"
+            android:name=".HoSoCaNhanActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- GiaoDienChuTro -->
+        <!-- Giao dien quan ly (Chu tro) -->
         <activity
-            android:name=".activity.GiaoDienChuTro.ManagerDashboardActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".activity.GiaoDienChuTro.DanhSachPhongActivity"
+            android:name=".ManagerDashboardActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienChuTro.ThemSuaPhongActivity"
+            android:name=".DanhSachPhongActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienChuTro.ChiTietPhongActivity"
+            android:name=".ThemSuaPhongActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienChuTro.DanhSachKhachThueActivity"
+            android:name=".ChiTietPhongActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienChuTro.ThemSuaKhachThueActivity"
+            android:name=".DanhSachKhachThueActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienChuTro.DanhSachHopDongActivity"
+            android:name=".ThemSuaKhachThueActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienChuTro.LapHopDongActivity"
+            android:name=".DanhSachHopDongActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienChuTro.GhiChiSoDienNuocActivity"
+            android:name=".LapHopDongActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienChuTro.DanhSachHoaDonActivity"
+            android:name=".GhiChiSoDienNuocActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienChuTro.ChiTietHoaDonActivity"
+            android:name=".DanhSachHoaDonActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienChuTro.XuLyPhanHoiActivity"
+            android:name=".ChiTietHoaDonActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienChuTro.ThongKeBaoCaoActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <!-- GiaoDienNguoiThue -->
-        <activity
-            android:name=".activity.GiaoDienNguoiThue.NguoiThueTrangChuActivity"
+            android:name=".XuLyPhanHoiActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienNguoiThue.NguoiThueHopDongActivity"
+            android:name=".ThongKeBaoCaoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Giao dien nguoi thue -->
+        <activity
+            android:name=".NguoiThueTrangChuActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienNguoiThue.NguoiThueHoaDonActivity"
+            android:name=".NguoiThueHopDongActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activity.GiaoDienNguoiThue.GuiPhanHoiActivity"
+            android:name=".NguoiThueHoaDonActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".GuiPhanHoiActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
