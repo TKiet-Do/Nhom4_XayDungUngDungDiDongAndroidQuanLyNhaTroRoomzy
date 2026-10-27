@@ -43,8 +43,9 @@ public class DatabaseSeeder {
             ContentValues admin1 = new ContentValues();
             admin1.put(DBHelper.FIELD_TAIKHOAN_TEN_DANG_NHAP, "chutro1");
             admin1.put(DBHelper.FIELD_TAIKHOAN_MAT_KHAU, passwordHash);
-            admin1.put(DBHelper.FIELD_TAIKHOAN_HO_TEN, "Nguyễn Văn Quản Lý");
-            admin1.put(DBHelper.FIELD_TAIKHOAN_SO_DIEN_THOAI, "0901234567");
+            admin1.put(DBHelper.FIELD_TAIKHOAN_HO_TEN, "Huỳnh Đăng Khoa");
+            admin1.put(DBHelper.FIELD_TAIKHOAN_SO_DIEN_THOAI, "0373819370");
+            admin1.put(DBHelper.FIELD_TAIKHOAN_EMAIL, "dangkhoaforhost@gmail.com");
             admin1.put(DBHelper.FIELD_TAIKHOAN_VAI_TRO, "QUANLY");
             admin1.put(DBHelper.FIELD_TAIKHOAN_TRANG_THAI, "HOAT_DONG");
             long adminId = db.insertWithOnConflict(DBHelper.TABLE_TAIKHOAN, null, admin1, SQLiteDatabase.CONFLICT_IGNORE);
@@ -54,6 +55,7 @@ public class DatabaseSeeder {
             admin2.put(DBHelper.FIELD_TAIKHOAN_MAT_KHAU, passwordHash);
             admin2.put(DBHelper.FIELD_TAIKHOAN_HO_TEN, "Huỳnh Đăng Khoa");
             admin2.put(DBHelper.FIELD_TAIKHOAN_SO_DIEN_THOAI, "0901234568");
+            admin2.put(DBHelper.FIELD_TAIKHOAN_EMAIL, "chutro2@gmail.com");
             admin2.put(DBHelper.FIELD_TAIKHOAN_VAI_TRO, "QUANLY");
             admin2.put(DBHelper.FIELD_TAIKHOAN_TRANG_THAI, "HOAT_DONG");
             db.insertWithOnConflict(DBHelper.TABLE_TAIKHOAN, null, admin2, SQLiteDatabase.CONFLICT_IGNORE);

@@ -56,40 +56,78 @@ public class QuenMatKhauActivity extends BaseActivity {
     }
 
     private void handleSendOtp() {
-        String phone = etPhone.getText() != null ? etPhone.getText().toString().trim() : "";
+        String input = etPhone.getText() != null ? etPhone.getText().toString().trim() : "";
         tilPhone.setError(null);
 
-        if (TextUtils.isEmpty(phone)) {
-            tilPhone.setError("Vui lòng nhập số điện thoại");
+        if (TextUtils.isEmpty(input)) {
+            tilPhone.setError("Vui lòng nhập Email hoặc Số điện thoại");
             etPhone.requestFocus();
             return;
         }
 
-        TaiKhoan tk = taiKhoanDataSource.layTheoSoDienThoai(phone);
+        TaiKhoan tk = taiKhoanDataSource.layTheoEmailHoacSoDienThoai(input);
         if (tk == null) {
-            tilPhone.setError("Số điện thoại chưa được đăng ký trong hệ thống");
+            tilPhone.setError("Không tìm thấy tài khoản với Email hoặc Số điện thoại này");
             etPhone.requestFocus();
             return;
         }
+
+        String recipientEmail = tk.getEmail();
+        if (TextUtils.isEmpty(recipientEmail)) {
+            if (input.contains("@")) {
+                recipientEmail = input;
+            } else {
+                tilPhone.setError("Tài khoản chưa có Email để nhận OTP. Vui lòng nhập địa chỉ Email!");
+                return;
+            }
+        }
+
+        btnSendOtp.setEnabled(false);
+        btnSendOtp.setText("ĐANG GỬI EMAIL...");
 
         String otp = String.format(Locale.getDefault(), "%06d", new Random().nextInt(1000000));
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
         String currentTime = sdf.format(new Date());
 
         boolean updated = taiKhoanDataSource.capNhatOtp(tk.getId(), otp, currentTime);
-        if (updated) {
-            Toast.makeText(this, "Mã OTP thử nghiệm của bạn là: " + otp, Toast.LENGTH_LONG).show();
-
-            Intent intent = new Intent(this, XacThucOtpActivity.class);
-            Bundle bundle = new Bundle();
-            bundle.putInt("user_id", tk.getId());
-            bundle.putString("phone", phone);
-            bundle.putSerializable("taiKhoan", tk);
-            intent.putExtras(bundle);
-            startActivity(intent);
-            finish();
-        } else {
+        if (!updated) {
+            btnSendOtp.setEnabled(true);
+            btnSendOtp.setText("GỬI MÃ XÁC THỰC OTP");
             Toast.makeText(this, "Không thể khởi tạo mã OTP, vui lòng thử lại!", Toast.LENGTH_SHORT).show();
+            return;
         }
+
+        final String finalEmail = recipientEmail;
+        com.rbys.roomzy.util.EmailHelper.sendOtpEmail(recipientEmail, otp, new com.rbys.roomzy.util.EmailHelper.EmailCallback() {
+            @Override
+            public void onSuccess() {
+                Toast.makeText(QuenMatKhauActivity.this, "Đã gửi mã OTP tới " + finalEmail, Toast.LENGTH_LONG).show();
+
+                Intent intent = new Intent(QuenMatKhauActivity.this, XacThucOtpActivity.class);
+                Bundle bundle = new Bundle();
+                bundle.putInt("user_id", tk.getId());
+                bundle.putString("phone", finalEmail);
+                bundle.putSerializable("taiKhoan", tk);
+                intent.putExtras(bundle);
+                startActivity(intent);
+                finish();
+            }
+
+            @Override
+            public void onError(String errorMessage) {
+                btnSendOtp.setEnabled(true);
+                btnSendOtp.setText("GỬI MÃ XÁC THỰC OTP");
+                Toast.makeText(QuenMatKhauActivity.this, "Gửi mail thất bại: " + errorMessage + ". Mã OTP test: " + otp, Toast.LENGTH_LONG).show();
+
+                Intent intent = new Intent(QuenMatKhauActivity.this, XacThucOtpActivity.class);
+                Bundle bundle = new Bundle();
+                bundle.putInt("user_id", tk.getId());
+                bundle.putString("phone", finalEmail);
+                bundle.putSerializable("taiKhoan", tk);
+                intent.putExtras(bundle);
+                startActivity(intent);
+                finish();
+            }
+        });
     }
 }

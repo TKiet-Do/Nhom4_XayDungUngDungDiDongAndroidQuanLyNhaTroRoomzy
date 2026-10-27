@@ -10,6 +10,7 @@ public class TaiKhoan implements Serializable {
     private String soDienThoai;
     private String vaiTro;
     private String trangThai;
+    private String email;
     private String maOtp;
     private String thoiGianOtp;
 
@@ -50,6 +51,8 @@ public class TaiKhoan implements Serializable {
     public void setVaiTro(String vaiTro) { this.vaiTro = vaiTro; }
     public String getTrangThai() { return trangThai; }
     public void setTrangThai(String trangThai) { this.trangThai = trangThai; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
     public String getMaOtp() { return maOtp; }
     public void setMaOtp(String maOtp) { this.maOtp = maOtp; }
     public String getThoiGianOtp() { return thoiGianOtp; }

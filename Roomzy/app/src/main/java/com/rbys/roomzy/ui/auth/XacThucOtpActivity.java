@@ -59,7 +59,7 @@ public class XacThucOtpActivity extends BaseActivity {
         tvPhoneInfo = findViewById(R.id.tvPhoneInfo);
 
         if (!TextUtils.isEmpty(phone)) {
-            tvPhoneInfo.setText("Mã xác thực đã được gửi tới số " + phone + ". Mã có hiệu lực trong 5 phút.");
+            tvPhoneInfo.setText("Mã xác thực đã được gửi tới " + phone + ". Mã có hiệu lực trong 5 phút.");
         }
     }
 

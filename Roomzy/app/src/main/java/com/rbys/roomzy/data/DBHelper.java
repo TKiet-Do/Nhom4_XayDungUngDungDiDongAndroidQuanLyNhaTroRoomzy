@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class DBHelper extends SQLiteOpenHelper {
 
     public static final String DATABASE_NAME = "roomzy.db";
-    public static final int DATABASE_VERSION = 4;
+    public static final int DATABASE_VERSION = 5;
     private static DBHelper instance;
 
     public static final String TABLE_TAIKHOAN = "taikhoan";
@@ -28,6 +28,7 @@ public class DBHelper extends SQLiteOpenHelper {
     public static final String FIELD_TAIKHOAN_MAT_KHAU = "mat_khau";
     public static final String FIELD_TAIKHOAN_HO_TEN = "ho_ten";
     public static final String FIELD_TAIKHOAN_SO_DIEN_THOAI = "so_dien_thoai";
+    public static final String FIELD_TAIKHOAN_EMAIL = "email";
     public static final String FIELD_TAIKHOAN_VAI_TRO = "vai_tro";
     public static final String FIELD_TAIKHOAN_TRANG_THAI = "trang_thai";
     public static final String FIELD_TAIKHOAN_MA_OTP = "ma_otp";
@@ -115,6 +116,7 @@ public class DBHelper extends SQLiteOpenHelper {
                 FIELD_TAIKHOAN_MAT_KHAU + " TEXT NOT NULL, " +
                 FIELD_TAIKHOAN_HO_TEN + " TEXT NOT NULL, " +
                 FIELD_TAIKHOAN_SO_DIEN_THOAI + " TEXT NOT NULL UNIQUE, " +
+                FIELD_TAIKHOAN_EMAIL + " TEXT, " +
                 FIELD_TAIKHOAN_VAI_TRO + " TEXT NOT NULL, " +
                 FIELD_TAIKHOAN_TRANG_THAI + " TEXT NOT NULL DEFAULT 'HOAT_DONG', " +
                 FIELD_TAIKHOAN_MA_OTP + " TEXT, " +

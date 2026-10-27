@@ -67,7 +67,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="20dp"
-                    android:text="Nhập số điện thoại đã đăng ký để nhận mã OTP 6 số xác thực."
+                    android:text="Nhập Email hoặc Số điện thoại tài khoản để nhận mã OTP 6 số gửi về hòm thư Gmail."
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
 
@@ -77,7 +77,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="24dp"
-                    android:hint="Số điện thoại đăng ký"
+                    android:hint="Email hoặc Số điện thoại"
                     app:boxCornerRadiusBottomEnd="12dp"
                     app:boxCornerRadiusBottomStart="12dp"
                     app:boxCornerRadiusTopEnd="12dp"
@@ -87,7 +87,7 @@
                         android:id="@+id/etPhone"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="phone"
+                        android:inputType="textEmailAddress"
                         android:maxLines="1" />
                 </com.google.android.material.textfield.TextInputLayout>
 

@@ -49,6 +49,7 @@ public class TaiKhoanDataSource {
         values.put(DBHelper.FIELD_TAIKHOAN_MAT_KHAU, hashedPassword);
         values.put(DBHelper.FIELD_TAIKHOAN_HO_TEN, tk.getHoTen());
         values.put(DBHelper.FIELD_TAIKHOAN_SO_DIEN_THOAI, tk.getSoDienThoai());
+        if (tk.getEmail() != null) values.put(DBHelper.FIELD_TAIKHOAN_EMAIL, tk.getEmail());
         values.put(DBHelper.FIELD_TAIKHOAN_VAI_TRO, tk.getVaiTro());
         values.put(DBHelper.FIELD_TAIKHOAN_TRANG_THAI, "HOAT_DONG");
         return db.insertWithOnConflict(DBHelper.TABLE_TAIKHOAN, null, values, SQLiteDatabase.CONFLICT_IGNORE);
@@ -106,6 +107,19 @@ public class TaiKhoanDataSource {
         SQLiteDatabase db = getDb();
         Cursor cursor = db.query(DBHelper.TABLE_TAIKHOAN, null,
                 DBHelper.FIELD_TAIKHOAN_SO_DIEN_THOAI + " = ?", new String[]{soDienThoai}, null, null, null);
+        TaiKhoan tk = null;
+        if (cursor != null && cursor.moveToFirst()) {
+            tk = cursorToTaiKhoan(cursor);
+            cursor.close();
+        }
+        return tk;
+    }
+
+    public TaiKhoan layTheoEmailHoacSoDienThoai(String input) {
+        SQLiteDatabase db = getDb();
+        Cursor cursor = db.query(DBHelper.TABLE_TAIKHOAN, null,
+                DBHelper.FIELD_TAIKHOAN_EMAIL + " = ? OR " + DBHelper.FIELD_TAIKHOAN_SO_DIEN_THOAI + " = ? OR " + DBHelper.FIELD_TAIKHOAN_TEN_DANG_NHAP + " = ?",
+                new String[]{input, input, input}, null, null, null);
         TaiKhoan tk = null;
         if (cursor != null && cursor.moveToFirst()) {
             tk = cursorToTaiKhoan(cursor);
@@ -189,6 +203,8 @@ public class TaiKhoanDataSource {
         tk.setMatKhau(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_MAT_KHAU)));
         tk.setHoTen(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_HO_TEN)));
         tk.setSoDienThoai(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_SO_DIEN_THOAI)));
+        int emailIdx = cursor.getColumnIndex(DBHelper.FIELD_TAIKHOAN_EMAIL);
+        if (emailIdx != -1 && !cursor.isNull(emailIdx)) tk.setEmail(cursor.getString(emailIdx));
         tk.setVaiTro(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_VAI_TRO)));
         tk.setTrangThai(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_TRANG_THAI)));
         int otpIdx = cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_MA_OTP);
