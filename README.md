@@ -118,30 +118,14 @@ Android_RoomRentalManagement/
 
 ### 2. Chi tiết Gói Mã Nguồn Java (`Roomzy/app/src/main/java/com/rbys/roomzy/`)
 
-Mã nguồn ứng dụng bao gồm **49 lớp Java** được tổ chức chặt chẽ theo từng nhóm trách nhiệm:
+Mã nguồn ứng dụng bao gồm **49 lớp Java** được tổ chức theo cấu trúc phân gói (packages) rõ ràng, khoa học:
 
 ```
 com.rbys.roomzy/
 │
-├── [CƠ CẤU NỀN TẢNG & ĐIỀU HƯỚNG]
-│   ├── MainActivity.java                    # Entry point: Nạp dữ liệu mẫu ban đầu, kiểm tra Session điều hướng
-│   ├── BaseActivity.java                    # Lớp Activity cơ sở: Tự động ẩn bàn phím ảo khi chạm ngoài EditText
-│   └── SessionManager.java                  # Quản lý phiên làm việc bằng EncryptedSharedPreferences (AES-256)
+├── MainActivity.java                        # Entry point: Nạp dữ liệu mẫu ban đầu, kiểm tra Session điều hướng
 │
-├── [CƠ SỞ DỮ LIỆU & NẠP DỮ LIỆU MẪU]
-│   ├── DBHelper.java                        # Quản lý vòng đời SQLite (roomzy.db, v3, 8 bảng, bật foreign_keys)
-│   └── DatabaseSeeder.java                  # Tự động nạp tài khoản mẫu, phòng trọ, dịch vụ, hóa đơn khi rỗng
-│
-├── [TẦNG TRUY VẤN DỮ LIỆU (DATA SOURCES)]
-│   ├── TaiKhoanDataSource.java              # Nghiệp vụ tài khoản: Đăng ký, đăng nhập (BCrypt), OTP, đổi mật khẩu
-│   ├── PhongTroDataSource.java              # Thao tác phòng trọ: CRUD, lọc phòng trống/đang thuê, thống kê số lượng
-│   ├── KhachThueDataSource.java             # Quản lý khách thuê: Thêm/sửa, kiểm tra trùng CCCD, tìm kiếm hồ sơ
-│   ├── HopDongDataSource.java               # Hợp đồng thuê: Lập hợp đồng, cập nhật trạng thái phòng, kiểm tra hiệu lực
-│   ├── DichVuDataSource.java                # Danh mục dịch vụ: Đơn giá điện, nước, internet, rác theo chủ trọ
-│   ├── HoaDonDataSource.java                # Hóa đơn & chi tiết: Tính tiền điện nước, lập hóa đơn, xác nhận thu tiền
-│   └── PhanHoiDataSource.java               # Phản hồi sự cố: Tiếp nhận báo hỏng, đổi trạng thái Đang/Đã xử lý
-│
-├── [CÁC LỚP THỰC THỂ DỮ LIỆU (POJO MODELS)]
+├── model/                                   # CÁC LỚP THỰC THỂ DỮ LIỆU (POJO MODELS)
 │   ├── TaiKhoan.java                        # Model tài khoản người dùng và vai trò (QUANLY / NGUOITHUE)
 │   ├── PhongTro.java                        # Model thông tin phòng, giá thuê gốc, diện tích, sức chứa
 │   ├── KhachThue.java                       # Model thông tin cá nhân khách thuê, số CCCD, ngày sinh, quê quán
@@ -151,42 +135,59 @@ com.rbys.roomzy/
 │   ├── ChiTietHoaDon.java                   # Model từng dòng chi tiết dịch vụ cấu thành nên tổng hóa đơn
 │   └── PhanHoi.java                         # Model phiếu báo cáo sự cố kỹ thuật cơ sở vật chất
 │
-├── [MÀN HÌNH XÁC THỰC & HỒ SƠ (7 ACTIVITIES)]
-│   ├── DangNhapActivity.java                # Màn hình đăng nhập, phân luồng theo vai trò người dùng
-│   ├── DangKyActivity.java                  # Màn hình đăng ký tài khoản Quản lý mới (kiểm tra trùng username/SĐT)
-│   ├── QuenMatKhauActivity.java             # Màn hình nhập số điện thoại để tạo mã OTP ngẫu nhiên 6 chữ số
-│   ├── XacThucOtpActivity.java              # Màn hình đối soát mã OTP 6 số (thời hạn hiệu lực 5 phút)
-│   ├── DatLaiMatKhauActivity.java           # Màn hình thiết lập mật khẩu mới sau khi xác thực OTP thành công
-│   ├── DoiMatKhauActivity.java              # Màn hình đổi mật khẩu định kỳ trong ứng dụng
-│   └── HoSoCaNhanActivity.java              # Màn hình xem và cập nhật thông tin cá nhân (họ tên, số điện thoại)
+├── data/                                    # TẦNG DỮ LIỆU & NẠP SEED DATA (DATA LAYER)
+│   ├── DBHelper.java                        # Quản lý vòng đời SQLite (roomzy.db, v3, 8 bảng, bật foreign_keys)
+│   ├── DatabaseSeeder.java                  # Tự động nạp tài khoản mẫu, phòng trọ, dịch vụ, hóa đơn khi rỗng
+│   ├── TaiKhoanDataSource.java              # Nghiệp vụ tài khoản: Đăng ký, đăng nhập (BCrypt), OTP, đổi mật khẩu
+│   ├── PhongTroDataSource.java              # Thao tác phòng trọ: CRUD, lọc phòng trống/đang thuê, thống kê số lượng
+│   ├── KhachThueDataSource.java             # Quản lý khách thuê: Thêm/sửa, kiểm tra trùng CCCD, tìm kiếm hồ sơ
+│   ├── HopDongDataSource.java               # Hợp đồng thuê: Lập hợp đồng, cập nhật trạng thái phòng, kiểm tra hiệu lực
+│   ├── DichVuDataSource.java                # Danh mục dịch vụ: Đơn giá điện, nước, internet, rác theo chủ trọ
+│   ├── HoaDonDataSource.java                # Hóa đơn & chi tiết: Tính tiền điện nước, lập hóa đơn, xác nhận thu tiền
+│   └── PhanHoiDataSource.java               # Phản hồi sự cố: Tiếp nhận báo hỏng, đổi trạng thái Đang/Đã xử lý
 │
-├── [MÀN HÌNH PHÂN HỆ QUẢN LÝ / CHỦ TRỌ (9 ACTIVITIES)]
-│   ├── ManagerDashboardActivity.java        # Dashboard trung tâm: Chỉ số nhanh (phòng, hóa đơn, sự cố), menu điều hướng
-│   ├── DanhSachPhongActivity.java           # Quản lý danh mục phòng: Tìm kiếm, lọc theo trạng thái (Trống / Đang thuê)
-│   ├── ThemSuaPhongActivity.java            # Form thêm mới hoặc cập nhật thông tin phòng trọ
-│   ├── ChiTietPhongActivity.java            # Xem chi tiết cấu hình phòng, giá thuê, hợp đồng và khách đang thuê
-│   ├── DanhSachKhachThueActivity.java       # Danh bạ khách thuê: Tìm kiếm theo tên, CCCD, số điện thoại
-│   ├── ThemSuaKhachThueActivity.java        # Form thêm mới / cập nhật hồ sơ khách thuê và số CCCD
-│   ├── DanhSachHopDongActivity.java         # Danh sách hợp đồng thuê nhà kèm trạng thái hiệu lực
-│   ├── LapHopDongActivity.java              # Form lập hợp đồng thuê mới, liên kết phòng trống và khách thuê
-│   ├── GhiChiSoDienNuocActivity.java        # Chốt chỉ số điện nước định kỳ, tự động kiểm tra chống ghi lùi số
-│   ├── DanhSachHoaDonActivity.java          # Danh sách hóa đơn tháng, lọc theo trạng thái Đã thu / Chưa thu
-│   ├── ChiTietHoaDonActivity.java           # Bảng kê chi tiết từng khoản mục và nút bấm xác nhận thu tiền
-│   ├── XuLyPhanHoiActivity.java             # Danh sách báo hỏng từ khách và cập nhật tiến độ xử lý sửa chữa
-│   └── ThongKeBaoCaoActivity.java           # Báo cáo tài chính: Doanh thu đã thu, còn nợ và tỷ lệ lấp đầy phòng trọ
+├── adapter/                                 # CÁC BỘ ADAPTER HIỂN THỊ RECYCLERVIEW
+│   ├── PhongTroAdapter.java                 # Adapter hiển thị danh sách thẻ phòng trọ kèm badge màu trạng thái
+│   ├── KhachThueAdapter.java                # Adapter hiển thị danh sách thẻ khách thuê kèm SĐT và CCCD
+│   ├── HopDongAdapter.java                  # Adapter hiển thị danh sách hợp đồng thuê nhà
+│   ├── HoaDonAdapter.java                   # Adapter hiển thị thẻ hóa đơn tháng kèm trạng thái thanh toán
+│   └── PhanHoiAdapter.java                  # Adapter hiển thị phiếu phản ánh sự cố kèm tiến độ xử lý
 │
-├── [MÀN HÌNH PHÂN HỆ NGƯỜI THUÊ / KHÁCH TRỌ (4 ACTIVITIES)]
-│   ├── NguoiThueTrangChuActivity.java       # Trang chủ khách thuê: Thông tin phòng đang ở, tiện ích và lối tắt
-│   ├── NguoiThueHopDongActivity.java        # Tra cứu điều khoản hợp đồng thuê nhà đã ký kết
-│   ├── NguoiThueHoaDonActivity.java         # Tra cứu danh sách và bảng chi tiết hóa đơn tháng của phòng mình
-│   └── GuiPhanHoiActivity.java              # Biểu mẫu gửi phiếu báo sự cố hư hỏng kèm hình ảnh hiện trường
+├── util/                                    # TIỆN ÍCH DÙNG CHUNG (UTILITIES)
+│   └── SessionManager.java                  # Quản lý phiên làm việc bằng EncryptedSharedPreferences (AES-256)
 │
-└── [DANH SÁCH BỘ ADAPTER HIỂN THỊ (5 ADAPTERS)]
-    ├── PhongTroAdapter.java                 # Adapter hiển thị danh sách thẻ phòng trọ kèm badge màu trạng thái
-    ├── KhachThueAdapter.java                # Adapter hiển thị danh sách thẻ khách thuê kèm SĐT và CCCD
-    ├── HopDongAdapter.java                  # Adapter hiển thị danh sách hợp đồng thuê nhà
-    ├── HoaDonAdapter.java                   # Adapter hiển thị thẻ hóa đơn tháng kèm trạng thái thanh toán
-    └── PhanHoiAdapter.java                  # Adapter hiển thị phiếu phản ánh sự cố kèm tiến độ xử lý
+└── ui/                                      # TẦNG GIAO DIỆN & ĐIỀU KHIỂN (UI LAYER)
+    ├── BaseActivity.java                    # Lớp Activity cơ sở: Tự động ẩn bàn phím ảo khi chạm ngoài EditText
+    │
+    ├── auth/                                # PHÂN HỆ XÁC THỰC & HỒ SƠ (7 ACTIVITIES)
+    │   ├── DangNhapActivity.java            # Màn hình đăng nhập, phân luồng theo vai trò người dùng
+    │   ├── DangKyActivity.java              # Màn hình đăng ký tài khoản Quản lý mới (kiểm tra trùng username/SĐT)
+    │   ├── QuenMatKhauActivity.java         # Màn hình nhập số điện thoại để tạo mã OTP ngẫu nhiên 6 chữ số
+    │   ├── XacThucOtpActivity.java          # Màn hình đối soát mã OTP 6 số (thời hạn hiệu lực 5 phút)
+    │   ├── DatLaiMatKhauActivity.java       # Màn hình thiết lập mật khẩu mới sau khi xác thực OTP thành công
+    │   ├── DoiMatKhauActivity.java          # Màn hình đổi mật khẩu định kỳ trong ứng dụng
+    │   └── HoSoCaNhanActivity.java          # Màn hình xem và cập nhật thông tin cá nhân (họ tên, số điện thoại)
+    │
+    ├── manager/                             # PHÂN HỆ QUẢN LÝ / CHỦ TRỌ (13 ACTIVITIES)
+    │   ├── ManagerDashboardActivity.java    # Dashboard trung tâm: Chỉ số nhanh (phòng, hóa đơn, sự cố), menu điều hướng
+    │   ├── DanhSachPhongActivity.java       # Quản lý danh mục phòng: Tìm kiếm, lọc theo trạng thái (Trống / Đang thuê)
+    │   ├── ThemSuaPhongActivity.java        # Form thêm mới hoặc cập nhật thông tin phòng trọ
+    │   ├── ChiTietPhongActivity.java        # Xem chi tiết cấu hình phòng, giá thuê, hợp đồng và khách đang thuê
+    │   ├── DanhSachKhachThueActivity.java   # Danh bạ khách thuê: Tìm kiếm theo tên, CCCD, số điện thoại
+    │   ├── ThemSuaKhachThueActivity.java    # Form thêm mới / cập nhật hồ sơ khách thuê và số CCCD
+    │   ├── DanhSachHopDongActivity.java     # Danh sách hợp đồng thuê nhà kèm trạng thái hiệu lực
+    │   ├── LapHopDongActivity.java          # Form lập hợp đồng thuê mới, liên kết phòng trống và khách thuê
+    │   ├── GhiChiSoDienNuocActivity.java    # Chốt chỉ số điện nước định kỳ, tự động kiểm tra chống ghi lùi số
+    │   ├── DanhSachHoaDonActivity.java      # Danh sách hóa đơn tháng, lọc theo trạng thái Đã thu / Chưa thu
+    │   ├── ChiTietHoaDonActivity.java       # Bảng kê chi tiết từng khoản mục và nút bấm xác nhận thu tiền
+    │   ├── XuLyPhanHoiActivity.java         # Danh sách báo hỏng từ khách và cập nhật tiến độ xử lý sửa chữa
+    │   └── ThongKeBaoCaoActivity.java       # Báo cáo tài chính: Doanh thu đã thu, còn nợ và tỷ lệ lấp đầy phòng trọ
+    │
+    └── tenant/                              # PHÂN HỆ NGƯỜI THUÊ / KHÁCH TRỌ (4 ACTIVITIES)
+        ├── NguoiThueTrangChuActivity.java   # Trang chủ khách thuê: Thông tin phòng đang ở, tiện ích và lối tắt
+        ├── NguoiThueHopDongActivity.java    # Tra cứu điều khoản hợp đồng thuê nhà đã ký kết
+        ├── NguoiThueHoaDonActivity.java     # Tra cứu danh sách và bảng chi tiết hóa đơn tháng của phòng mình
+        └── GuiPhanHoiActivity.java          # Biểu mẫu gửi phiếu báo sự cố hư hỏng kèm hình ảnh hiện trường
 ```
 
 ---
