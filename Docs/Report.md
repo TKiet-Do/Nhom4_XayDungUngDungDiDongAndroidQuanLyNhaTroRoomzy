@@ -260,6 +260,7 @@ erDiagram
         string mat_khau
         string ho_ten
         string so_dien_thoai UK
+        string email
         string vai_tro
         string trang_thai
         string ma_otp
@@ -351,6 +352,7 @@ Lưu trữ thông tin xác thực, bảo mật và phân quyền của người 
 | `mat_khau` | `TEXT` | NOT NULL | Mật khẩu tài khoản (chuỗi băm BCrypt + Salt) |
 | `ho_ten` | `TEXT` | NOT NULL | Họ và tên người sử dụng |
 | `so_dien_thoai` | `TEXT` | NOT NULL UNIQUE | Số điện thoại liên lạc chính thức (duy nhất) |
+| `email` | `TEXT` | NULL | Địa chỉ email liên lạc (phục vụ gửi OTP khôi phục mật khẩu) |
 | `vai_tro` | `TEXT` | NOT NULL | Quyền hạn: `'QUANLY'`, `'NGUOITHUE'` |
 | `trang_thai` | `TEXT` | NOT NULL DEFAULT 'HOAT_DONG' | Trạng thái: `'HOAT_DONG'`, `'KHOA'` |
 | `ma_otp` | `TEXT` | NULL | Mã xác thực OTP 6 số phục vụ quên/đặt lại mật khẩu |
