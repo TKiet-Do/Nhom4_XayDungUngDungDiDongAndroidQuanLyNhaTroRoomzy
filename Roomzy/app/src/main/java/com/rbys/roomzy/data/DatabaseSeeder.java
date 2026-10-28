@@ -311,26 +311,23 @@ public class DatabaseSeeder {
         hd.put(DBHelper.FIELD_HOADON_TONG_TIEN, total);
         hd.put(DBHelper.FIELD_HOADON_TRANG_THAI_THANH_TOAN, status);
         hd.put(DBHelper.FIELD_HOADON_NGAY_THANH_TOAN, ngayTt);
-        hd.put(DBHelper.FIELD_HOADON_CHI_SO_DIEN_CU, elecOld);
-        hd.put(DBHelper.FIELD_HOADON_CHI_SO_DIEN_MOI, elecNew);
-        hd.put(DBHelper.FIELD_HOADON_CHI_SO_NUOC_CU, waterOld);
-        hd.put(DBHelper.FIELD_HOADON_CHI_SO_NUOC_MOI, waterNew);
         long invoiceId = db.insertWithOnConflict(DBHelper.TABLE_HOADON, null, hd, SQLiteDatabase.CONFLICT_IGNORE);
 
         if (invoiceId > 0) {
-            insertChiTiet(db, invoiceId, dvElecId, elecUsage, elecAmount, elecOld, elecNew);
-            insertChiTiet(db, invoiceId, dvWaterId, waterUsage, waterAmount, waterOld, waterNew);
-            insertChiTiet(db, invoiceId, dvWifiId, 1, wifiAmount, 0, 0);
-            insertChiTiet(db, invoiceId, dvRacId, 1, racAmount, 0, 0);
+            insertChiTiet(db, invoiceId, dvElecId, elecUsage, elecAmount, 3500, elecOld, elecNew);
+            insertChiTiet(db, invoiceId, dvWaterId, waterUsage, waterAmount, 15000, waterOld, waterNew);
+            insertChiTiet(db, invoiceId, dvWifiId, 1, wifiAmount, 50000, 0, 0);
+            insertChiTiet(db, invoiceId, dvRacId, 1, racAmount, 30000, 0, 0);
         }
     }
 
-    private static void insertChiTiet(SQLiteDatabase db, long invoiceId, long dvId, double sl, double tt, double oldIdx, double newIdx) {
+    private static void insertChiTiet(SQLiteDatabase db, long invoiceId, long dvId, double sl, double tt, double donGia, double oldIdx, double newIdx) {
         ContentValues ct = new ContentValues();
         ct.put(DBHelper.FIELD_CHITIETHOADON_ID_HOA_DON, invoiceId);
         ct.put(DBHelper.FIELD_CHITIETHOADON_ID_DICH_VU, dvId);
         ct.put(DBHelper.FIELD_CHITIETHOADON_SO_LUONG, sl);
         ct.put(DBHelper.FIELD_CHITIETHOADON_THANH_TIEN, tt);
+        ct.put(DBHelper.FIELD_CHITIETHOADON_DON_GIA, donGia);
         ct.put(DBHelper.FIELD_CHITIETHOADON_CHI_SO_CU, oldIdx);
         ct.put(DBHelper.FIELD_CHITIETHOADON_CHI_SO_MOI, newIdx);
         db.insertWithOnConflict(DBHelper.TABLE_CHITIETHOADON, null, ct, SQLiteDatabase.CONFLICT_IGNORE);

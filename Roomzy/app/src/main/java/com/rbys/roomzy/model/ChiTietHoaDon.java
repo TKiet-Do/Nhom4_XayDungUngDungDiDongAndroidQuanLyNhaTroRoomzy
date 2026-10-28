@@ -8,35 +8,36 @@ public class ChiTietHoaDon implements Serializable {
     private int idDichVu;
     private double soLuong;
     private double thanhTien;
+    private double donGia;
     private double chiSoCu;
     private double chiSoMoi;
 
     private String tenDichVu;
     private String donViTinh;
-    private double donGia;
 
     public ChiTietHoaDon() {}
 
-    public ChiTietHoaDon(int idHoaDon, int idDichVu, double soLuong, double thanhTien, double chiSoCu, double chiSoMoi) {
+    public ChiTietHoaDon(int idHoaDon, int idDichVu, double soLuong, double thanhTien, double donGia, double chiSoCu, double chiSoMoi) {
         this.idHoaDon = idHoaDon;
         this.idDichVu = idDichVu;
         this.soLuong = soLuong;
         this.thanhTien = thanhTien;
+        this.donGia = donGia;
         this.chiSoCu = chiSoCu;
         this.chiSoMoi = chiSoMoi;
     }
 
-    public ChiTietHoaDon(int id, int idHoaDon, int idDichVu, double soLuong, double thanhTien, double chiSoCu, double chiSoMoi, String tenDichVu, String donViTinh, double donGia) {
+    public ChiTietHoaDon(int id, int idHoaDon, int idDichVu, double soLuong, double thanhTien, double donGia, double chiSoCu, double chiSoMoi, String tenDichVu, String donViTinh) {
         this.id = id;
         this.idHoaDon = idHoaDon;
         this.idDichVu = idDichVu;
         this.soLuong = soLuong;
         this.thanhTien = thanhTien;
+        this.donGia = donGia;
         this.chiSoCu = chiSoCu;
         this.chiSoMoi = chiSoMoi;
         this.tenDichVu = tenDichVu;
         this.donViTinh = donViTinh;
-        this.donGia = donGia;
     }
 
     public int getId() { return id; }
@@ -49,6 +50,8 @@ public class ChiTietHoaDon implements Serializable {
     public void setSoLuong(double soLuong) { this.soLuong = soLuong; }
     public double getThanhTien() { return thanhTien; }
     public void setThanhTien(double thanhTien) { this.thanhTien = thanhTien; }
+    public double getDonGia() { return donGia; }
+    public void setDonGia(double donGia) { this.donGia = donGia; }
     public double getChiSoCu() { return chiSoCu; }
     public void setChiSoCu(double chiSoCu) { this.chiSoCu = chiSoCu; }
     public double getChiSoMoi() { return chiSoMoi; }
@@ -57,8 +60,6 @@ public class ChiTietHoaDon implements Serializable {
     public void setTenDichVu(String tenDichVu) { this.tenDichVu = tenDichVu; }
     public String getDonViTinh() { return donViTinh; }
     public void setDonViTinh(String donViTinh) { this.donViTinh = donViTinh; }
-    public double getDonGia() { return donGia; }
-    public void setDonGia(double donGia) { this.donGia = donGia; }
 
     @Override
     public String toString() {

@@ -237,7 +237,7 @@ flowchart LR
 
 ## 1.4. Cơ sở dữ liệu của ứng dụng
 
-Cơ sở dữ liệu của ứng dụng được xây dựng trên hệ quản trị cơ sở dữ liệu quan hệ nhúng **SQLite** có sẵn trong Android SDK, được quản lý thông qua lớp `DBHelper` (kế thừa từ `SQLiteOpenHelper`). Hệ thống áp dụng phiên bản cơ sở dữ liệu `DATABASE_VERSION = 4` với 8 bảng dữ liệu quan hệ được chuẩn hóa đạt **Dạng chuẩn 3 (3NF)** nhằm loại bỏ dư thừa thông tin, duy trì tính toàn vẹn tham chiếu và tối ưu hóa hiệu năng truy vấn trên thiết bị di động.
+Cơ sở dữ liệu của ứng dụng được xây dựng trên hệ quản trị cơ sở dữ liệu quan hệ nhúng **SQLite** có sẵn trong Android SDK, được quản lý thông qua lớp `DBHelper` (kế thừa từ `SQLiteOpenHelper`). Hệ thống áp dụng phiên bản cơ sở dữ liệu `DATABASE_VERSION = 6` với 8 bảng dữ liệu quan hệ được chuẩn hóa đạt **Dạng chuẩn 3 (3NF)** nhằm loại bỏ dư thừa thông tin, duy trì tính toàn vẹn tham chiếu và tối ưu hóa hiệu năng truy vấn trên thiết bị di động.
 
 ### 1.4.1. Sơ đồ thực thể - mối quan hệ (ERD Diagram)
 
@@ -314,10 +314,6 @@ erDiagram
         real tong_tien
         string trang_thai_thanh_toan
         string ngay_thanh_toan
-        real chi_so_dien_cu
-        real chi_so_dien_moi
-        real chi_so_nuoc_cu
-        real chi_so_nuoc_moi
     }
 
     chitiethoadon {
@@ -326,6 +322,7 @@ erDiagram
         int id_dich_vu FK
         real so_luong
         real thanh_tien
+        real don_gia
         real chi_so_cu
         real chi_so_moi
     }
@@ -427,15 +424,11 @@ Lưu tổng hợp tài chính phát sinh theo từng chu kỳ tháng của hợp
 | `tong_tien` | `REAL` | NOT NULL DEFAULT 0 | Tổng tiền phải thanh toán (VNĐ) |
 | `trang_thai_thanh_toan`| `TEXT` | NOT NULL DEFAULT 'CHUA_THU' | Tình trạng: `'CHUA_THU'`, `'DA_THU'` |
 | `ngay_thanh_toan` | `TEXT` | NULL | Thời điểm thanh toán (`YYYY-MM-DD HH:MM:SS`) |
-| `chi_so_dien_cu` | `REAL` | NOT NULL DEFAULT 0 | Chỉ số điện đầu kỳ (kWh) |
-| `chi_so_dien_moi`| `REAL` | NOT NULL DEFAULT 0 | Chỉ số điện cuối kỳ (kWh, >= chỉ số cũ) |
-| `chi_so_nuoc_cu` | `REAL` | NOT NULL DEFAULT 0 | Chỉ số nước đầu kỳ (m³) |
-| `chi_so_nuoc_moi`| `REAL` | NOT NULL DEFAULT 0 | Chỉ số nước cuối kỳ (m³, >= chỉ số cũ) |
 
 *Ràng buộc kết hợp:* `UNIQUE(id_hop_dong, thang_nam)` đảm bảo mỗi hợp đồng chỉ có một hóa đơn trong cùng một chu kỳ tháng.
 
 #### 7. Bảng `chitiethoadon` (Bảng kê chi tiết từng dòng hóa đơn)
-Bóc tách chi tiết từng dịch vụ cấu thành hóa đơn, lưu trữ sản lượng tiêu thụ thực tế, chỉ số đồng hồ và thành tiền để phục vụ đối chiếu minh bạch.
+Bóc tách chi tiết từng dịch vụ cấu thành hóa đơn, lưu trữ sản lượng tiêu thụ thực tế, đơn giá tại thời điểm lập hóa đơn (snapshot), chỉ số đồng hồ và thành tiền để phục vụ đối chiếu minh bạch.
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Diễn giải |
 |:---|:---|:---|:---|
@@ -444,6 +437,7 @@ Bóc tách chi tiết từng dịch vụ cấu thành hóa đơn, lưu trữ s�
 | `id_dich_vu` | `INTEGER` | NOT NULL, FK(`dichvu.id`) ON DELETE CASCADE | Khóa ngoại trỏ về danh mục dịch vụ |
 | `so_luong` | `REAL` | NOT NULL DEFAULT 1 | Sản lượng sử dụng thực tế trong kỳ |
 | `thanh_tien` | `REAL` | NOT NULL | Thành tiền chi tiết của dịch vụ (VNĐ) |
+| `don_gia` | `REAL` | NOT NULL DEFAULT 0 | Đơn giá dịch vụ tại thời điểm lập hóa đơn (VNĐ/đơn vị) — snapshot loại bỏ phụ thuộc bắc cầu vào bảng `dichvu` |
 | `chi_so_cu` | `REAL` | DEFAULT 0 | Chỉ số công tơ đầu kỳ (đối với dịch vụ đồng hồ) |
 | `chi_so_moi` | `REAL` | DEFAULT 0 | Chỉ số công tơ cuối kỳ (đối với dịch vụ đồng hồ) |
 
@@ -474,7 +468,9 @@ Hệ thống cơ sở dữ liệu SQLite của Roomzy được thiết kế và 
 3. **Dạng chuẩn 3 (3NF - Third Normal Form):**
    - Đạt chuẩn 2NF.
    - Không tồn tại phụ thuộc hàm bắc cầu (Transitive functional dependency) giữa các thuộc tính không khóa. Mọi thuộc tính không khóa đều phụ thuộc trực tiếp vào khóa chính.
-   - Bảng `chitiethoadon` lưu trữ sản lượng tiêu thụ và thành tiền độc lập của từng dịch vụ; bảng `hoadon` lưu trữ tổng giá trị thanh toán thực tế của chu kỳ để duy trì tính bất biến của chứng từ tài chính mà không suy diễn bắc cầu từ các bảng cấu hình hiện tại.
+   - Bảng `hoadon` chỉ lưu thông tin tổng hợp tài chính của chu kỳ (tổng tiền, trạng thái thanh toán) mà **không lưu trữ chỉ số công tơ điện nước** — toàn bộ dữ liệu chỉ số đồng hồ được quản lý tập trung tại bảng `chitiethoadon` thông qua các cột `chi_so_cu` và `chi_so_moi`, loại bỏ hoàn toàn dư thừa dữ liệu trùng lặp giữa hai bảng.
+   - Bảng `chitiethoadon` lưu trữ cột `don_gia` (đơn giá snapshot tại thời điểm lập hóa đơn) nhằm loại bỏ phụ thuộc hàm bắc cầu `id_chi_tiet → id_dich_vu → don_gia`. Khi chủ trọ thay đổi biểu giá dịch vụ trong bảng `dichvu`, các hóa đơn lịch sử vẫn phản ánh chính xác đơn giá áp dụng tại thời điểm phát hành.
+   - Cột `tong_tien` trong bảng `hoadon` được lưu trữ như một giá trị snapshot bất biến (Immutable Financial Snapshot) phục vụ mục đích bảo toàn chứng từ tài chính lịch sử, đảm bảo giá trị thanh toán thực tế không bị thay đổi khi cấu hình dịch vụ hoặc biểu giá được cập nhật sau thời điểm phát hành hóa đơn.
 
 ### 1.4.4. Kiến trúc tổ chức mã nguồn và quản lý dữ liệu
 Mã nguồn ứng dụng bao gồm **49 lớp Java** được tổ chức theo cấu trúc phân tầng rõ ràng (Modular Package Layout):

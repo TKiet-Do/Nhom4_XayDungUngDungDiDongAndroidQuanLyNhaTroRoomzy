@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class DBHelper extends SQLiteOpenHelper {
 
     public static final String DATABASE_NAME = "roomzy.db";
-    public static final int DATABASE_VERSION = 5;
+    public static final int DATABASE_VERSION = 6;
     private static DBHelper instance;
 
     public static final String TABLE_TAIKHOAN = "taikhoan";
@@ -73,10 +73,7 @@ public class DBHelper extends SQLiteOpenHelper {
     public static final String FIELD_HOADON_TONG_TIEN = "tong_tien";
     public static final String FIELD_HOADON_TRANG_THAI_THANH_TOAN = "trang_thai_thanh_toan";
     public static final String FIELD_HOADON_NGAY_THANH_TOAN = "ngay_thanh_toan";
-    public static final String FIELD_HOADON_CHI_SO_DIEN_CU = "chi_so_dien_cu";
-    public static final String FIELD_HOADON_CHI_SO_DIEN_MOI = "chi_so_dien_moi";
-    public static final String FIELD_HOADON_CHI_SO_NUOC_CU = "chi_so_nuoc_cu";
-    public static final String FIELD_HOADON_CHI_SO_NUOC_MOI = "chi_so_nuoc_moi";
+
 
     public static final String FIELD_CHITIETHOADON_ID = "id";
     public static final String FIELD_CHITIETHOADON_ID_HOA_DON = "id_hoa_don";
@@ -85,6 +82,7 @@ public class DBHelper extends SQLiteOpenHelper {
     public static final String FIELD_CHITIETHOADON_THANH_TIEN = "thanh_tien";
     public static final String FIELD_CHITIETHOADON_CHI_SO_CU = "chi_so_cu";
     public static final String FIELD_CHITIETHOADON_CHI_SO_MOI = "chi_so_moi";
+    public static final String FIELD_CHITIETHOADON_DON_GIA = "don_gia";
 
     public static final String FIELD_PHANHOI_ID = "id";
     public static final String FIELD_PHANHOI_ID_PHONG = "id_phong";
@@ -173,10 +171,6 @@ public class DBHelper extends SQLiteOpenHelper {
                 FIELD_HOADON_TONG_TIEN + " REAL NOT NULL DEFAULT 0, " +
                 FIELD_HOADON_TRANG_THAI_THANH_TOAN + " TEXT NOT NULL DEFAULT 'CHUA_THU', " +
                 FIELD_HOADON_NGAY_THANH_TOAN + " TEXT, " +
-                FIELD_HOADON_CHI_SO_DIEN_CU + " REAL NOT NULL DEFAULT 0, " +
-                FIELD_HOADON_CHI_SO_DIEN_MOI + " REAL NOT NULL DEFAULT 0, " +
-                FIELD_HOADON_CHI_SO_NUOC_CU + " REAL NOT NULL DEFAULT 0, " +
-                FIELD_HOADON_CHI_SO_NUOC_MOI + " REAL NOT NULL DEFAULT 0, " +
                 "FOREIGN KEY(" + FIELD_HOADON_ID_HOP_DONG + ") REFERENCES " + TABLE_HOPDONG + "(" + FIELD_HOPDONG_ID + ") ON DELETE CASCADE, " +
                 "UNIQUE(" + FIELD_HOADON_ID_HOP_DONG + ", " + FIELD_HOADON_THANG_NAM + "))");
 
@@ -186,6 +180,7 @@ public class DBHelper extends SQLiteOpenHelper {
                 FIELD_CHITIETHOADON_ID_DICH_VU + " INTEGER NOT NULL, " +
                 FIELD_CHITIETHOADON_SO_LUONG + " REAL NOT NULL DEFAULT 1, " +
                 FIELD_CHITIETHOADON_THANH_TIEN + " REAL NOT NULL, " +
+                FIELD_CHITIETHOADON_DON_GIA + " REAL NOT NULL DEFAULT 0, " +
                 FIELD_CHITIETHOADON_CHI_SO_CU + " REAL DEFAULT 0, " +
                 FIELD_CHITIETHOADON_CHI_SO_MOI + " REAL DEFAULT 0, " +
                 "FOREIGN KEY(" + FIELD_CHITIETHOADON_ID_HOA_DON + ") REFERENCES " + TABLE_HOADON + "(" + FIELD_HOADON_ID + ") ON DELETE CASCADE, " +

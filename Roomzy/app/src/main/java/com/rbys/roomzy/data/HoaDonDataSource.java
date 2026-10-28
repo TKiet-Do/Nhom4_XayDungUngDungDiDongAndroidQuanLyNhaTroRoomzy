@@ -47,10 +47,6 @@ public class HoaDonDataSource {
         values.put(DBHelper.FIELD_HOADON_THANG_NAM, hd.getThangNam());
         values.put(DBHelper.FIELD_HOADON_TONG_TIEN, hd.getTongTien());
         values.put(DBHelper.FIELD_HOADON_TRANG_THAI_THANH_TOAN, "CHUA_THU");
-        values.put(DBHelper.FIELD_HOADON_CHI_SO_DIEN_CU, hd.getChiSoDienCu());
-        values.put(DBHelper.FIELD_HOADON_CHI_SO_DIEN_MOI, hd.getChiSoDienMoi());
-        values.put(DBHelper.FIELD_HOADON_CHI_SO_NUOC_CU, hd.getChiSoNuocCu());
-        values.put(DBHelper.FIELD_HOADON_CHI_SO_NUOC_MOI, hd.getChiSoNuocMoi());
         return db.insertWithOnConflict(DBHelper.TABLE_HOADON, null, values, SQLiteDatabase.CONFLICT_IGNORE);
     }
 
@@ -61,6 +57,7 @@ public class HoaDonDataSource {
         values.put(DBHelper.FIELD_CHITIETHOADON_ID_DICH_VU, ct.getIdDichVu());
         values.put(DBHelper.FIELD_CHITIETHOADON_SO_LUONG, ct.getSoLuong());
         values.put(DBHelper.FIELD_CHITIETHOADON_THANH_TIEN, ct.getThanhTien());
+        values.put(DBHelper.FIELD_CHITIETHOADON_DON_GIA, ct.getDonGia());
         values.put(DBHelper.FIELD_CHITIETHOADON_CHI_SO_CU, ct.getChiSoCu());
         values.put(DBHelper.FIELD_CHITIETHOADON_CHI_SO_MOI, ct.getChiSoMoi());
         return db.insertWithOnConflict(DBHelper.TABLE_CHITIETHOADON, null, values, SQLiteDatabase.CONFLICT_REPLACE);
@@ -170,7 +167,7 @@ public class HoaDonDataSource {
         List<ChiTietHoaDon> list = new ArrayList<>();
         SQLiteDatabase db = getDb();
         Cursor cursor = db.rawQuery(
-                "SELECT ct.*, dv." + DBHelper.FIELD_DICHVU_TEN_DICH_VU + ", dv." + DBHelper.FIELD_DICHVU_DON_VI_TINH + ", dv." + DBHelper.FIELD_DICHVU_DON_GIA +
+                "SELECT ct.*, dv." + DBHelper.FIELD_DICHVU_TEN_DICH_VU + ", dv." + DBHelper.FIELD_DICHVU_DON_VI_TINH +
                         " FROM " + DBHelper.TABLE_CHITIETHOADON + " ct " +
                         "INNER JOIN " + DBHelper.TABLE_DICHVU + " dv ON ct." + DBHelper.FIELD_CHITIETHOADON_ID_DICH_VU + " = dv." + DBHelper.FIELD_DICHVU_ID + " " +
                         "WHERE ct." + DBHelper.FIELD_CHITIETHOADON_ID_HOA_DON + " = ?",
@@ -183,6 +180,7 @@ public class HoaDonDataSource {
                 ct.setIdDichVu(cursor.getInt(cursor.getColumnIndexOrThrow(DBHelper.FIELD_CHITIETHOADON_ID_DICH_VU)));
                 ct.setSoLuong(cursor.getDouble(cursor.getColumnIndexOrThrow(DBHelper.FIELD_CHITIETHOADON_SO_LUONG)));
                 ct.setThanhTien(cursor.getDouble(cursor.getColumnIndexOrThrow(DBHelper.FIELD_CHITIETHOADON_THANH_TIEN)));
+                ct.setDonGia(cursor.getDouble(cursor.getColumnIndexOrThrow(DBHelper.FIELD_CHITIETHOADON_DON_GIA)));
 
                 int idxCu = cursor.getColumnIndex(DBHelper.FIELD_CHITIETHOADON_CHI_SO_CU);
                 if (idxCu != -1 && !cursor.isNull(idxCu)) ct.setChiSoCu(cursor.getDouble(idxCu));
@@ -192,7 +190,6 @@ public class HoaDonDataSource {
 
                 ct.setTenDichVu(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_DICHVU_TEN_DICH_VU)));
                 ct.setDonViTinh(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_DICHVU_DON_VI_TINH)));
-                ct.setDonGia(cursor.getDouble(cursor.getColumnIndexOrThrow(DBHelper.FIELD_DICHVU_DON_GIA)));
                 list.add(ct);
             }
             cursor.close();
@@ -253,19 +250,38 @@ public class HoaDonDataSource {
         return demChuaThu(idQuanLy);
     }
 
-    public HoaDon layHoaDonCuoiCungTheoPhong(int idPhong) {
+    /**
+     * Lấy chỉ số điện nước cuối kỳ gần nhất của phòng thông qua bảng chitiethoadon (3NF).
+     * Trả về mảng [chiSoDienMoi, chiSoNuocMoi], hoặc [0, 0] nếu chưa có hóa đơn nào.
+     */
+    public double[] layChiSoCuoiCungTheoPhong(int idPhong) {
         SQLiteDatabase db = getDb();
+        double[] result = new double[]{0, 0};
+
+        // Tìm hóa đơn mới nhất của phòng
         Cursor cursor = db.rawQuery(
-                "SELECT hd.* FROM " + DBHelper.TABLE_HOADON + " hd " +
+                "SELECT hd." + DBHelper.FIELD_HOADON_ID + " FROM " + DBHelper.TABLE_HOADON + " hd " +
                         "INNER JOIN " + DBHelper.TABLE_HOPDONG + " hdong ON hd." + DBHelper.FIELD_HOADON_ID_HOP_DONG + " = hdong." + DBHelper.FIELD_HOPDONG_ID + " " +
                         "WHERE hdong." + DBHelper.FIELD_HOPDONG_ID_PHONG + " = ? ORDER BY hd." + DBHelper.FIELD_HOADON_THANG_NAM + " DESC LIMIT 1",
                 new String[]{String.valueOf(idPhong)});
-        HoaDon hd = null;
+
         if (cursor != null && cursor.moveToFirst()) {
-            hd = cursorToHoaDon(cursor);
+            int lastInvoiceId = cursor.getInt(0);
             cursor.close();
+
+            // Lấy chi tiết hóa đơn cuối cùng để trích chỉ số mới nhất
+            List<ChiTietHoaDon> details = layChiTiet(lastInvoiceId);
+            for (ChiTietHoaDon ct : details) {
+                if (ct.getDonViTinh() != null && ct.getDonViTinh().equalsIgnoreCase("kWh")) {
+                    result[0] = ct.getChiSoMoi();
+                } else if (ct.getDonViTinh() != null && ct.getDonViTinh().toLowerCase().contains("khối")) {
+                    result[1] = ct.getChiSoMoi();
+                }
+            }
+        } else {
+            if (cursor != null) cursor.close();
         }
-        return hd;
+        return result;
     }
 
     private HoaDon cursorToHoaDon(Cursor cursor) {
@@ -277,10 +293,6 @@ public class HoaDonDataSource {
         hd.setTrangThaiThanhToan(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_HOADON_TRANG_THAI_THANH_TOAN)));
         int ngayIdx = cursor.getColumnIndexOrThrow(DBHelper.FIELD_HOADON_NGAY_THANH_TOAN);
         if (!cursor.isNull(ngayIdx)) hd.setNgayThanhToan(cursor.getString(ngayIdx));
-        hd.setChiSoDienCu(cursor.getDouble(cursor.getColumnIndexOrThrow(DBHelper.FIELD_HOADON_CHI_SO_DIEN_CU)));
-        hd.setChiSoDienMoi(cursor.getDouble(cursor.getColumnIndexOrThrow(DBHelper.FIELD_HOADON_CHI_SO_DIEN_MOI)));
-        hd.setChiSoNuocCu(cursor.getDouble(cursor.getColumnIndexOrThrow(DBHelper.FIELD_HOADON_CHI_SO_NUOC_CU)));
-        hd.setChiSoNuocMoi(cursor.getDouble(cursor.getColumnIndexOrThrow(DBHelper.FIELD_HOADON_CHI_SO_NUOC_MOI)));
         return hd;
     }
 }

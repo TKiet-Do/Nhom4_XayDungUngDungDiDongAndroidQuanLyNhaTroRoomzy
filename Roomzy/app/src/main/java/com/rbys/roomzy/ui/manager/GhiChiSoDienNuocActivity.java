@@ -120,19 +120,11 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
     }
 
     private void loadLastMeters(HopDong hd) {
-        List<HoaDon> invoices = hoaDonDataSource.layTheoHopDong(hd.getId());
-        if (!invoices.isEmpty()) {
-            HoaDon latest = invoices.get(0);
-            etOldElectricity.setText(String.valueOf(latest.getChiSoDienMoi()));
-            etOldWater.setText(String.valueOf(latest.getChiSoNuocMoi()));
-            etNewElectricity.setText(String.valueOf(latest.getChiSoDienMoi()));
-            etNewWater.setText(String.valueOf(latest.getChiSoNuocMoi()));
-        } else {
-            etOldElectricity.setText("0");
-            etOldWater.setText("0");
-            etNewElectricity.setText("0");
-            etNewWater.setText("0");
-        }
+        double[] lastMeters = hoaDonDataSource.layChiSoCuoiCungTheoPhong(hd.getIdPhong());
+        etOldElectricity.setText(String.valueOf(lastMeters[0]));
+        etOldWater.setText(String.valueOf(lastMeters[1]));
+        etNewElectricity.setText(String.valueOf(lastMeters[0]));
+        etNewWater.setText(String.valueOf(lastMeters[1]));
     }
 
     private void setupListeners() {
@@ -212,14 +204,14 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
         double waterAmount = waterUsage * waterRate;
         double total = roomPrice + elecAmount + waterAmount;
 
-        HoaDon invoice = new HoaDon(hd.getId(), month, total, "CHUA_THU", null, oldElec, newElec, oldWater, newWater);
+        HoaDon invoice = new HoaDon(hd.getId(), month, total, "CHUA_THU", null);
 
         long invoiceId = hoaDonDataSource.them(invoice);
         if (invoiceId > 0) {
-            ChiTietHoaDon ctElec = new ChiTietHoaDon((int) invoiceId, elecDvId, elecUsage, elecAmount, oldElec, newElec);
+            ChiTietHoaDon ctElec = new ChiTietHoaDon((int) invoiceId, elecDvId, elecUsage, elecAmount, elecRate, oldElec, newElec);
             hoaDonDataSource.themChiTiet(ctElec);
 
-            ChiTietHoaDon ctWater = new ChiTietHoaDon((int) invoiceId, waterDvId, waterUsage, waterAmount, oldWater, newWater);
+            ChiTietHoaDon ctWater = new ChiTietHoaDon((int) invoiceId, waterDvId, waterUsage, waterAmount, waterRate, oldWater, newWater);
             hoaDonDataSource.themChiTiet(ctWater);
 
             Toast.makeText(this, "Tạo hóa đơn tháng " + month + " thành công!", Toast.LENGTH_LONG).show();

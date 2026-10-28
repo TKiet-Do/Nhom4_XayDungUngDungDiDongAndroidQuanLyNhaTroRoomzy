@@ -91,24 +91,27 @@ public class ChiTietHoaDonActivity extends BaseActivity {
         tvRoomAndMonth.setText("Phòng " + invoice.getTenPhong() + " • Tháng " + invoice.getThangNam());
         tvTenantName.setText("Khách thuê: " + (invoice.getTenKhachThue() != null ? invoice.getTenKhachThue() : "--"));
 
-        double elecUsage = invoice.getChiSoDienMoi() - invoice.getChiSoDienCu();
-        double waterUsage = invoice.getChiSoNuocMoi() - invoice.getChiSoNuocCu();
-
-        tvElecLabel.setText("Điện: " + (long) invoice.getChiSoDienCu() + " -> " + (long) invoice.getChiSoDienMoi() + " (" + (long) elecUsage + " kWh)");
-        tvWaterLabel.setText("Nước: " + (long) invoice.getChiSoNuocCu() + " -> " + (long) invoice.getChiSoNuocMoi() + " (" + (long) waterUsage + " m³)");
-
         List<ChiTietHoaDon> details = hoaDonDataSource.layChiTiet(invoiceId);
-        double elecMoney = 0;
-        double waterMoney = 0;
+        double elecUsage = 0, waterUsage = 0;
+        double elecOld = 0, elecNew = 0, waterOld = 0, waterNew = 0;
+        double elecMoney = 0, waterMoney = 0;
+
         for (ChiTietHoaDon ct : details) {
             if (ct.getTenDichVu() != null && ct.getTenDichVu().contains("Điện")) {
+                elecOld = ct.getChiSoCu();
+                elecNew = ct.getChiSoMoi();
+                elecUsage = ct.getSoLuong();
                 elecMoney = ct.getThanhTien();
             } else if (ct.getTenDichVu() != null && ct.getTenDichVu().contains("Nước")) {
+                waterOld = ct.getChiSoCu();
+                waterNew = ct.getChiSoMoi();
+                waterUsage = ct.getSoLuong();
                 waterMoney = ct.getThanhTien();
             }
         }
-        if (elecMoney == 0) elecMoney = elecUsage * 3500;
-        if (waterMoney == 0) waterMoney = waterUsage * 15000;
+
+        tvElecLabel.setText("Điện: " + (long) elecOld + " -> " + (long) elecNew + " (" + (long) elecUsage + " kWh)");
+        tvWaterLabel.setText("Nước: " + (long) waterOld + " -> " + (long) waterNew + " (" + (long) waterUsage + " m³)");
 
         tvElecAmount.setText(formatter.format(elecMoney) + " đ");
         tvWaterAmount.setText(formatter.format(waterMoney) + " đ");

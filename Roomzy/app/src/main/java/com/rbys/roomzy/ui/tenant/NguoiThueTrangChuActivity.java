@@ -105,8 +105,16 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
             tvLatestInvoiceMonth.setText("Kỳ cước: Tháng " + latestInvoice.getThangNam());
             tvLatestInvoiceTotal.setText(formatter.format(latestInvoice.getTongTien()) + " đ");
 
-            double elecUsage = latestInvoice.getChiSoDienMoi() - latestInvoice.getChiSoDienCu();
-            double waterUsage = latestInvoice.getChiSoNuocMoi() - latestInvoice.getChiSoNuocCu();
+            double elecUsage = 0;
+            double waterUsage = 0;
+            List<ChiTietHoaDon> details = hoaDonDataSource.layChiTiet(latestInvoice.getId());
+            for (ChiTietHoaDon ct : details) {
+                if (ct.getDonViTinh() != null && ct.getDonViTinh().equalsIgnoreCase("kWh")) {
+                    elecUsage = ct.getSoLuong();
+                } else if (ct.getDonViTinh() != null && ct.getDonViTinh().toLowerCase().contains("khối")) {
+                    waterUsage = ct.getSoLuong();
+                }
+            }
             tvLatestInvoiceDetail.setText("Điện: " + (long) elecUsage + " kWh • Nước: " + (long) waterUsage + " m³");
 
             if ("DA_THU".equals(latestInvoice.getTrangThaiThanhToan())) {
