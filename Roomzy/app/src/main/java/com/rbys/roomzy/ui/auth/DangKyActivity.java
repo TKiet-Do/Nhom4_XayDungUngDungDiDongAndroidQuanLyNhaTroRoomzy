@@ -124,8 +124,6 @@ public class DangKyActivity extends BaseActivity {
             return;
         }
 
-        // Người đăng ký đầu tiên sẽ được cấp quyền QUANLY (chủ trọ),
-        // những người đăng ký sau sẽ là NGUOITHUE (khách thuê).
         int totalAccounts = taiKhoanDataSource.demTongTaiKhoan();
         String vaiTro = (totalAccounts == 0) ? "QUANLY" : "NGUOITHUE";
         TaiKhoan tk = new TaiKhoan(username, password, fullName, phone, vaiTro);

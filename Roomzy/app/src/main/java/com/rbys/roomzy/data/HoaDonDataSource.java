@@ -250,15 +250,10 @@ public class HoaDonDataSource {
         return demChuaThu(idQuanLy);
     }
 
-    /**
-     * Lấy chỉ số điện nước cuối kỳ gần nhất của phòng thông qua bảng chitiethoadon (3NF).
-     * Trả về mảng [chiSoDienMoi, chiSoNuocMoi], hoặc [0, 0] nếu chưa có hóa đơn nào.
-     */
     public double[] layChiSoCuoiCungTheoPhong(int idPhong) {
         SQLiteDatabase db = getDb();
         double[] result = new double[]{0, 0};
 
-        // Tìm hóa đơn mới nhất của phòng
         Cursor cursor = db.rawQuery(
                 "SELECT hd." + DBHelper.FIELD_HOADON_ID + " FROM " + DBHelper.TABLE_HOADON + " hd " +
                         "INNER JOIN " + DBHelper.TABLE_HOPDONG + " hdong ON hd." + DBHelper.FIELD_HOADON_ID_HOP_DONG + " = hdong." + DBHelper.FIELD_HOPDONG_ID + " " +
@@ -269,7 +264,6 @@ public class HoaDonDataSource {
             int lastInvoiceId = cursor.getInt(0);
             cursor.close();
 
-            // Lấy chi tiết hóa đơn cuối cùng để trích chỉ số mới nhất
             List<ChiTietHoaDon> details = layChiTiet(lastInvoiceId);
             for (ChiTietHoaDon ct : details) {
                 if (ct.getDonViTinh() != null && ct.getDonViTinh().equalsIgnoreCase("kWh")) {

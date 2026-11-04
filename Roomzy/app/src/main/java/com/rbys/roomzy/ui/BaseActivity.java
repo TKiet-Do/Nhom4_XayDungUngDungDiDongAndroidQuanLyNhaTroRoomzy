@@ -65,14 +65,9 @@ public abstract class BaseActivity extends AppCompatActivity {
                 }
 
                 if (bottomNav != null) {
-                    // Screen with BottomNavigationView:
-                    // Apply insets.top to content so the status bar clock and battery never overlap the top header/greeting.
-                    // BottomNav handles its own bottom padding so its white background extends behind system nav and items are padded above it.
                     v.setPadding(insets.left, insets.top, insets.right, 0);
                     bottomNav.setPadding(insets.left, 0, insets.right, insets.bottom);
                 } else {
-                    // Screen without BottomNav (forms, details, lists):
-                    // Apply both top and bottom insets to content so neither status bar nor system navigation covers buttons/content.
                     v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
                 }
 

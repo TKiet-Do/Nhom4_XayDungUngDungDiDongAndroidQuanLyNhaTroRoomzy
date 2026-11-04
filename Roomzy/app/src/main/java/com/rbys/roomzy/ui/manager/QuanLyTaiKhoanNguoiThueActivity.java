@@ -100,7 +100,6 @@ public class QuanLyTaiKhoanNguoiThueActivity extends BaseActivity {
 
     private void loadAccounts() {
         List<TaiKhoan> list = taiKhoanDataSource.layTatCaNguoiThue();
-        // Gắn thêm thông tin phòng vào từng tài khoản
         adapter.updateData(list, khachThueDataSource);
         if (list.isEmpty()) {
             tvEmpty.setVisibility(View.VISIBLE);
@@ -169,7 +168,6 @@ public class QuanLyTaiKhoanNguoiThueActivity extends BaseActivity {
         dialog.show();
     }
 
-    // ===== Inner Adapter =====
     static class TenantAccountAdapter extends RecyclerView.Adapter<TenantAccountAdapter.VH> {
 
         interface OnActionListener {

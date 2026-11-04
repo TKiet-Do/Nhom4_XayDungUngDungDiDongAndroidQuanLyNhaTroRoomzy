@@ -104,7 +104,6 @@ public class NguoiThueHopDongActivity extends BaseActivity {
                 tvContractStatus.setBackgroundResource(R.drawable.bg_status_blue);
             }
 
-            // Load Tenant
             KhachThue kt = khachThueDataSource.layTheoId(hd.getIdKhachThue());
             if (kt != null) {
                 tvTenantName.setText("Họ và tên: " + kt.getHoVaTen());
@@ -114,7 +113,6 @@ public class NguoiThueHopDongActivity extends BaseActivity {
                 tvTenantHometown.setText("Quê quán: " + que + " • Ngày sinh: " + ns);
             }
 
-            // Load Room & Landlord
             PhongTro room = phongTroDataSource.layTheoId(hd.getIdPhong());
             if (room != null) {
                 tvRoomDetails.setText("Giá thuê gốc: " + formatter.format(room.getGiaThueGoc()) + " đ/tháng • Diện tích: " + room.getDienTich() + " m²");

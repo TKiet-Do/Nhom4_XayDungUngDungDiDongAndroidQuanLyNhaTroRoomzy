@@ -106,7 +106,6 @@ public class ThongKeBaoCaoActivity extends BaseActivity {
         String selected = (String) spFilterMonth.getSelectedItem();
         boolean isAll = selected == null || selected.startsWith("Tất cả");
 
-        // 1. Thống kê Doanh thu
         double collected = 0;
         double pending = 0;
         for (HoaDon hd : allInvoices) {
@@ -134,7 +133,6 @@ public class ThongKeBaoCaoActivity extends BaseActivity {
         }
         pieChartRevenue.setData(revenueSlices, collectedPercent + "%", "Đã thu");
 
-        // 2. Thống kê Phòng
         int rentedRooms = phongTroDataSource.demPhongTheoTrangThai(managerId, "DANG_THUE");
         int emptyRooms = phongTroDataSource.demPhongTheoTrangThai(managerId, "TRONG");
         int repairRooms = phongTroDataSource.demPhongTheoTrangThai(managerId, "SUA_CHUA");
@@ -157,7 +155,6 @@ public class ThongKeBaoCaoActivity extends BaseActivity {
         }
         pieChartRooms.setData(roomSlices, occupancyPercent + "%", "Lấp đầy");
 
-        // 3. Thống kê Hợp đồng & Tiền cọc
         List<HopDong> contracts = hopDongDataSource.layTatCaTheoQuanLy(managerId);
         double totalDeposits = 0;
         for (HopDong hd : contracts) {

@@ -137,7 +137,6 @@ public class ManagerDashboardActivity extends BaseActivity {
         tvUnpaidInvoices.setText(String.valueOf(unpaidInvoices));
         tvPendingFeedbacks.setText(pendingFeedbacks + " phản ánh chờ xử lý");
 
-        // Occupancy calculation
         int occupancyPercent = total > 0 ? (int) Math.round(((double) rented / total) * 100) : 0;
         if (tvOccupancyRate != null) {
             tvOccupancyRate.setText(occupancyPercent + "%");
@@ -149,7 +148,6 @@ public class ManagerDashboardActivity extends BaseActivity {
             tvVacantLegend.setText(empty + " phòng");
         }
 
-        // Draw occupancy Donut chart
         if (pieChartOccupancy != null) {
             List<PieChartView.PieSlice> slices = new ArrayList<>();
             if (total == 0) {
@@ -191,7 +189,6 @@ public class ManagerDashboardActivity extends BaseActivity {
             });
         }
 
-        // Navigation Drawer Item Listeners
         if (menuDrawerDashboard != null) {
             menuDrawerDashboard.setOnClickListener(v -> {
                 if (drawerLayoutManager != null) drawerLayoutManager.closeDrawer(GravityCompat.START);

@@ -197,7 +197,6 @@ public class TaiKhoanDataSource {
     }
 
 
-    /** Dem tong so tai khoan trong he thong. */
     public int demTongTaiKhoan() {
         SQLiteDatabase db = getDb();
         Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + DBHelper.TABLE_TAIKHOAN, null);
@@ -209,7 +208,6 @@ public class TaiKhoanDataSource {
         return count;
     }
 
-    /** Lay tat ca tai khoan NGUOITHUE. */
     public java.util.List<TaiKhoan> layTatCaNguoiThue() {
         java.util.List<TaiKhoan> list = new java.util.ArrayList<>();
         SQLiteDatabase db = getDb();
@@ -225,7 +223,6 @@ public class TaiKhoanDataSource {
         return list;
     }
 
-    /** Cap nhat trang thai tai khoan (HOAT_DONG / BI_KHOA). */
     public boolean capNhatTrangThai(int id, String trangThai) {
         SQLiteDatabase db = getDb();
         ContentValues values = new ContentValues();
@@ -234,7 +231,6 @@ public class TaiKhoanDataSource {
                 new String[]{String.valueOf(id)}) > 0;
     }
 
-    /** Quan ly tao tai khoan cho nguoi thue (vai tro NGUOITHUE). */
     public long dangKyNguoiThue(TaiKhoan tk) {
         SQLiteDatabase db = getDb();
         if (kiemTraTonTai(tk.getTenDangNhap())) return -1;

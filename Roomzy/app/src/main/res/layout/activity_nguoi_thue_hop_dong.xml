@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -6,7 +6,6 @@
     android:background="@color/background"
     android:orientation="vertical">
 
-    <!-- Top App Bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -71,7 +70,6 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <!-- Header Row: Room & Status Badge -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -137,7 +135,6 @@
                         android:layout_marginBottom="14dp"
                         android:background="@color/divider" />
 
-                    <!-- SECTION 1: CONTRACT DETAILS -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -187,7 +184,6 @@
                         android:layout_marginBottom="14dp"
                         android:background="@color/divider" />
 
-                    <!-- SECTION 2: ROOM DETAILS -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -221,7 +217,6 @@
                         android:layout_marginBottom="14dp"
                         android:background="@color/divider" />
 
-                    <!-- SECTION 3: TENANT DETAILS -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -265,7 +260,6 @@
                         android:layout_marginBottom="14dp"
                         android:background="@color/divider" />
 
-                    <!-- SECTION 4: LANDLORD DETAILS -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

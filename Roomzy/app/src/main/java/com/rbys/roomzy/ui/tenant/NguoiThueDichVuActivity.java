@@ -90,7 +90,6 @@ public class NguoiThueDichVuActivity extends BaseActivity {
     }
 
     private void loadServiceRates() {
-        // Can override prices if customized in database
         KhachThue kt = khachThueDataSource.layTheoIdTaiKhoan(sessionManager.getUserId());
         if (kt == null && sessionManager.getPhone() != null) {
             kt = khachThueDataSource.layTheoSoDienThoai(sessionManager.getPhone());

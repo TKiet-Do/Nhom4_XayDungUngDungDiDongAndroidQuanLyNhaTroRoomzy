@@ -118,11 +118,9 @@ public class PieChartView extends View {
             currentAngle += sweepAngle;
         }
 
-        // Draw inner circle for Donut style
         float innerRadius = radius * 0.58f;
         canvas.drawCircle(cx, cy, innerRadius, centerPaint);
 
-        // Center text
         if (!centerText.isEmpty()) {
             textPaint.setTextSize(innerRadius * 0.42f);
             textPaint.setColor(Color.parseColor("#1F2937"));

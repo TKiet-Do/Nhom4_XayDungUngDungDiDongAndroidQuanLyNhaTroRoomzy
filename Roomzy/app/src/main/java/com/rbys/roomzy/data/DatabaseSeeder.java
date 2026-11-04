@@ -24,7 +24,6 @@ public class DatabaseSeeder {
 
         if (hasRichData) return;
 
-        // Lam sach du lieu neu truoc do chi co du lieu mau so khai (<= 2 tai khoan)
         db.delete(DBHelper.TABLE_CHITIETHOADON, null, null);
         db.delete(DBHelper.TABLE_HOADON, null, null);
         db.delete(DBHelper.TABLE_PHANHOI, null, null);
@@ -36,10 +35,8 @@ public class DatabaseSeeder {
 
         db.beginTransaction();
         try {
-            // Hash mat khau mot lan duy nhat de toi uu hieu nang khoi dong app
             String passwordHash = BCrypt.withDefaults().hashToString(12, "Password123@".toCharArray());
 
-            // 1. TAI KHOAN QUAN LY
             ContentValues admin1 = new ContentValues();
             admin1.put(DBHelper.FIELD_TAIKHOAN_TEN_DANG_NHAP, "chutro1");
             admin1.put(DBHelper.FIELD_TAIKHOAN_MAT_KHAU, passwordHash);
@@ -60,7 +57,6 @@ public class DatabaseSeeder {
             admin2.put(DBHelper.FIELD_TAIKHOAN_TRANG_THAI, "HOAT_DONG");
             db.insertWithOnConflict(DBHelper.TABLE_TAIKHOAN, null, admin2, SQLiteDatabase.CONFLICT_IGNORE);
 
-            // 2. DICH VU TIEN ICH
             long dvDienId = insertDichVu(db, adminId, "Điện sinh hoạt", 3500, "kWh", 1);
             long dvNuocId = insertDichVu(db, adminId, "Nước máy", 15000, "Khối", 1);
             long dvWifiId = insertDichVu(db, adminId, "Wifi cáp quang", 50000, "Phòng", 0);
@@ -68,7 +64,6 @@ public class DatabaseSeeder {
             insertDichVu(db, adminId, "Giữ xe máy", 100000, "Xe", 0);
             insertDichVu(db, adminId, "Phí quản lý & bảo trì", 50000, "Phòng", 0);
 
-            // 3. TAI KHOAN MAU KHACH THUE (khach1 / Password123@)
             ContentValues defaultTenantAcc = new ContentValues();
             defaultTenantAcc.put(DBHelper.FIELD_TAIKHOAN_TEN_DANG_NHAP, "khach1");
             defaultTenantAcc.put(DBHelper.FIELD_TAIKHOAN_MAT_KHAU, passwordHash);
@@ -87,7 +82,6 @@ public class DatabaseSeeder {
             defaultTenant.put(DBHelper.FIELD_KHACHTHUE_NGAY_SINH, "2001-05-15");
             long defaultTenantId = db.insertWithOnConflict(DBHelper.TABLE_KHACHTHUE, null, defaultTenant, SQLiteDatabase.CONFLICT_IGNORE);
 
-            // 4. DANH SACH KHACH THUE TU FILE EXCEL source_data.xlsx (59 sinh vien)
             long[] tenantIds = new long[60];
             tenantIds[0] = defaultTenantId;
             tenantIds[1] = insertKhachThue(db, passwordHash, "khach2", "Cao Hoàng Anh Vũ", "0981000000", "079203010159", "TP. Hồ Chí Minh", "2002-01-01");
@@ -150,7 +144,6 @@ public class DatabaseSeeder {
             tenantIds[58] = insertKhachThue(db, passwordHash, "khach59", "Phạm Đức Duy", "0981703665", "079203010186", "Vĩnh Long", "2003-04-12");
             tenantIds[59] = insertKhachThue(db, passwordHash, "khach60", "Lê Nhật Hào", "0981716010", "079203010210", "Hậu Giang", "2004-11-23");
 
-            // 5. DANH SACH PHONG TRO (20 PHONG - 4 TANG)
             long p101Id = insertPhongTro(db, adminId, "P.101", 2500000, 20.0, 2, "DANG_THUE", "Có gác lửng, máy lạnh inverter, kệ bếp");
             long p102Id = insertPhongTro(db, adminId, "P.102", 2200000, 18.0, 2, "TRONG", "Quạt trần, ban công thoáng, toilet riêng");
             long p103Id = insertPhongTro(db, adminId, "P.103", 2600000, 22.0, 2, "DANG_THUE", "Máy lạnh, tủ lạnh, giường nệm cao cấp");
@@ -175,8 +168,6 @@ public class DatabaseSeeder {
             long p404Id = insertPhongTro(db, adminId, "P.404", 3800000, 35.0, 4, "DANG_THUE", "Căn hộ mini 1 phòng ngủ riêng + phòng khách");
             long p405Id = insertPhongTro(db, adminId, "P.405", 2500000, 20.0, 2, "TRONG", "Phòng thoáng mát, gần sân thượng phơi đồ");
 
-            // 6. HOP DONG THUE PHONG
-            // Cac phong dang thue (HIEU_LUC)
             long hd101 = insertHopDong(db, p101Id, tenantIds[0], "2026-01-01", "2026-12-31", 2500000, 1, "HIEU_LUC");
             long hd103 = insertHopDong(db, p103Id, tenantIds[1], "2026-02-01", "2027-01-31", 2600000, 1, "HIEU_LUC");
             long hd104 = insertHopDong(db, p104Id, tenantIds[2], "2026-03-01", "2027-02-28", 2300000, 1, "HIEU_LUC");
@@ -191,14 +182,11 @@ public class DatabaseSeeder {
             long hd403 = insertHopDong(db, p403Id, tenantIds[11], "2026-02-01", "2027-01-31", 2700000, 1, "HIEU_LUC");
             long hd404 = insertHopDong(db, p404Id, tenantIds[12], "2026-01-01", "2026-12-31", 3800000, 1, "HIEU_LUC");
 
-            // Cac hop dong da thanh ly de test lich su hop dong
             insertHopDong(db, p102Id, tenantIds[13], "2025-01-01", "2025-12-31", 2200000, 1, "DA_THANH_LY");
             insertHopDong(db, p203Id, tenantIds[14], "2025-02-01", "2025-12-31", 2500000, 1, "DA_THANH_LY");
             insertHopDong(db, p302Id, tenantIds[15], "2025-03-01", "2026-02-28", 2700000, 1, "DA_THANH_LY");
             insertHopDong(db, p402Id, tenantIds[16], "2025-01-01", "2025-12-31", 2600000, 1, "DA_THANH_LY");
 
-            // 7. HOA DON & CHI TIET HOA DON
-            // Hoa don thang 09/2026 (Da thu tat ca)
             insertHoaDonFull(db, hd101, "2026-09", 2500000, "DA_THU", "2026-09-05 09:15:00", 60, 120, 24, 30, dvDienId, dvNuocId, dvWifiId, dvRacId);
             insertHoaDonFull(db, hd103, "2026-09", 2600000, "DA_THU", "2026-09-05 10:20:00", 50, 110, 20, 26, dvDienId, dvNuocId, dvWifiId, dvRacId);
             insertHoaDonFull(db, hd104, "2026-09", 2300000, "DA_THU", "2026-09-06 14:00:00", 45, 95, 18, 23, dvDienId, dvNuocId, dvWifiId, dvRacId);
@@ -207,7 +195,6 @@ public class DatabaseSeeder {
             insertHoaDonFull(db, hd204, "2026-09", 3000000, "DA_THU", "2026-09-06 08:30:00", 90, 185, 35, 44, dvDienId, dvNuocId, dvWifiId, dvRacId);
             insertHoaDonFull(db, hd301, "2026-09", 2900000, "DA_THU", "2026-09-05 15:10:00", 75, 150, 28, 35, dvDienId, dvNuocId, dvWifiId, dvRacId);
 
-            // Hoa don thang 10/2026 (Ket hop Da thu va Chua thu de test bao cao & thu tien)
             insertHoaDonFull(db, hd101, "2026-10", 2500000, "CHUA_THU", null, 120, 180, 30, 36, dvDienId, dvNuocId, dvWifiId, dvRacId);
             insertHoaDonFull(db, hd103, "2026-10", 2600000, "DA_THU", "2026-10-06 09:40:00", 110, 175, 26, 33, dvDienId, dvNuocId, dvWifiId, dvRacId);
             insertHoaDonFull(db, hd104, "2026-10", 2300000, "CHUA_THU", null, 95, 148, 23, 29, dvDienId, dvNuocId, dvWifiId, dvRacId);
@@ -222,7 +209,6 @@ public class DatabaseSeeder {
             insertHoaDonFull(db, hd403, "2026-10", 2700000, "CHUA_THU", null, 130, 195, 28, 35, dvDienId, dvNuocId, dvWifiId, dvRacId);
             insertHoaDonFull(db, hd404, "2026-10", 3800000, "CHUA_THU", null, 220, 340, 48, 62, dvDienId, dvNuocId, dvWifiId, dvRacId);
 
-            // 8. PHAN HOI & SU CO
             insertPhanHoi(db, p101Id, tenantIds[0], "Vòi nước bồn rửa chén rò rỉ", "Vòi nước bồn rửa chén bị rỉ nước liên tục, nhờ ban quản lý kiểm tra hỗ trợ thay gioăng cao su.", "2026-10-10 14:30:00", "CHO_XU_LY");
             insertPhanHoi(db, p103Id, tenantIds[1], "Máy lạnh thổi gió yếu và kêu to", "Máy lạnh phòng P.103 bật 20 độ nhưng không mát, cục nóng ngoài phát tiếng ồn lớn, nhờ thợ kiểm tra gas.", "2026-10-12 09:15:00", "DANG_SUA");
             insertPhanHoi(db, p104Id, tenantIds[2], "Bóng đèn nhà vệ sinh bị cháy", "Bóng đèn led trong toilet bị chập cháy tối qua, nhờ ban quản lý cấp bóng mới.", "2026-10-05 18:20:00", "HOAN_TAT");

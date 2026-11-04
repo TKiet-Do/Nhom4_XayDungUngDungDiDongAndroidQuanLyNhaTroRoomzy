@@ -25,7 +25,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Phan he xac thuc & tai khoan -->
         <activity
             android:name=".ui.auth.DangNhapActivity"
             android:exported="false"
@@ -61,7 +60,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Giao dien quan ly (Chu tro) -->
         <activity
             android:name=".ui.manager.ManagerDashboardActivity"
             android:exported="false"
@@ -137,7 +135,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Giao dien nguoi thue -->
         <activity
             android:name=".ui.tenant.NguoiThueTrangChuActivity"
             android:exported="false"

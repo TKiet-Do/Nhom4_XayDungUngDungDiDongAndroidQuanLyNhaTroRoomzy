@@ -49,10 +49,10 @@ public class BarChartView extends View {
     }
 
     private void init() {
-        barPaint.setColor(Color.parseColor("#93C5FD")); // Soft blue
+        barPaint.setColor(Color.parseColor("#93C5FD"));
         barPaint.setStyle(Paint.Style.FILL);
 
-        highlightPaint.setColor(Color.parseColor("#2563EB")); // Primary blue
+        highlightPaint.setColor(Color.parseColor("#2563EB"));
         highlightPaint.setStyle(Paint.Style.FILL);
 
         labelPaint.setColor(Color.parseColor("#94A3B8"));
@@ -72,7 +72,6 @@ public class BarChartView extends View {
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (items.isEmpty()) {
-            // Default sample preview
             items.add(new BarItem("T5", 15f, false));
             items.add(new BarItem("T6", 20f, false));
             items.add(new BarItem("T7", 18f, false));
@@ -110,7 +109,6 @@ public class BarChartView extends View {
             rectF.set(cx - (barWidth / 2f), top, cx + (barWidth / 2f), bottom);
             canvas.drawRoundRect(rectF, cornerRadius, cornerRadius, item.isHighlighted ? highlightPaint : barPaint);
 
-            // Draw month label
             canvas.drawText(item.label, cx, height - 10f, labelPaint);
         }
     }

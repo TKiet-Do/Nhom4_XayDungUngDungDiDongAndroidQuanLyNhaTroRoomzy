@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/drawerLayoutManager"
@@ -6,13 +6,11 @@
     android:layout_height="match_parent"
     android:background="@color/background">
 
-    <!-- MAIN DASHBOARD CONTENT -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- 1. TOP APP BAR (Surface White, Hamburger, Title, Notification & Profile) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -83,7 +81,6 @@
                 app:tint="@color/primary" />
         </LinearLayout>
 
-        <!-- 2. SCROLLABLE BODY (Dynamic height resizing for any device screen) -->
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -98,14 +95,12 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <!-- 2x2 STAT METRIC CARDS (As shown in Mockup) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:baselineAligned="false"
                     android:orientation="horizontal">
 
-                    <!-- Metric 1: Tổng phòng -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -144,7 +139,6 @@
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- Metric 2: Đang thuê -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -191,7 +185,6 @@
                     android:baselineAligned="false"
                     android:orientation="horizontal">
 
-                    <!-- Metric 3: Trống -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -230,7 +223,6 @@
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- Metric 4: Chưa thanh toán -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -270,7 +262,6 @@
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
 
-                <!-- CARD "DOANH THU THÁNG" (With Bar Chart as in Mockup) -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -325,7 +316,6 @@
                             android:textSize="22sp"
                             android:textStyle="bold" />
 
-                        <!-- Vertical Bar Chart -->
                         <com.rbys.roomzy.util.BarChartView
                             android:id="@+id/barChartRevenue"
                             android:layout_width="match_parent"
@@ -335,7 +325,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- CARD "TỶ LỆ LẤP ĐẦY PHÒNG" (Donut Chart) -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -379,7 +368,6 @@
                                 android:layout_weight="1"
                                 android:orientation="vertical">
 
-                                <!-- Occupied Legend -->
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
@@ -411,7 +399,6 @@
                                         android:textStyle="bold" />
                                 </LinearLayout>
 
-                                <!-- Vacant Legend -->
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
@@ -456,7 +443,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- SECTION "CẢNH BÁO CẦN XỬ LÝ" -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -467,7 +453,6 @@
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
-                <!-- Alert Card 1: Hóa đơn chưa nộp -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardUnpaidInvoicesAlert"
                     android:layout_width="match_parent"
@@ -531,7 +516,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Alert Card 2: Phản ánh người thuê -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardPendingFeedbacksAlert"
                     android:layout_width="match_parent"
@@ -596,7 +580,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- SECTION "CHỨC NĂNG QUẢN LÝ" (3x3 Grid Menu) -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -607,7 +590,6 @@
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
-                <!-- Row 1: Phòng, Khách thuê, Hợp đồng -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -723,7 +705,6 @@
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
 
-                <!-- Row 2: Ghi điện nước, Hóa đơn, Phản hồi -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -840,7 +821,6 @@
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
 
-                <!-- Row 3: Báo cáo, Dịch vụ, Tài khoản -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -960,7 +940,6 @@
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 
-        <!-- 3. FIXED BOTTOM NAVIGATION BAR -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
@@ -980,7 +959,6 @@
 
     </LinearLayout>
 
-    <!-- 4. SLIDE NAVIGATION DRAWER (Exactly as in Mockup Screen 7: Admin - Quản lý) -->
     <LinearLayout
         android:id="@+id/drawerMenuContent"
         android:layout_width="280dp"
@@ -993,7 +971,6 @@
         android:paddingTop="24dp"
         android:paddingBottom="24dp">
 
-        <!-- Drawer User Profile Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -1049,7 +1026,6 @@
             android:layout_marginBottom="12dp"
             android:background="@color/divider" />
 
-        <!-- Drawer Menu Items Scrollable -->
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -1063,7 +1039,6 @@
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp">
 
-                <!-- 1. Tổng quan (Active highlighted item as in Mockup) -->
                 <LinearLayout
                     android:id="@+id/menuDrawerDashboard"
                     android:layout_width="match_parent"
@@ -1091,7 +1066,6 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- 2. Quản lý phòng -->
                 <LinearLayout
                     android:id="@+id/menuDrawerRooms"
                     android:layout_width="match_parent"
@@ -1118,7 +1092,6 @@
                         android:textSize="14sp" />
                 </LinearLayout>
 
-                <!-- 3. Quản lý khách thuê -->
                 <LinearLayout
                     android:id="@+id/menuDrawerTenants"
                     android:layout_width="match_parent"
@@ -1145,7 +1118,6 @@
                         android:textSize="14sp" />
                 </LinearLayout>
 
-                <!-- 4. Quản lý hợp đồng -->
                 <LinearLayout
                     android:id="@+id/menuDrawerContracts"
                     android:layout_width="match_parent"
@@ -1172,7 +1144,6 @@
                         android:textSize="14sp" />
                 </LinearLayout>
 
-                <!-- 5. Quản lý dịch vụ -->
                 <LinearLayout
                     android:id="@+id/menuDrawerServices"
                     android:layout_width="match_parent"
@@ -1199,7 +1170,6 @@
                         android:textSize="14sp" />
                 </LinearLayout>
 
-                <!-- 6. Quản lý hóa đơn -->
                 <LinearLayout
                     android:id="@+id/menuDrawerInvoices"
                     android:layout_width="match_parent"
@@ -1226,7 +1196,6 @@
                         android:textSize="14sp" />
                 </LinearLayout>
 
-                <!-- 7. Quản lý phản hồi -->
                 <LinearLayout
                     android:id="@+id/menuDrawerFeedback"
                     android:layout_width="match_parent"
@@ -1253,7 +1222,6 @@
                         android:textSize="14sp" />
                 </LinearLayout>
 
-                <!-- 8. Cài đặt (Hồ sơ) -->
                 <LinearLayout
                     android:id="@+id/menuDrawerSettings"
                     android:layout_width="match_parent"
@@ -1290,7 +1258,6 @@
             android:layout_marginBottom="8dp"
             android:background="@color/divider" />
 
-        <!-- 9. Đăng xuất Footer -->
         <LinearLayout
             android:id="@+id/menuDrawerLogout"
             android:layout_width="match_parent"

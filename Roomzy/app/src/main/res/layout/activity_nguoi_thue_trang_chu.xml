@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -6,7 +6,6 @@
     android:background="@color/background"
     android:orientation="vertical">
 
-    <!-- Scrollable Body with Dynamic Resizing -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -20,7 +19,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- 1. TOP HEADER: Clean White, User Greeting & Notification -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -57,7 +55,6 @@
                         android:textSize="13sp" />
                 </LinearLayout>
 
-                <!-- Notification Bell with Unread Badge as in Mockup -->
                 <ImageButton
                     android:id="@+id/btnNotification"
                     android:layout_width="44dp"
@@ -68,7 +65,6 @@
                     android:scaleType="centerInside"
                     android:src="@drawable/ic_bell_badge" />
 
-                <!-- Profile avatar button -->
                 <ImageButton
                     android:id="@+id/btnProfile"
                     android:layout_width="44dp"
@@ -88,7 +84,6 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <!-- 2. CARD "PHÒNG CỦA BẠN" (As shown in Mockup) -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardRoomDetails"
                     android:layout_width="match_parent"
@@ -145,7 +140,6 @@
                                 android:textStyle="bold" />
                         </LinearLayout>
 
-                        <!-- Room Thumbnail Icon / Illustration -->
                         <com.google.android.material.card.MaterialCardView
                             android:layout_width="88dp"
                             android:layout_height="72dp"
@@ -164,7 +158,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- 3. CARD "CẦN THANH TOÁN" (Orange accent card as shown in Mockup) -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardLatestInvoice"
                     android:layout_width="match_parent"
@@ -240,7 +233,6 @@
                                 android:textStyle="bold" />
                         </LinearLayout>
 
-                        <!-- Hidden helper views for java data binding -->
                         <TextView
                             android:id="@+id/tvLatestInvoiceMonth"
                             android:layout_width="wrap_content"
@@ -253,7 +245,6 @@
                             android:layout_height="wrap_content"
                             android:visibility="gone" />
 
-                        <!-- Action Button "Thanh toán ngay" (Orange Accent as in Mockup) -->
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnViewInvoiceDetail"
                             android:layout_width="match_parent"
@@ -271,7 +262,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- 4. QUICK ACTION ICONS (Row of 4 circle buttons as in Mockup) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -279,7 +269,6 @@
                     android:gravity="center"
                     android:orientation="horizontal">
 
-                    <!-- Hóa đơn -->
                     <LinearLayout
                         android:id="@+id/cardMenuTenantInvoices"
                         android:layout_width="0dp"
@@ -313,7 +302,6 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <!-- Dịch vụ -->
                     <LinearLayout
                         android:id="@+id/cardMenuTenantServices"
                         android:layout_width="0dp"
@@ -347,7 +335,6 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <!-- Phản hồi -->
                     <LinearLayout
                         android:id="@+id/cardMenuSendFeedback"
                         android:layout_width="0dp"
@@ -381,7 +368,6 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <!-- Hợp đồng -->
                     <LinearLayout
                         android:id="@+id/cardMenuTenantContract"
                         android:layout_width="0dp"
@@ -416,7 +402,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- 5. SECTION "THÔNG BÁO MỚI" (As shown in Mockup) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -444,7 +429,6 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- Notification Card as in Mockup -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -507,7 +491,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- 6. CARD "LIÊN HỆ CHỦ TRỌ" (Quick Call & SMS) -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -604,7 +587,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Recent Feedback Card (if any pending feedback) -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardRecentFeedback"
                     android:layout_width="match_parent"
@@ -664,7 +646,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Hidden data placeholders to satisfy Java activity references -->
                 <TextView
                     android:id="@+id/tvRoomRent"
                     android:layout_width="wrap_content"
@@ -705,7 +686,6 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- 7. FIXED BOTTOM NAVIGATION BAR -->
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
