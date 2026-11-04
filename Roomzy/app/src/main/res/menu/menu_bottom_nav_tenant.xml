@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_tenant_home"
+        android:icon="@drawable/ic_home"
+        android:title="Trang chủ" />
+    <item
+        android:id="@+id/nav_tenant_invoices"
+        android:icon="@drawable/ic_payments"
+        android:title="Hóa đơn" />
+    <item
+        android:id="@+id/nav_tenant_contract"
+        android:icon="@drawable/ic_contract"
+        android:title="Hợp đồng" />
+    <item
+        android:id="@+id/nav_tenant_feedback"
+        android:icon="@drawable/ic_feedback"
+        android:title="Phản ánh" />
+    <item
+        android:id="@+id/nav_tenant_profile"
+        android:icon="@drawable/ic_person"
+        android:title="Cá nhân" />
+</menu>
+

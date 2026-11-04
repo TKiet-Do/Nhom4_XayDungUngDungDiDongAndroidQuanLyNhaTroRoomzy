@@ -4,18 +4,14 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="20dp">
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilTenDichVu"
+        style="@style/Widget.Roomzy.TextInputLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Tên dịch vụ (VD: Điện sinh hoạt)"
-        app:boxBackgroundMode="outline"
-        app:boxCornerRadiusBottomEnd="10dp"
-        app:boxCornerRadiusBottomStart="10dp"
-        app:boxCornerRadiusTopEnd="10dp"
-        app:boxCornerRadiusTopStart="10dp">
+        android:hint="Tên dịch vụ (VD: Điện sinh hoạt)">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etTenDichVu"
@@ -26,15 +22,11 @@
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilDonGia"
+        style="@style/Widget.Roomzy.TextInputLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:hint="Đơn giá (VD: 3500)"
-        app:boxBackgroundMode="outline"
-        app:boxCornerRadiusBottomEnd="10dp"
-        app:boxCornerRadiusBottomStart="10dp"
-        app:boxCornerRadiusTopEnd="10dp"
-        app:boxCornerRadiusTopStart="10dp">
+        android:hint="Đơn giá (VNĐ)">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etDonGia"
@@ -46,26 +38,26 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="4dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="6dp"
         android:text="Đơn vị tính:"
-        android:textColor="#555555"
-        android:textSize="13sp" />
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        android:textStyle="bold" />
 
     <Spinner
         android:id="@+id/spDonViTinh"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:background="@drawable/bg_card_rounded" />
+        android:background="@drawable/bg_card_white" />
 
     <CheckBox
         android:id="@+id/cbLaDongHo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="14dp"
         android:text="Dịch vụ theo đồng hồ (tính theo số dùng)"
-        android:textColor="#444444"
+        android:textColor="@color/text_primary"
         android:textSize="13sp" />
 
 </LinearLayout>
-

@@ -1,54 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Base Colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
 
-    <color name="primary">#1565C0</color>
-    <color name="primary_dark">#0D47A1</color>
-    <color name="primary_light">#42A5F5</color>
-    <color name="primary_variant">#1976D2</color>
+    <!-- Roomzy Brand Color Palette (Modern, Fresh, Friendly) -->
+    <!-- Primary - Modern Royal Blue (#2563EB) -->
+    <color name="primary">#2563EB</color>
+    <color name="primary_dark">#1D4ED8</color>
+    <color name="primary_light">#3B82F6</color>
+    <color name="primary_variant">#1E40AF</color>
+    <color name="primary_container">#DBEAFE</color>
+    <color name="primary_surface">#EFF6FF</color>
 
-    <color name="secondary">#00897B</color>
-    <color name="secondary_dark">#00695C</color>
-    <color name="secondary_light">#4DB6AC</color>
+    <!-- Secondary - Fresh Teal / Emerald (#14B8A6) -->
+    <color name="secondary">#14B8A6</color>
+    <color name="secondary_dark">#0F766E</color>
+    <color name="secondary_light">#2DD4BF</color>
+    <color name="secondary_container">#CCFBF1</color>
+    <color name="secondary_surface">#F0FDFA</color>
 
-    <color name="accent">#FF6F00</color>
-    <color name="accent_light">#FFA726</color>
+    <!-- Accent - Warm Amber / Orange (#F59E0B) -->
+    <color name="accent">#F59E0B</color>
+    <color name="accent_light">#FBBF24</color>
+    <color name="accent_dark">#D97706</color>
+    <color name="accent_container">#FEF3C7</color>
 
-    <color name="background">#F5F7FA</color>
+    <!-- Neutral Background & Surface -->
+    <color name="background">#F8FAFC</color>
     <color name="surface">#FFFFFF</color>
     <color name="card_background">#FFFFFF</color>
+    <color name="surface_variant">#F1F5F9</color>
+    <color name="surface_card">#FFFFFF</color>
 
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
-    <color name="text_hint">#BDBDBD</color>
+    <!-- Typography -->
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_hint">#94A3B8</color>
+    <color name="text_muted">#94A3B8</color>
     <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_on_secondary">#FFFFFF</color>
 
-    <color name="divider">#E0E0E0</color>
-    <color name="border">#E0E0E0</color>
+    <!-- Borders & Dividers -->
+    <color name="divider">#E2E8F0</color>
+    <color name="border">#E2E8F0</color>
+    <color name="border_light">#F1F5F9</color>
 
-    <color name="status_green">#4CAF50</color>
-    <color name="status_green_bg">#E8F5E9</color>
-    <color name="status_orange">#FF9800</color>
-    <color name="status_orange_bg">#FFF3E0</color>
-    <color name="status_red">#F44336</color>
-    <color name="status_red_bg">#FFEBEE</color>
-    <color name="status_blue">#2196F3</color>
-    <color name="status_blue_bg">#E3F2FD</color>
-    <color name="status_purple">#9C27B0</color>
-    <color name="status_purple_bg">#F3E5F5</color>
-    <color name="status_grey">#9E9E9E</color>
-    <color name="status_grey_bg">#F5F5F5</color>
+    <!-- Semantic Status Colors -->
+    <!-- Success: Green (#22C55E) -->
+    <color name="success">#22C55E</color>
+    <color name="status_green">#22C55E</color>
+    <color name="status_green_bg">#DCFCE7</color>
+    <color name="status_green_text">#15803D</color>
 
-    <color name="gradient_start">#1565C0</color>
-    <color name="gradient_end">#0D47A1</color>
+    <!-- Warning: Amber / Orange (#F59E0B) -->
+    <color name="warning">#F59E0B</color>
+    <color name="status_orange">#F59E0B</color>
+    <color name="status_orange_bg">#FEF3C7</color>
+    <color name="status_orange_text">#B45309</color>
 
-    <color name="error">#D32F2F</color>
-    <color name="success">#388E3C</color>
-    <color name="warning">#F57C00</color>
-    <color name="info">#1976D2</color>
+    <!-- Error: Red (#EF4444) -->
+    <color name="error">#EF4444</color>
+    <color name="status_red">#EF4444</color>
+    <color name="status_red_bg">#FEE2E2</color>
+    <color name="status_red_text">#B91C1C</color>
 
-    <color name="ripple">#201565C0</color>
-    <color name="shadow">#1A000000</color>
-    <color name="overlay">#80000000</color>
+    <!-- Info / In Progress: Blue (#2563EB) -->
+    <color name="info">#2563EB</color>
+    <color name="status_blue">#2563EB</color>
+    <color name="status_blue_bg">#DBEAFE</color>
+    <color name="status_blue_text">#1D4ED8</color>
+
+    <!-- Purple -->
+    <color name="status_purple">#8B5CF6</color>
+    <color name="status_purple_bg">#EDE9FE</color>
+    <color name="status_purple_text">#6D28D9</color>
+
+    <!-- Neutral Gray -->
+    <color name="status_grey">#64748B</color>
+    <color name="status_grey_bg">#F1F5F9</color>
+    <color name="status_grey_text">#334155</color>
+
+    <!-- Dashboard Metric Card Gradients & Colors -->
+    <color name="metric_card_blue">#2563EB</color>
+    <color name="metric_card_green">#22C55E</color>
+    <color name="metric_card_orange">#F59E0B</color>
+    <color name="metric_card_teal">#14B8A6</color>
+
+    <color name="gradient_start">#2563EB</color>
+    <color name="gradient_end">#1D4ED8</color>
+    <color name="gradient_header_start">#1E40AF</color>
+    <color name="gradient_header_end">#2563EB</color>
+
+    <!-- Shadows & Ripples -->
+    <color name="ripple">#1A2563EB</color>
+    <color name="ripple_white">#26FFFFFF</color>
+    <color name="shadow">#0D000000</color>
+    <color name="shadow_soft">#081E293B</color>
+    <color name="overlay">#660F172A</color>
 </resources>

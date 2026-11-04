@@ -27,6 +27,12 @@ public class PieChartView extends View {
         }
     }
 
+    public static class PieSlice extends Slice {
+        public PieSlice(String label, float value, int color) {
+            super(label, value, color);
+        }
+    }
+
     private final List<Slice> slices = new ArrayList<>();
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint centerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -60,7 +66,21 @@ public class PieChartView extends View {
         textPaint.setFakeBoldText(true);
     }
 
-    public void setData(List<Slice> newSlices, String centerText, String centerSubtext) {
+    public void setCenterText(String centerText, String centerSubtext) {
+        this.centerText = centerText != null ? centerText : "";
+        this.centerSubtext = centerSubtext != null ? centerSubtext : "";
+        invalidate();
+    }
+
+    public void setData(List<? extends Slice> newSlices) {
+        this.slices.clear();
+        if (newSlices != null) {
+            this.slices.addAll(newSlices);
+        }
+        invalidate();
+    }
+
+    public void setData(List<? extends Slice> newSlices, String centerText, String centerSubtext) {
         this.slices.clear();
         if (newSlices != null) {
             this.slices.addAll(newSlices);
@@ -122,4 +142,3 @@ public class PieChartView extends View {
         }
     }
 }
-

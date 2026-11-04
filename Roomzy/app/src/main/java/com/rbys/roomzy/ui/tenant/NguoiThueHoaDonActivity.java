@@ -12,7 +12,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
-import android.widget.TextView;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -23,7 +22,7 @@ import java.util.List;
 public class NguoiThueHoaDonActivity extends BaseActivity {
 
     private RecyclerView rvInvoices;
-    private TextView tvEmptyState;
+    private View tvEmptyState;
     private ImageButton btnBack;
 
     private HoaDonDataSource hoaDonDataSource;

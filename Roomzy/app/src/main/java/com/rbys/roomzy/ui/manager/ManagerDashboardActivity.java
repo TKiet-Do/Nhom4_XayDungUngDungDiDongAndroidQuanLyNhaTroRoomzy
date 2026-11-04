@@ -2,29 +2,34 @@ package com.rbys.roomzy.ui.manager;
 
 import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
-import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
-import com.rbys.roomzy.adapter.*;
 import com.rbys.roomzy.util.SessionManager;
+import com.rbys.roomzy.util.PieChartView;
 import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
-import com.rbys.roomzy.ui.auth.DangNhapActivity;
-
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.card.MaterialCardView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ManagerDashboardActivity extends BaseActivity {
 
     private TextView tvWelcomeManager, tvTotalRooms, tvRentedRooms, tvEmptyRooms;
     private TextView tvUnpaidInvoices, tvPendingFeedbacks;
+    private TextView tvOccupancyRate, tvOccupiedLegend, tvVacantLegend;
+    private PieChartView pieChartOccupancy;
     private MaterialCardView cardMenuRooms, cardMenuTenants, cardMenuContracts;
     private MaterialCardView cardMenuMeters, cardMenuInvoices, cardMenuFeedback, cardMenuReports, cardMenuServices, cardMenuTenantAccounts;
     private MaterialCardView cardUnpaidInvoicesAlert, cardPendingFeedbacksAlert;
     private ImageButton btnProfile;
+    private BottomNavigationView bottomNavManager;
 
     private SessionManager sessionManager;
     private PhongTroDataSource phongTroDataSource;
@@ -46,11 +51,15 @@ public class ManagerDashboardActivity extends BaseActivity {
 
         initViews();
         setupListeners();
+        setupBottomNav();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        if (bottomNavManager != null) {
+            bottomNavManager.setSelectedItemId(R.id.nav_manager_dashboard);
+        }
         loadDashboardStats();
     }
 
@@ -61,6 +70,11 @@ public class ManagerDashboardActivity extends BaseActivity {
         tvEmptyRooms = findViewById(R.id.tvEmptyRooms);
         tvUnpaidInvoices = findViewById(R.id.tvUnpaidInvoices);
         tvPendingFeedbacks = findViewById(R.id.tvPendingFeedbacks);
+
+        tvOccupancyRate = findViewById(R.id.tvOccupancyRate);
+        tvOccupiedLegend = findViewById(R.id.tvOccupiedLegend);
+        tvVacantLegend = findViewById(R.id.tvVacantLegend);
+        pieChartOccupancy = findViewById(R.id.pieChartOccupancy);
 
         cardMenuRooms = findViewById(R.id.cardMenuRooms);
         cardMenuTenants = findViewById(R.id.cardMenuTenants);
@@ -75,6 +89,7 @@ public class ManagerDashboardActivity extends BaseActivity {
         cardUnpaidInvoicesAlert = findViewById(R.id.cardUnpaidInvoicesAlert);
         cardPendingFeedbacksAlert = findViewById(R.id.cardPendingFeedbacksAlert);
         btnProfile = findViewById(R.id.btnProfile);
+        bottomNavManager = findViewById(R.id.bottomNavManager);
 
         tvWelcomeManager.setText("Xin chào, " + sessionManager.getFullName());
     }
@@ -89,8 +104,42 @@ public class ManagerDashboardActivity extends BaseActivity {
         tvTotalRooms.setText(String.valueOf(total));
         tvRentedRooms.setText(String.valueOf(rented));
         tvEmptyRooms.setText(String.valueOf(empty));
-        tvUnpaidInvoices.setText(unpaidInvoices + " hóa đơn");
-        tvPendingFeedbacks.setText(pendingFeedbacks + " phản ánh");
+        tvUnpaidInvoices.setText(String.valueOf(unpaidInvoices));
+        tvPendingFeedbacks.setText(pendingFeedbacks + " phản ánh chờ xử lý");
+
+        // Occupancy calculation
+        int occupancyPercent = total > 0 ? (int) Math.round(((double) rented / total) * 100) : 0;
+        if (tvOccupancyRate != null) {
+            tvOccupancyRate.setText(occupancyPercent + "%");
+        }
+        if (tvOccupiedLegend != null) {
+            tvOccupiedLegend.setText(rented + " phòng");
+        }
+        if (tvVacantLegend != null) {
+            tvVacantLegend.setText(empty + " phòng");
+        }
+
+        // Draw occupancy Donut chart
+        if (pieChartOccupancy != null) {
+            List<PieChartView.PieSlice> slices = new ArrayList<>();
+            if (total == 0) {
+                slices.add(new PieChartView.PieSlice("Trống", 1, Color.parseColor("#E2E8F0")));
+                pieChartOccupancy.setCenterText("0%", "Chưa có phòng");
+            } else {
+                if (rented > 0) {
+                    slices.add(new PieChartView.PieSlice("Đang thuê", rented, Color.parseColor("#22C55E")));
+                }
+                if (empty > 0) {
+                    slices.add(new PieChartView.PieSlice("Trống", empty, Color.parseColor("#F59E0B")));
+                }
+                int underRepair = total - rented - empty;
+                if (underRepair > 0) {
+                    slices.add(new PieChartView.PieSlice("Sửa chữa", underRepair, Color.parseColor("#EF4444")));
+                }
+                pieChartOccupancy.setCenterText(occupancyPercent + "%", "Lấp đầy");
+            }
+            pieChartOccupancy.setData(slices);
+        }
     }
 
     private void setupListeners() {
@@ -142,6 +191,48 @@ public class ManagerDashboardActivity extends BaseActivity {
         cardMenuReports.setOnClickListener(v -> {
             Intent intent = new Intent(this, ThongKeBaoCaoActivity.class);
             startActivity(intent);
+        });
+
+        if (cardMenuServices != null) {
+            cardMenuServices.setOnClickListener(v -> {
+                Intent intent = new Intent(this, QuanLyDichVuActivity.class);
+                startActivity(intent);
+            });
+        }
+
+        if (cardMenuTenantAccounts != null) {
+            cardMenuTenantAccounts.setOnClickListener(v -> {
+                Intent intent = new Intent(this, QuanLyTaiKhoanNguoiThueActivity.class);
+                startActivity(intent);
+            });
+        }
+    }
+
+    private void setupBottomNav() {
+        if (bottomNavManager == null) return;
+        bottomNavManager.setSelectedItemId(R.id.nav_manager_dashboard);
+        bottomNavManager.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            if (itemId == R.id.nav_manager_dashboard) {
+                return true;
+            } else if (itemId == R.id.nav_manager_rooms) {
+                Intent intent = new Intent(this, DanhSachPhongActivity.class);
+                startActivity(intent);
+                return true;
+            } else if (itemId == R.id.nav_manager_tenants) {
+                Intent intent = new Intent(this, DanhSachKhachThueActivity.class);
+                startActivity(intent);
+                return true;
+            } else if (itemId == R.id.nav_manager_invoices) {
+                Intent intent = new Intent(this, DanhSachHoaDonActivity.class);
+                startActivity(intent);
+                return true;
+            } else if (itemId == R.id.nav_manager_profile) {
+                Intent intent = new Intent(this, HoSoCaNhanActivity.class);
+                startActivity(intent);
+                return true;
+            }
+            return false;
         });
     }
 }
