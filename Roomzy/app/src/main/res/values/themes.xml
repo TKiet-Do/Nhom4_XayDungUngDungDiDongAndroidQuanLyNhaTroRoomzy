@@ -5,6 +5,8 @@
         <item name="colorOnPrimary">@color/text_on_primary</item>
         <item name="colorSecondary">@color/secondary</item>
         <item name="colorOnSecondary">@color/text_on_primary</item>
+        <item name="colorSecondaryContainer">@color/primary_surface</item>
+        <item name="colorOnSecondaryContainer">@color/primary</item>
         <item name="android:colorBackground">@color/background</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
@@ -135,12 +137,25 @@
         <item name="itemTextColor">@color/selector_nav_item</item>
         <item name="itemActiveIndicatorStyle">@style/Widget.Roomzy.BottomNav.ActiveIndicator</item>
         <item name="backgroundTint">@color/surface</item>
-        <item name="elevation">8dp</item>
+        <item name="elevation">0dp</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Roomzy.BottomNav.Active</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Roomzy.BottomNav.Inactive</item>
     </style>
 
     <style name="Widget.Roomzy.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/primary_surface</item>
         <item name="android:width">48dp</item>
-        <item name="android:height">32dp</item>
+        <item name="android:height">30dp</item>
+    </style>
+
+    <style name="TextAppearance.Roomzy.BottomNav.Active" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/primary</item>
+    </style>
+
+    <style name="TextAppearance.Roomzy.BottomNav.Inactive" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
     </style>
 </resources>

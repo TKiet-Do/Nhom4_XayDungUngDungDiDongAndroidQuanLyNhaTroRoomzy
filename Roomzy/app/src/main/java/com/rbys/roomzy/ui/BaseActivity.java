@@ -3,31 +3,54 @@ package com.rbys.roomzy.ui;
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.Window;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+
+import com.rbys.roomzy.R;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setupSystemBars();
     }
 
     @Override
     public void setContentView(int layoutResID) {
         super.setContentView(layoutResID);
+        setupSystemBars();
         setupWindowInsets();
     }
 
     @Override
     public void setContentView(View view) {
         super.setContentView(view);
+        setupSystemBars();
         setupWindowInsets();
+    }
+
+    private void setupSystemBars() {
+        Window window = getWindow();
+        if (window != null) {
+            window.setStatusBarColor(ContextCompat.getColor(this, R.color.surface));
+            window.setNavigationBarColor(ContextCompat.getColor(this, R.color.surface));
+
+            WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
+            if (controller != null) {
+                controller.setAppearanceLightStatusBars(true);
+                controller.setAppearanceLightNavigationBars(true);
+            }
+        }
     }
 
     protected void setupWindowInsets() {
@@ -35,8 +58,24 @@ public abstract class BaseActivity extends AppCompatActivity {
         if (content != null) {
             ViewCompat.setOnApplyWindowInsetsListener(content, (v, windowInsets) -> {
                 Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
-                // Insets bottom padding to prevent system gesture bar or 3-button navigation from covering buttons
-                v.setPadding(0, 0, 0, insets.bottom);
+
+                View bottomNav = v.findViewById(R.id.bottomNavManager);
+                if (bottomNav == null) {
+                    bottomNav = v.findViewById(R.id.bottomNavTenant);
+                }
+
+                if (bottomNav != null) {
+                    // Screen with BottomNavigationView:
+                    // Apply insets.top to content so the status bar clock and battery never overlap the top header/greeting.
+                    // BottomNav handles its own bottom padding so its white background extends behind system nav and items are padded above it.
+                    v.setPadding(insets.left, insets.top, insets.right, 0);
+                    bottomNav.setPadding(insets.left, 0, insets.right, insets.bottom);
+                } else {
+                    // Screen without BottomNav (forms, details, lists):
+                    // Apply both top and bottom insets to content so neither status bar nor system navigation covers buttons/content.
+                    v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+                }
+
                 return windowInsets;
             });
         }

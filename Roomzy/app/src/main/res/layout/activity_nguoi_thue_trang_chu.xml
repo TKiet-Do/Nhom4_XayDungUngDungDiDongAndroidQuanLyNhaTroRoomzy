@@ -706,15 +706,21 @@
     </androidx.core.widget.NestedScrollView>
 
     <!-- 7. FIXED BOTTOM NAVIGATION BAR -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavTenant"
         style="@style/Widget.Roomzy.BottomNavigationView"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="wrap_content"
         android:background="@color/surface"
-        android:elevation="8dp"
+        app:elevation="0dp"
         app:itemIconSize="22dp"
         app:labelVisibilityMode="labeled"
+        app:paddingBottomSystemWindowInsets="false"
         app:menu="@menu/menu_bottom_nav_tenant" />
 
 </LinearLayout>
