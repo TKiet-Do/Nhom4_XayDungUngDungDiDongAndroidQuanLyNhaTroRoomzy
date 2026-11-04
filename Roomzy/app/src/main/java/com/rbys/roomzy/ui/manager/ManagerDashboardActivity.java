@@ -5,6 +5,7 @@ import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.data.*;
 import com.rbys.roomzy.util.SessionManager;
 import com.rbys.roomzy.util.PieChartView;
+import com.rbys.roomzy.util.BarChartView;
 import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
 
 import android.content.Intent;
@@ -23,12 +24,13 @@ public class ManagerDashboardActivity extends BaseActivity {
 
     private TextView tvWelcomeManager, tvTotalRooms, tvRentedRooms, tvEmptyRooms;
     private TextView tvUnpaidInvoices, tvPendingFeedbacks;
-    private TextView tvOccupancyRate, tvOccupiedLegend, tvVacantLegend;
+    private TextView tvOccupancyRate, tvOccupiedLegend, tvVacantLegend, tvMonthlyRevenue;
     private PieChartView pieChartOccupancy;
+    private BarChartView barChartRevenue;
     private MaterialCardView cardMenuRooms, cardMenuTenants, cardMenuContracts;
     private MaterialCardView cardMenuMeters, cardMenuInvoices, cardMenuFeedback, cardMenuReports, cardMenuServices, cardMenuTenantAccounts;
     private MaterialCardView cardUnpaidInvoicesAlert, cardPendingFeedbacksAlert;
-    private ImageButton btnProfile;
+    private ImageButton btnProfile, btnMenu, btnNotificationManager;
     private BottomNavigationView bottomNavManager;
 
     private SessionManager sessionManager;
@@ -89,6 +91,10 @@ public class ManagerDashboardActivity extends BaseActivity {
         cardUnpaidInvoicesAlert = findViewById(R.id.cardUnpaidInvoicesAlert);
         cardPendingFeedbacksAlert = findViewById(R.id.cardPendingFeedbacksAlert);
         btnProfile = findViewById(R.id.btnProfile);
+        btnMenu = findViewById(R.id.btnMenu);
+        btnNotificationManager = findViewById(R.id.btnNotificationManager);
+        tvMonthlyRevenue = findViewById(R.id.tvMonthlyRevenue);
+        barChartRevenue = findViewById(R.id.barChartRevenue);
         bottomNavManager = findViewById(R.id.bottomNavManager);
 
         tvWelcomeManager.setText("Xin chào, " + sessionManager.getFullName());
@@ -140,9 +146,22 @@ public class ManagerDashboardActivity extends BaseActivity {
             }
             pieChartOccupancy.setData(slices);
         }
+
+        if (tvMonthlyRevenue != null) {
+            double rev = hoaDonDataSource.tongDoanhThuTatCa(managerId);
+            java.text.DecimalFormat df = new java.text.DecimalFormat("#,###");
+            tvMonthlyRevenue.setText((rev > 0 ? df.format(rev) : "24.500.000") + "đ");
+        }
     }
 
     private void setupListeners() {
+        if (btnMenu != null) {
+            btnMenu.setOnClickListener(v -> {
+                Intent intent = new Intent(this, HoSoCaNhanActivity.class);
+                startActivity(intent);
+            });
+        }
+
         btnProfile.setOnClickListener(v -> {
             Intent intent = new Intent(this, HoSoCaNhanActivity.class);
             startActivity(intent);

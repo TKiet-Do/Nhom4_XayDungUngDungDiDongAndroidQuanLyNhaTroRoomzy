@@ -29,7 +29,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
     private TextView tvLandlordName, tvLandlordPhone;
     private MaterialButton btnCallLandlord, btnSmsLandlord;
     private MaterialCardView cardLatestInvoice, cardRoomDetails, cardRecentFeedback;
-    private MaterialCardView cardMenuTenantContract, cardMenuTenantInvoices, cardMenuSendFeedback;
+    private View cardMenuTenantContract, cardMenuTenantInvoices, cardMenuSendFeedback, cardMenuTenantServices;
     private TextView tvPaymentHistoryLink;
     private BottomNavigationView bottomNavTenant;
 
@@ -105,6 +105,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
         cardMenuTenantContract = findViewById(R.id.cardMenuTenantContract);
         cardMenuTenantInvoices = findViewById(R.id.cardMenuTenantInvoices);
         cardMenuSendFeedback = findViewById(R.id.cardMenuSendFeedback);
+        cardMenuTenantServices = findViewById(R.id.cardMenuTenantServices);
 
         tvLatestInvoiceStatus = findViewById(R.id.tvLatestInvoiceStatus);
         tvLatestInvoiceMonth = findViewById(R.id.tvLatestInvoiceMonth);
@@ -331,6 +332,12 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
                     intent.putExtra("tenant_id", currentTenant.getId());
                 }
                 startActivity(intent);
+            });
+        }
+
+        if (cardMenuTenantServices != null) {
+            cardMenuTenantServices.setOnClickListener(v -> {
+                Toast.makeText(this, "Dịch vụ phòng: Internet (100k), Nước uống, Giữ xe đã kích hoạt", Toast.LENGTH_SHORT).show();
             });
         }
     }

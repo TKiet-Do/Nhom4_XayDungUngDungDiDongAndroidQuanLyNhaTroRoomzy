@@ -12,10 +12,15 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
+import android.widget.TextView;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
+
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,12 +29,17 @@ public class NguoiThueHoaDonActivity extends BaseActivity {
     private RecyclerView rvInvoices;
     private View tvEmptyState;
     private ImageButton btnBack;
+    private MaterialCardView cardHeroInvoice;
+    private TextView tvHeroTotal;
+    private MaterialButton btnHeroPay;
 
     private HoaDonDataSource hoaDonDataSource;
     private HopDongDataSource hopDongDataSource;
     private KhachThueDataSource khachThueDataSource;
     private SessionManager sessionManager;
     private HoaDonAdapter adapter;
+    private HoaDon latestUnpaidInvoice;
+    private final DecimalFormat formatter = new DecimalFormat("#,###");
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +61,19 @@ public class NguoiThueHoaDonActivity extends BaseActivity {
         rvInvoices = findViewById(R.id.rvInvoices);
         tvEmptyState = findViewById(R.id.tvEmptyState);
         btnBack = findViewById(R.id.btnBack);
+        cardHeroInvoice = findViewById(R.id.cardHeroInvoice);
+        tvHeroTotal = findViewById(R.id.tvHeroTotal);
+        btnHeroPay = findViewById(R.id.btnHeroPay);
+
+        if (btnHeroPay != null) {
+            btnHeroPay.setOnClickListener(v -> {
+                if (latestUnpaidInvoice != null) {
+                    Intent intent = new Intent(this, ChiTietHoaDonActivity.class);
+                    intent.putExtra("invoice_id", latestUnpaidInvoice.getId());
+                    startActivity(intent);
+                }
+            });
+        }
     }
 
     private void setupRecyclerView() {
@@ -81,6 +104,26 @@ public class NguoiThueHoaDonActivity extends BaseActivity {
 
         List<HoaDon> list = contractId > 0 ? hoaDonDataSource.layTheoHopDong(contractId) : new ArrayList<>();
         adapter.updateData(list);
+
+        latestUnpaidInvoice = null;
+        for (HoaDon hd : list) {
+            if ("CHUA_THANH_TOAN".equals(hd.getTrangThaiThanhToan())) {
+                latestUnpaidInvoice = hd;
+                break;
+            }
+        }
+
+        if (latestUnpaidInvoice != null) {
+            if (cardHeroInvoice != null) cardHeroInvoice.setVisibility(View.VISIBLE);
+            if (tvHeroTotal != null) tvHeroTotal.setText(formatter.format(latestUnpaidInvoice.getTongTien()) + "đ");
+        } else if (!list.isEmpty()) {
+            if (cardHeroInvoice != null) cardHeroInvoice.setVisibility(View.VISIBLE);
+            if (tvHeroTotal != null) tvHeroTotal.setText("0đ");
+            if (btnHeroPay != null) btnHeroPay.setText("Đã hoàn tất thanh toán");
+        } else {
+            if (cardHeroInvoice != null) cardHeroInvoice.setVisibility(View.GONE);
+        }
+
         if (list.isEmpty()) {
             tvEmptyState.setVisibility(View.VISIBLE);
             rvInvoices.setVisibility(View.GONE);

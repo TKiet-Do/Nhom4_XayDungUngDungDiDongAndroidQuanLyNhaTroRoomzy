@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:text="Báo hỏng &amp; Phản ánh"
+            android:text="Gửi phản hồi"
             android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -44,7 +44,9 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="36dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -52,13 +54,53 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- Robot Support Illustration Header as in Mockup -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:background="@drawable/bg_circle_blue_soft">
+
+                    <ImageView
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_robot_support" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Chúng tôi luôn lắng nghe bạn!"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvRoomInfo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Phòng P.101 • Gửi sự cố trực tiếp đến chủ trọ"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
             <!-- FORM CARD -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
                 app:cardBackgroundColor="@color/surface"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="2dp"
                 app:strokeColor="@color/border"
                 app:strokeWidth="1dp">
@@ -67,28 +109,17 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="18dp">
 
-                    <TextView
-                        android:id="@+id/tvRoomInfo"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="12dp"
-                        android:text="Báo sự cố cho: Phòng P.101"
-                        android:textColor="@color/primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <!-- Quick tags -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
-                        android:text="Chọn nhanh loại sự cố:"
+                        android:text="Chọn danh mục nhanh"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:textSize="13sp" />
 
+                    <!-- Quick Tag Chips Row as in Mockup -->
                     <HorizontalScrollView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -102,62 +133,52 @@
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnTagElec"
-                                style="@style/Widget.Roomzy.Button.Secondary"
+                                style="@style/Widget.Material3.Button.TonalButton"
                                 android:layout_width="wrap_content"
-                                android:layout_height="36dp"
+                                android:layout_height="38dp"
                                 android:layout_marginEnd="6dp"
-                                android:paddingStart="12dp"
-                                android:paddingEnd="12dp"
-                                android:text="⚡ Điện"
+                                android:text="Sự cố điện"
                                 android:textSize="12sp"
-                                app:cornerRadius="100dp" />
+                                app:cornerRadius="19dp" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnTagWater"
-                                style="@style/Widget.Roomzy.Button.Secondary"
+                                style="@style/Widget.Material3.Button.TonalButton"
                                 android:layout_width="wrap_content"
-                                android:layout_height="36dp"
+                                android:layout_height="38dp"
                                 android:layout_marginEnd="6dp"
-                                android:paddingStart="12dp"
-                                android:paddingEnd="12dp"
-                                android:text="💧 Nước"
+                                android:text="Ống nước"
                                 android:textSize="12sp"
-                                app:cornerRadius="100dp" />
+                                app:cornerRadius="19dp" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnTagAC"
-                                style="@style/Widget.Roomzy.Button.Secondary"
+                                style="@style/Widget.Material3.Button.TonalButton"
                                 android:layout_width="wrap_content"
-                                android:layout_height="36dp"
+                                android:layout_height="38dp"
                                 android:layout_marginEnd="6dp"
-                                android:paddingStart="12dp"
-                                android:paddingEnd="12dp"
-                                android:text="❄️ Máy lạnh"
+                                android:text="Máy lạnh"
                                 android:textSize="12sp"
-                                app:cornerRadius="100dp" />
+                                app:cornerRadius="19dp" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnTagWifi"
-                                style="@style/Widget.Roomzy.Button.Secondary"
+                                style="@style/Widget.Material3.Button.TonalButton"
                                 android:layout_width="wrap_content"
-                                android:layout_height="36dp"
+                                android:layout_height="38dp"
                                 android:layout_marginEnd="6dp"
-                                android:paddingStart="12dp"
-                                android:paddingEnd="12dp"
-                                android:text="📶 Wifi"
+                                android:text="Wifi"
                                 android:textSize="12sp"
-                                app:cornerRadius="100dp" />
+                                app:cornerRadius="19dp" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnTagDoor"
-                                style="@style/Widget.Roomzy.Button.Secondary"
+                                style="@style/Widget.Material3.Button.TonalButton"
                                 android:layout_width="wrap_content"
-                                android:layout_height="36dp"
-                                android:paddingStart="12dp"
-                                android:paddingEnd="12dp"
-                                android:text="🚪 Cửa/Khóa"
+                                android:layout_height="38dp"
+                                android:text="Khóa cửa"
                                 android:textSize="12sp"
-                                app:cornerRadius="100dp" />
+                                app:cornerRadius="19dp" />
                         </LinearLayout>
                     </HorizontalScrollView>
 
@@ -167,14 +188,17 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="12dp"
-                        android:hint="Tóm tắt sự cố (VD: Rò rỉ vòi nước)">
+                        android:hint="Tiêu đề phản hồi (VD: Hỏng vòi nước)"
+                        app:startIconDrawable="@drawable/ic_edit"
+                        app:startIconTint="@color/text_hint">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etTitle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="text"
-                            android:maxLines="1" />
+                            android:maxLines="1"
+                            android:textSize="14sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -182,8 +206,10 @@
                         style="@style/Widget.Roomzy.TextInputLayout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="16dp"
-                        android:hint="Mô tả chi tiết tình trạng sự cố">
+                        android:layout_marginBottom="18dp"
+                        android:hint="Nhập nội dung chi tiết sự cố..."
+                        app:startIconDrawable="@drawable/ic_feedback"
+                        app:startIconTint="@color/text_hint">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etContent"
@@ -191,7 +217,8 @@
                             android:layout_height="wrap_content"
                             android:gravity="top"
                             android:inputType="textMultiLine"
-                            android:lines="3" />
+                            android:minLines="4"
+                            android:textSize="14sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.button.MaterialButton
@@ -199,38 +226,41 @@
                         style="@style/Widget.Roomzy.Button"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
-                        android:text="Gửi yêu cầu sửa chữa"
+                        android:text="Gửi phản hồi"
                         android:textSize="14sp" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- HISTORY SECTION -->
+            <!-- LỊCH SỬ PHẢN HỒI -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="Lịch sử phản ánh của bạn"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="10dp"
+                android:text="Lịch sử gửi phản hồi của bạn"
                 android:textColor="@color/text_primary"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvEmptyHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card_white"
+                android:gravity="center"
+                android:padding="24dp"
+                android:text="Bạn chưa gửi phản hồi nào"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:visibility="gone" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvFeedbackHistory"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false" />
-
-            <TextView
-                android:id="@+id/tvEmptyHistory"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:padding="20dp"
-                android:text="Bạn chưa gửi phản ánh sự cố nào."
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp"
-                android:visibility="gone" />
 
         </LinearLayout>
     </ScrollView>
