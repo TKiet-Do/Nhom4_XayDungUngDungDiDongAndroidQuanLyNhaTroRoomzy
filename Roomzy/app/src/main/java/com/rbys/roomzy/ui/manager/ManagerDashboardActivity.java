@@ -11,8 +11,12 @@ import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
+
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.card.MaterialCardView;
@@ -32,6 +36,10 @@ public class ManagerDashboardActivity extends BaseActivity {
     private MaterialCardView cardUnpaidInvoicesAlert, cardPendingFeedbacksAlert;
     private ImageButton btnProfile, btnMenu, btnNotificationManager;
     private BottomNavigationView bottomNavManager;
+    private DrawerLayout drawerLayoutManager;
+    private TextView tvDrawerAdminName;
+    private View menuDrawerDashboard, menuDrawerRooms, menuDrawerTenants, menuDrawerContracts;
+    private View menuDrawerServices, menuDrawerInvoices, menuDrawerFeedback, menuDrawerSettings, menuDrawerLogout;
 
     private SessionManager sessionManager;
     private PhongTroDataSource phongTroDataSource;
@@ -97,6 +105,22 @@ public class ManagerDashboardActivity extends BaseActivity {
         barChartRevenue = findViewById(R.id.barChartRevenue);
         bottomNavManager = findViewById(R.id.bottomNavManager);
 
+        drawerLayoutManager = findViewById(R.id.drawerLayoutManager);
+        tvDrawerAdminName = findViewById(R.id.tvDrawerAdminName);
+        menuDrawerDashboard = findViewById(R.id.menuDrawerDashboard);
+        menuDrawerRooms = findViewById(R.id.menuDrawerRooms);
+        menuDrawerTenants = findViewById(R.id.menuDrawerTenants);
+        menuDrawerContracts = findViewById(R.id.menuDrawerContracts);
+        menuDrawerServices = findViewById(R.id.menuDrawerServices);
+        menuDrawerInvoices = findViewById(R.id.menuDrawerInvoices);
+        menuDrawerFeedback = findViewById(R.id.menuDrawerFeedback);
+        menuDrawerSettings = findViewById(R.id.menuDrawerSettings);
+        menuDrawerLogout = findViewById(R.id.menuDrawerLogout);
+
+        if (tvDrawerAdminName != null) {
+            tvDrawerAdminName.setText(sessionManager.getFullName());
+        }
+
         tvWelcomeManager.setText("Xin chào, " + sessionManager.getFullName());
     }
 
@@ -157,8 +181,72 @@ public class ManagerDashboardActivity extends BaseActivity {
     private void setupListeners() {
         if (btnMenu != null) {
             btnMenu.setOnClickListener(v -> {
-                Intent intent = new Intent(this, HoSoCaNhanActivity.class);
+                if (drawerLayoutManager != null) {
+                    if (drawerLayoutManager.isDrawerOpen(GravityCompat.START)) {
+                        drawerLayoutManager.closeDrawer(GravityCompat.START);
+                    } else {
+                        drawerLayoutManager.openDrawer(GravityCompat.START);
+                    }
+                }
+            });
+        }
+
+        // Navigation Drawer Item Listeners
+        if (menuDrawerDashboard != null) {
+            menuDrawerDashboard.setOnClickListener(v -> {
+                if (drawerLayoutManager != null) drawerLayoutManager.closeDrawer(GravityCompat.START);
+            });
+        }
+        if (menuDrawerRooms != null) {
+            menuDrawerRooms.setOnClickListener(v -> {
+                if (drawerLayoutManager != null) drawerLayoutManager.closeDrawer(GravityCompat.START);
+                startActivity(new Intent(this, DanhSachPhongActivity.class));
+            });
+        }
+        if (menuDrawerTenants != null) {
+            menuDrawerTenants.setOnClickListener(v -> {
+                if (drawerLayoutManager != null) drawerLayoutManager.closeDrawer(GravityCompat.START);
+                startActivity(new Intent(this, DanhSachKhachThueActivity.class));
+            });
+        }
+        if (menuDrawerContracts != null) {
+            menuDrawerContracts.setOnClickListener(v -> {
+                if (drawerLayoutManager != null) drawerLayoutManager.closeDrawer(GravityCompat.START);
+                startActivity(new Intent(this, DanhSachHopDongActivity.class));
+            });
+        }
+        if (menuDrawerServices != null) {
+            menuDrawerServices.setOnClickListener(v -> {
+                if (drawerLayoutManager != null) drawerLayoutManager.closeDrawer(GravityCompat.START);
+                startActivity(new Intent(this, QuanLyDichVuActivity.class));
+            });
+        }
+        if (menuDrawerInvoices != null) {
+            menuDrawerInvoices.setOnClickListener(v -> {
+                if (drawerLayoutManager != null) drawerLayoutManager.closeDrawer(GravityCompat.START);
+                startActivity(new Intent(this, DanhSachHoaDonActivity.class));
+            });
+        }
+        if (menuDrawerFeedback != null) {
+            menuDrawerFeedback.setOnClickListener(v -> {
+                if (drawerLayoutManager != null) drawerLayoutManager.closeDrawer(GravityCompat.START);
+                startActivity(new Intent(this, XuLyPhanHoiActivity.class));
+            });
+        }
+        if (menuDrawerSettings != null) {
+            menuDrawerSettings.setOnClickListener(v -> {
+                if (drawerLayoutManager != null) drawerLayoutManager.closeDrawer(GravityCompat.START);
+                startActivity(new Intent(this, HoSoCaNhanActivity.class));
+            });
+        }
+        if (menuDrawerLogout != null) {
+            menuDrawerLogout.setOnClickListener(v -> {
+                if (drawerLayoutManager != null) drawerLayoutManager.closeDrawer(GravityCompat.START);
+                sessionManager.dangXuat();
+                Intent intent = new Intent(this, com.rbys.roomzy.ui.auth.DangNhapActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
+                finish();
             });
         }
 

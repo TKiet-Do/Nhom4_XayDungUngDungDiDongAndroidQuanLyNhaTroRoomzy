@@ -1,0 +1,120 @@
+package com.rbys.roomzy.ui.tenant;
+
+import com.rbys.roomzy.R;
+import com.rbys.roomzy.ui.BaseActivity;
+import com.rbys.roomzy.model.*;
+import com.rbys.roomzy.data.*;
+import com.rbys.roomzy.util.SessionManager;
+
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.widget.ImageButton;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.google.android.material.button.MaterialButton;
+
+import java.text.DecimalFormat;
+import java.util.List;
+
+public class NguoiThueDichVuActivity extends BaseActivity {
+
+    private ImageButton btnBack;
+    private MaterialButton btnContactLandlordServices;
+    private TextView tvPriceInternet, tvPriceLaundry, tvPriceWater, tvPriceParking;
+
+    private DichVuDataSource dichVuDataSource;
+    private HopDongDataSource hopDongDataSource;
+    private KhachThueDataSource khachThueDataSource;
+    private PhongTroDataSource phongTroDataSource;
+    private TaiKhoanDataSource taiKhoanDataSource;
+    private SessionManager sessionManager;
+    private String landlordPhone = "";
+    private final DecimalFormat formatter = new DecimalFormat("#,###");
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_nguoi_thue_dich_vu);
+
+        sessionManager = new SessionManager(this);
+        dichVuDataSource = new DichVuDataSource(this);
+        hopDongDataSource = new HopDongDataSource(this);
+        khachThueDataSource = new KhachThueDataSource(this);
+        phongTroDataSource = new PhongTroDataSource(this);
+        taiKhoanDataSource = new TaiKhoanDataSource(this);
+
+        initViews();
+        loadLandlordContact();
+        loadServiceRates();
+    }
+
+    private void initViews() {
+        btnBack = findViewById(R.id.btnBack);
+        btnContactLandlordServices = findViewById(R.id.btnContactLandlordServices);
+        tvPriceInternet = findViewById(R.id.tvPriceInternet);
+        tvPriceLaundry = findViewById(R.id.tvPriceLaundry);
+        tvPriceWater = findViewById(R.id.tvPriceWater);
+        tvPriceParking = findViewById(R.id.tvPriceParking);
+
+        btnBack.setOnClickListener(v -> finish());
+        btnContactLandlordServices.setOnClickListener(v -> {
+            if (landlordPhone != null && !landlordPhone.isEmpty()) {
+                Intent intent = new Intent(Intent.ACTION_DIAL);
+                intent.setData(Uri.parse("tel:" + landlordPhone));
+                startActivity(intent);
+            } else {
+                Toast.makeText(this, "Vui lòng liên hệ trực tiếp với chủ trọ của bạn", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void loadLandlordContact() {
+        KhachThue kt = khachThueDataSource.layTheoIdTaiKhoan(sessionManager.getUserId());
+        if (kt == null && sessionManager.getPhone() != null) {
+            kt = khachThueDataSource.layTheoSoDienThoai(sessionManager.getPhone());
+        }
+        if (kt != null) {
+            HopDong hd = hopDongDataSource.layTheoKhachThue(kt.getId());
+            if (hd != null) {
+                PhongTro pt = phongTroDataSource.layTheoId(hd.getIdPhong());
+                if (pt != null) {
+                    TaiKhoan landlord = taiKhoanDataSource.layTheoId(pt.getIdQuanLy());
+                    if (landlord != null && landlord.getSoDienThoai() != null) {
+                        landlordPhone = landlord.getSoDienThoai();
+                    }
+                }
+            }
+        }
+    }
+
+    private void loadServiceRates() {
+        // Can override prices if customized in database
+        KhachThue kt = khachThueDataSource.layTheoIdTaiKhoan(sessionManager.getUserId());
+        if (kt == null && sessionManager.getPhone() != null) {
+            kt = khachThueDataSource.layTheoSoDienThoai(sessionManager.getPhone());
+        }
+        if (kt != null) {
+            HopDong hd = hopDongDataSource.layTheoKhachThue(kt.getId());
+            if (hd != null) {
+                PhongTro pt = phongTroDataSource.layTheoId(hd.getIdPhong());
+                if (pt != null) {
+                    List<DichVu> list = dichVuDataSource.layTatCa(pt.getIdQuanLy());
+                    for (DichVu dv : list) {
+                        String name = dv.getTenDichVu().toLowerCase();
+                        if (name.contains("wifi") || name.contains("internet")) {
+                            tvPriceInternet.setText(formatter.format(dv.getDonGia()) + "đ/tháng");
+                        } else if (name.contains("giặt") || name.contains("giat")) {
+                            tvPriceLaundry.setText(formatter.format(dv.getDonGia()) + "đ/tháng");
+                        } else if (name.contains("nước") || name.contains("uống")) {
+                            tvPriceWater.setText(formatter.format(dv.getDonGia()) + "đ/" + dv.getDonViTinh());
+                        } else if (name.contains("xe") || name.contains("gửi xe")) {
+                            tvPriceParking.setText(formatter.format(dv.getDonGia()) + "đ/tháng");
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

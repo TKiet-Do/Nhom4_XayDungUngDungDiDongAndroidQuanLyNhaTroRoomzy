@@ -337,7 +337,8 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
 
         if (cardMenuTenantServices != null) {
             cardMenuTenantServices.setOnClickListener(v -> {
-                Toast.makeText(this, "Dịch vụ phòng: Internet (100k), Nước uống, Giữ xe đã kích hoạt", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(this, NguoiThueDichVuActivity.class);
+                startActivity(intent);
             });
         }
     }
