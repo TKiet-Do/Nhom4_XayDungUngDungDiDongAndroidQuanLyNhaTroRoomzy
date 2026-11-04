@@ -22,7 +22,7 @@ public class ManagerDashboardActivity extends BaseActivity {
     private TextView tvWelcomeManager, tvTotalRooms, tvRentedRooms, tvEmptyRooms;
     private TextView tvUnpaidInvoices, tvPendingFeedbacks;
     private MaterialCardView cardMenuRooms, cardMenuTenants, cardMenuContracts;
-    private MaterialCardView cardMenuMeters, cardMenuInvoices, cardMenuFeedback, cardMenuReports;
+    private MaterialCardView cardMenuMeters, cardMenuInvoices, cardMenuFeedback, cardMenuReports, cardMenuServices, cardMenuTenantAccounts;
     private MaterialCardView cardUnpaidInvoicesAlert, cardPendingFeedbacksAlert;
     private ImageButton btnProfile;
 
@@ -69,6 +69,8 @@ public class ManagerDashboardActivity extends BaseActivity {
         cardMenuInvoices = findViewById(R.id.cardMenuInvoices);
         cardMenuFeedback = findViewById(R.id.cardMenuFeedback);
         cardMenuReports = findViewById(R.id.cardMenuReports);
+        cardMenuServices = findViewById(R.id.cardMenuServices);
+        cardMenuTenantAccounts = findViewById(R.id.cardMenuTenantAccounts);
 
         cardUnpaidInvoicesAlert = findViewById(R.id.cardUnpaidInvoicesAlert);
         cardPendingFeedbacksAlert = findViewById(R.id.cardPendingFeedbacksAlert);

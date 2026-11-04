@@ -4,12 +4,7 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
-import com.rbys.roomzy.adapter.*;
 import com.rbys.roomzy.util.SessionManager;
-import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
-import com.rbys.roomzy.ui.auth.DangNhapActivity;
-import com.rbys.roomzy.ui.manager.ChiTietHoaDonActivity;
-
 
 import android.os.Bundle;
 import android.view.View;
@@ -24,10 +19,17 @@ public class NguoiThueHopDongActivity extends BaseActivity {
 
     private ImageButton btnBack;
     private MaterialCardView cardContract;
-    private TextView tvContractRoom, tvContractStatus, tvTenantName, tvContractPeriod, tvDeposit, tvPaymentCycle, tvNoContract;
+    private TextView tvContractRoom, tvContractStatus;
+    private TextView tvContractPeriod, tvDeposit, tvPaymentCycle;
+    private TextView tvRoomDetails, tvRoomAmenities;
+    private TextView tvTenantName, tvTenantCccd, tvTenantHometown;
+    private TextView tvLandlordInfo;
+    private TextView tvNoContract;
 
     private HopDongDataSource hopDongDataSource;
     private KhachThueDataSource khachThueDataSource;
+    private PhongTroDataSource phongTroDataSource;
+    private TaiKhoanDataSource taiKhoanDataSource;
     private SessionManager sessionManager;
     private final DecimalFormat formatter = new DecimalFormat("#,###");
 
@@ -39,6 +41,8 @@ public class NguoiThueHopDongActivity extends BaseActivity {
         sessionManager = new SessionManager(this);
         hopDongDataSource = new HopDongDataSource(this);
         khachThueDataSource = new KhachThueDataSource(this);
+        phongTroDataSource = new PhongTroDataSource(this);
+        taiKhoanDataSource = new TaiKhoanDataSource(this);
 
         initViews();
         loadContract();
@@ -50,10 +54,18 @@ public class NguoiThueHopDongActivity extends BaseActivity {
         cardContract = findViewById(R.id.cardContract);
         tvContractRoom = findViewById(R.id.tvContractRoom);
         tvContractStatus = findViewById(R.id.tvContractStatus);
-        tvTenantName = findViewById(R.id.tvTenantName);
         tvContractPeriod = findViewById(R.id.tvContractPeriod);
         tvDeposit = findViewById(R.id.tvDeposit);
         tvPaymentCycle = findViewById(R.id.tvPaymentCycle);
+
+        tvRoomDetails = findViewById(R.id.tvRoomDetails);
+        tvRoomAmenities = findViewById(R.id.tvRoomAmenities);
+
+        tvTenantName = findViewById(R.id.tvTenantName);
+        tvTenantCccd = findViewById(R.id.tvTenantCccd);
+        tvTenantHometown = findViewById(R.id.tvTenantHometown);
+
+        tvLandlordInfo = findViewById(R.id.tvLandlordInfo);
         tvNoContract = findViewById(R.id.tvNoContract);
     }
 
@@ -64,6 +76,12 @@ public class NguoiThueHopDongActivity extends BaseActivity {
             hd = hopDongDataSource.layTheoId(contractId);
         } else {
             KhachThue kt = khachThueDataSource.layTheoIdTaiKhoan(sessionManager.getUserId());
+            if (kt == null) {
+                String phone = sessionManager.getPhone();
+                if (phone != null && !phone.isEmpty()) {
+                    kt = khachThueDataSource.layTheoSoDienThoai(phone);
+                }
+            }
             if (kt != null) {
                 hd = hopDongDataSource.layTheoKhachThue(kt.getId());
             }
@@ -74,9 +92,8 @@ public class NguoiThueHopDongActivity extends BaseActivity {
             tvNoContract.setVisibility(View.GONE);
 
             tvContractRoom.setText("Phòng " + hd.getTenPhong());
-            tvTenantName.setText("Người thuê: " + hd.getTenKhachThue());
             tvContractPeriod.setText("Thời hạn: " + hd.getNgayBatDau() + " ~ " + hd.getNgayKetThuc());
-            tvDeposit.setText("Tiền cọc: " + formatter.format(hd.getTienDatCoc()) + " đ");
+            tvDeposit.setText("Tiền cọc đảm bảo: " + formatter.format(hd.getTienDatCoc()) + " đ");
             tvPaymentCycle.setText("Kỳ thanh toán: " + hd.getKyHanDongTien() + " tháng / lần");
 
             if ("HIEU_LUC".equals(hd.getTrangThai())) {
@@ -86,6 +103,30 @@ public class NguoiThueHopDongActivity extends BaseActivity {
                 tvContractStatus.setText("THANH LÝ");
                 tvContractStatus.setBackgroundResource(R.drawable.bg_status_blue);
             }
+
+            // Load Tenant
+            KhachThue kt = khachThueDataSource.layTheoId(hd.getIdKhachThue());
+            if (kt != null) {
+                tvTenantName.setText("Họ và tên: " + kt.getHoVaTen());
+                tvTenantCccd.setText("Số CCCD: " + kt.getSoCccd() + " • SĐT: " + kt.getSoDienThoai());
+                String que = kt.getQueQuan() != null ? kt.getQueQuan() : "Chưa cập nhật";
+                String ns = kt.getNgaySinh() != null ? kt.getNgaySinh() : "Chưa cập nhật";
+                tvTenantHometown.setText("Quê quán: " + que + " • Ngày sinh: " + ns);
+            }
+
+            // Load Room & Landlord
+            PhongTro room = phongTroDataSource.layTheoId(hd.getIdPhong());
+            if (room != null) {
+                tvRoomDetails.setText("Giá thuê gốc: " + formatter.format(room.getGiaThueGoc()) + " đ/tháng • Diện tích: " + room.getDienTich() + " m²");
+                String note = room.getGhiChu();
+                tvRoomAmenities.setText("Tiện nghi: " + (note != null && !note.isEmpty() ? note : "Đang cập nhật"));
+
+                TaiKhoan landlord = taiKhoanDataSource.layTheoId(room.getIdQuanLy());
+                if (landlord != null) {
+                    tvLandlordInfo.setText("Chủ trọ: " + landlord.getHoTen() + " • SĐT: " + landlord.getSoDienThoai());
+                }
+            }
+
         } else {
             cardContract.setVisibility(View.GONE);
             tvNoContract.setVisibility(View.VISIBLE);

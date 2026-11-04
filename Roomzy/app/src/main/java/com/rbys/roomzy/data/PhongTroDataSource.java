@@ -105,6 +105,18 @@ public class PhongTroDataSource {
         return exists;
     }
 
+    public PhongTro layTheoId(int id) {
+        SQLiteDatabase db = getDb();
+        Cursor cursor = db.query(DBHelper.TABLE_PHONGTRO, null,
+                DBHelper.FIELD_PHONGTRO_ID + " = ?", new String[]{String.valueOf(id)}, null, null, null);
+        PhongTro pt = null;
+        if (cursor != null && cursor.moveToFirst()) {
+            pt = cursorToPhongTro(cursor);
+            cursor.close();
+        }
+        return pt;
+    }
+
     public PhongTro layTheoId(int id, int idQuanLy) {
         SQLiteDatabase db = getDb();
         Cursor cursor = db.query(DBHelper.TABLE_PHONGTRO, null,

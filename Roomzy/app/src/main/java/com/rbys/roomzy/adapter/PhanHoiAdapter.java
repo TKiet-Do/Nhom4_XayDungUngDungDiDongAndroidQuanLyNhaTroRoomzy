@@ -44,7 +44,8 @@ public class PhanHoiAdapter extends RecyclerView.Adapter<PhanHoiAdapter.ViewHold
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         PhanHoi ph = list.get(position);
         holder.tvFeedbackTitle.setText(ph.getTieuDe());
-        holder.tvFeedbackRoomTenant.setText("Phòng " + ph.getTenPhong() + " • " + ph.getTenKhachThue() + " • " + ph.getNgayGui());
+        String room = ph.getTenPhong() != null ? "Phòng " + ph.getTenPhong() + " • " : "";
+        holder.tvFeedbackRoomTenant.setText(room + ph.getNgayGui());
         holder.tvFeedbackContent.setText(ph.getNoiDung());
 
         String status = ph.getTrangThaiXuLy();

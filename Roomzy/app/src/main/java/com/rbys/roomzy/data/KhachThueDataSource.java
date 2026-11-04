@@ -129,6 +129,26 @@ public class KhachThueDataSource {
         return layTheoTaiKhoan(idTaiKhoan);
     }
 
+    public KhachThue layTheoSoDienThoai(String phone) {
+        SQLiteDatabase db = getDb();
+        Cursor cursor = db.query(DBHelper.TABLE_KHACHTHUE, null,
+                DBHelper.FIELD_KHACHTHUE_SO_DIEN_THOAI + " = ?", new String[]{phone}, null, null, null);
+        KhachThue kt = null;
+        if (cursor != null && cursor.moveToFirst()) {
+            kt = cursorToKhachThue(cursor);
+            cursor.close();
+        }
+        return kt;
+    }
+
+    public boolean lienKetTaiKhoan(int khachThueId, int taiKhoanId) {
+        SQLiteDatabase db = getDb();
+        ContentValues values = new ContentValues();
+        values.put(DBHelper.FIELD_KHACHTHUE_ID_TAI_KHOAN, taiKhoanId);
+        return db.update(DBHelper.TABLE_KHACHTHUE, values,
+                DBHelper.FIELD_KHACHTHUE_ID + " = ?", new String[]{String.valueOf(khachThueId)}) > 0;
+    }
+
     public List<KhachThue> layTatCaTheoQuanLy(int idQuanLy) {
         List<KhachThue> list = new ArrayList<>();
         SQLiteDatabase db = getDb();

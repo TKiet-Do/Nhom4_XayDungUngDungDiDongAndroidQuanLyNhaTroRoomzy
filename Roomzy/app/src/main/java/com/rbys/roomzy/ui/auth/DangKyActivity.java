@@ -124,11 +124,16 @@ public class DangKyActivity extends BaseActivity {
             return;
         }
 
-        TaiKhoan tk = new TaiKhoan(username, password, fullName, phone, "QUANLY");
+        // Người đăng ký đầu tiên sẽ được cấp quyền QUANLY (chủ trọ),
+        // những người đăng ký sau sẽ là NGUOITHUE (khách thuê).
+        int totalAccounts = taiKhoanDataSource.demTongTaiKhoan();
+        String vaiTro = (totalAccounts == 0) ? "QUANLY" : "NGUOITHUE";
+        TaiKhoan tk = new TaiKhoan(username, password, fullName, phone, vaiTro);
 
         long result = taiKhoanDataSource.dangKy(tk);
         if (result > 0) {
-            Toast.makeText(this, "Đăng ký tài khoản Quản lý thành công! Vui lòng đăng nhập.", Toast.LENGTH_LONG).show();
+            String toastMsg = "QUANLY".equals(vaiTro) ? "Dang ky tai khoan Quan ly thanh cong! Vui long dang nhap." : "Dang ky tai khoan thanh cong! Vui long dang nhap.";
+            Toast.makeText(this, toastMsg, Toast.LENGTH_LONG).show();
             finish();
         } else if (result == -1) {
             tilUsername.setError("Tên đăng nhập đã được sử dụng");

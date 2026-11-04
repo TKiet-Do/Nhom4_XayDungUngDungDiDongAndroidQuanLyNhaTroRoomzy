@@ -9,7 +9,6 @@ import com.rbys.roomzy.util.SessionManager;
 import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
 import com.rbys.roomzy.ui.auth.DangNhapActivity;
 
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -187,32 +186,53 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
         List<DichVu> services = dichVuDataSource.layTatCa(managerId);
         double elecRate = 3500;
         double waterRate = 15000;
-        int elecDvId = 1;
-        int waterDvId = 2;
+        int elecDvId = -1;
+        int waterDvId = -1;
+        List<DichVu> fixedServices = new ArrayList<>();
 
         for (DichVu dv : services) {
-            if ("Điện sinh hoạt".equalsIgnoreCase(dv.getTenDichVu()) || dv.getLaDichVuDongHo() == 1 && dv.getDonViTinh().equalsIgnoreCase("kWh")) {
+            if ("Điện sinh hoạt".equalsIgnoreCase(dv.getTenDichVu()) || (dv.getLaDichVuDongHo() == 1 && dv.getDonViTinh().equalsIgnoreCase("kWh"))) {
                 elecRate = dv.getDonGia();
                 elecDvId = dv.getId();
-            } else if ("Nước máy".equalsIgnoreCase(dv.getTenDichVu()) || dv.getLaDichVuDongHo() == 1 && dv.getDonViTinh().toLowerCase().contains("khối")) {
+            } else if ("Nước máy".equalsIgnoreCase(dv.getTenDichVu()) || "Nước sinh hoạt".equalsIgnoreCase(dv.getTenDichVu()) || (dv.getLaDichVuDongHo() == 1 && dv.getDonViTinh().toLowerCase().contains("khối"))) {
                 waterRate = dv.getDonGia();
                 waterDvId = dv.getId();
+            } else if (dv.getLaDichVuDongHo() == 0) {
+                // Dịch vụ cố định (Wifi, Rác, Phí vệ sinh, Giữ xe...)
+                fixedServices.add(dv);
             }
         }
 
         double elecAmount = elecUsage * elecRate;
         double waterAmount = waterUsage * waterRate;
-        double total = roomPrice + elecAmount + waterAmount;
+        double fixedAmount = 0;
+        for (DichVu dv : fixedServices) {
+            fixedAmount += dv.getDonGia();
+        }
+
+        double total = roomPrice + elecAmount + waterAmount + fixedAmount;
 
         HoaDon invoice = new HoaDon(hd.getId(), month, total, "CHUA_THU", null);
 
         long invoiceId = hoaDonDataSource.them(invoice);
         if (invoiceId > 0) {
-            ChiTietHoaDon ctElec = new ChiTietHoaDon((int) invoiceId, elecDvId, elecUsage, elecAmount, elecRate, oldElec, newElec);
-            hoaDonDataSource.themChiTiet(ctElec);
+            // Chi tiết tiền điện
+            if (elecDvId > 0) {
+                ChiTietHoaDon ctElec = new ChiTietHoaDon((int) invoiceId, elecDvId, elecUsage, elecAmount, elecRate, oldElec, newElec);
+                hoaDonDataSource.themChiTiet(ctElec);
+            }
 
-            ChiTietHoaDon ctWater = new ChiTietHoaDon((int) invoiceId, waterDvId, waterUsage, waterAmount, waterRate, oldWater, newWater);
-            hoaDonDataSource.themChiTiet(ctWater);
+            // Chi tiết tiền nước
+            if (waterDvId > 0) {
+                ChiTietHoaDon ctWater = new ChiTietHoaDon((int) invoiceId, waterDvId, waterUsage, waterAmount, waterRate, oldWater, newWater);
+                hoaDonDataSource.themChiTiet(ctWater);
+            }
+
+            // Chi tiết các dịch vụ cố định (Wifi, Rác, Quản lý...)
+            for (DichVu dv : fixedServices) {
+                ChiTietHoaDon ctFixed = new ChiTietHoaDon((int) invoiceId, dv.getId(), 1, dv.getDonGia(), dv.getDonGia(), 0, 0);
+                hoaDonDataSource.themChiTiet(ctFixed);
+            }
 
             Toast.makeText(this, "Tạo hóa đơn tháng " + month + " thành công!", Toast.LENGTH_LONG).show();
 

@@ -6,10 +6,7 @@ import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
 import com.rbys.roomzy.adapter.*;
 import com.rbys.roomzy.util.SessionManager;
-import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
-import com.rbys.roomzy.ui.auth.DangNhapActivity;
 import com.rbys.roomzy.ui.manager.ChiTietHoaDonActivity;
-
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -71,6 +68,12 @@ public class NguoiThueHoaDonActivity extends BaseActivity {
         int contractId = getIntent().getIntExtra("contract_id", -1);
         if (contractId <= 0) {
             KhachThue kt = khachThueDataSource.layTheoIdTaiKhoan(sessionManager.getUserId());
+            if (kt == null) {
+                String phone = sessionManager.getPhone();
+                if (phone != null && !phone.isEmpty()) {
+                    kt = khachThueDataSource.layTheoSoDienThoai(phone);
+                }
+            }
             if (kt != null) {
                 HopDong hd = hopDongDataSource.layTheoKhachThue(kt.getId());
                 if (hd != null) contractId = hd.getId();

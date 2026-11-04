@@ -4,25 +4,27 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
-import com.rbys.roomzy.adapter.*;
+import com.rbys.roomzy.adapter.PhanHoiAdapter;
 import com.rbys.roomzy.util.SessionManager;
-import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
-import com.rbys.roomzy.ui.auth.DangNhapActivity;
-import com.rbys.roomzy.ui.manager.ChiTietHoaDonActivity;
-
 
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 public class GuiPhanHoiActivity extends BaseActivity {
@@ -32,11 +34,15 @@ public class GuiPhanHoiActivity extends BaseActivity {
     private TextInputEditText etTitle, etContent;
     private TextInputLayout tilTitle, tilContent;
     private MaterialButton btnSubmit;
+    private MaterialButton btnTagElec, btnTagWater, btnTagAC, btnTagWifi, btnTagDoor;
+    private RecyclerView rvFeedbackHistory;
+    private TextView tvEmptyHistory;
 
     private PhanHoiDataSource phanHoiDataSource;
     private KhachThueDataSource khachThueDataSource;
     private HopDongDataSource hopDongDataSource;
     private SessionManager sessionManager;
+    private PhanHoiAdapter adapter;
 
     private int roomId = -1;
     private int tenantId = -1;
@@ -56,6 +62,7 @@ public class GuiPhanHoiActivity extends BaseActivity {
 
         initViews();
         loadInfo();
+        setupRecyclerView();
         setupListeners();
     }
 
@@ -67,11 +74,32 @@ public class GuiPhanHoiActivity extends BaseActivity {
         tilTitle = findViewById(R.id.tilTitle);
         tilContent = findViewById(R.id.tilContent);
         btnSubmit = findViewById(R.id.btnSubmit);
+
+        btnTagElec = findViewById(R.id.btnTagElec);
+        btnTagWater = findViewById(R.id.btnTagWater);
+        btnTagAC = findViewById(R.id.btnTagAC);
+        btnTagWifi = findViewById(R.id.btnTagWifi);
+        btnTagDoor = findViewById(R.id.btnTagDoor);
+
+        rvFeedbackHistory = findViewById(R.id.rvFeedbackHistory);
+        tvEmptyHistory = findViewById(R.id.tvEmptyHistory);
+    }
+
+    private void setupRecyclerView() {
+        rvFeedbackHistory.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new PhanHoiAdapter(new ArrayList<>(), null);
+        rvFeedbackHistory.setAdapter(adapter);
     }
 
     private void loadInfo() {
         if (tenantId <= 0) {
             KhachThue kt = khachThueDataSource.layTheoIdTaiKhoan(sessionManager.getUserId());
+            if (kt == null) {
+                String phone = sessionManager.getPhone();
+                if (phone != null && !phone.isEmpty()) {
+                    kt = khachThueDataSource.layTheoSoDienThoai(phone);
+                }
+            }
             if (kt != null) {
                 tenantId = kt.getId();
                 HopDong hd = hopDongDataSource.layTheoKhachThue(tenantId);
@@ -80,12 +108,57 @@ public class GuiPhanHoiActivity extends BaseActivity {
                     tvRoomInfo.setText("Báo sự cố cho: Phòng " + hd.getTenPhong());
                 }
             }
+        } else {
+            HopDong hd = hopDongDataSource.layTheoKhachThue(tenantId);
+            if (hd != null) {
+                roomId = hd.getIdPhong();
+                tvRoomInfo.setText("Báo sự cố cho: Phòng " + hd.getTenPhong());
+            }
+        }
+        loadHistory();
+    }
+
+    private void loadHistory() {
+        if (tenantId > 0) {
+            List<PhanHoi> history = phanHoiDataSource.layTheoKhachThue(tenantId);
+            adapter.updateData(history);
+            if (history.isEmpty()) {
+                tvEmptyHistory.setVisibility(View.VISIBLE);
+                rvFeedbackHistory.setVisibility(View.GONE);
+            } else {
+                tvEmptyHistory.setVisibility(View.GONE);
+                rvFeedbackHistory.setVisibility(View.VISIBLE);
+            }
+        } else {
+            tvEmptyHistory.setVisibility(View.VISIBLE);
+            rvFeedbackHistory.setVisibility(View.GONE);
         }
     }
 
     private void setupListeners() {
         btnBack.setOnClickListener(v -> finish());
         btnSubmit.setOnClickListener(v -> handleSubmit());
+
+        btnTagElec.setOnClickListener(v -> {
+            etTitle.setText("Sự cố hệ thống điện / chập cháy bóng đèn");
+            etContent.requestFocus();
+        });
+        btnTagWater.setOnClickListener(v -> {
+            etTitle.setText("Vòi nước rò rỉ / bồn cầu nghẹt nước");
+            etContent.requestFocus();
+        });
+        btnTagAC.setOnClickListener(v -> {
+            etTitle.setText("Máy lạnh thổi gió không mát / rỉ nước");
+            etContent.requestFocus();
+        });
+        btnTagWifi.setOnClickListener(v -> {
+            etTitle.setText("Mất kết nối mạng Internet Wifi");
+            etContent.requestFocus();
+        });
+        btnTagDoor.setOnClickListener(v -> {
+            etTitle.setText("Khóa cửa chính / ổ khóa bị kẹt hỏng");
+            etContent.requestFocus();
+        });
     }
 
     private void handleSubmit() {
@@ -124,8 +197,10 @@ public class GuiPhanHoiActivity extends BaseActivity {
 
         long id = phanHoiDataSource.them(ph);
         if (id > 0) {
-            Toast.makeText(this, "Đã gửi phiếu báo hỏng tới quản lý thành công!", Toast.LENGTH_LONG).show();
-            finish();
+            Toast.makeText(this, "Đã gửi phiếu báo hỏng tới chủ nhà trọ thành công!", Toast.LENGTH_LONG).show();
+            etTitle.setText("");
+            etContent.setText("");
+            loadHistory();
         } else {
             Toast.makeText(this, "Gửi thất bại, vui lòng thử lại!", Toast.LENGTH_SHORT).show();
         }

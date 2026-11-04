@@ -127,6 +127,16 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".ui.manager.QuanLyDichVuActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.manager.QuanLyTaiKhoanNguoiThueActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Giao dien nguoi thue -->
         <activity
             android:name=".ui.tenant.NguoiThueTrangChuActivity"

@@ -4,18 +4,17 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
-import com.rbys.roomzy.adapter.*;
 import com.rbys.roomzy.util.SessionManager;
 import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
-import com.rbys.roomzy.ui.auth.DangNhapActivity;
 import com.rbys.roomzy.ui.manager.ChiTietHoaDonActivity;
 
-
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
@@ -26,20 +25,34 @@ import java.util.List;
 public class NguoiThueTrangChuActivity extends BaseActivity {
 
     private TextView tvWelcomeTenant, tvRoomInfo;
-    private MaterialCardView cardLatestInvoice, cardMenuTenantContract, cardMenuTenantInvoices, cardMenuSendFeedback;
+    private TextView tvLandlordName, tvLandlordPhone;
+    private MaterialButton btnCallLandlord;
+    private MaterialCardView cardLatestInvoice, cardRoomDetails, cardRecentFeedback;
+    private MaterialCardView cardMenuTenantContract, cardMenuTenantInvoices, cardMenuSendFeedback;
+
     private TextView tvLatestInvoiceStatus, tvLatestInvoiceMonth, tvLatestInvoiceTotal, tvLatestInvoiceDetail;
     private MaterialButton btnViewInvoiceDetail;
+
+    private TextView tvRoomRent, tvDepositAmount, tvRoomAreaCapacity, tvContractPeriod, tvRoomAmenities;
+    private TextView tvRecentFeedbackStatus, tvRecentFeedbackTitle, tvRecentFeedbackDate;
+    private TextView tvServiceRates;
     private ImageButton btnProfile;
 
     private SessionManager sessionManager;
     private KhachThueDataSource khachThueDataSource;
     private HopDongDataSource hopDongDataSource;
+    private PhongTroDataSource phongTroDataSource;
+    private DichVuDataSource dichVuDataSource;
     private HoaDonDataSource hoaDonDataSource;
+    private PhanHoiDataSource phanHoiDataSource;
+    private TaiKhoanDataSource taiKhoanDataSource;
 
     private int userId;
     private KhachThue currentTenant;
     private HopDong activeContract;
+    private PhongTro currentRoom;
     private HoaDon latestInvoice;
+    private String landlordPhoneNumber = "";
     private final DecimalFormat formatter = new DecimalFormat("#,###");
 
     @Override
@@ -49,9 +62,14 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
 
         sessionManager = new SessionManager(this);
         userId = sessionManager.getUserId();
+
         khachThueDataSource = new KhachThueDataSource(this);
         hopDongDataSource = new HopDongDataSource(this);
+        phongTroDataSource = new PhongTroDataSource(this);
+        dichVuDataSource = new DichVuDataSource(this);
         hoaDonDataSource = new HoaDonDataSource(this);
+        phanHoiDataSource = new PhanHoiDataSource(this);
+        taiKhoanDataSource = new TaiKhoanDataSource(this);
 
         initViews();
         setupListeners();
@@ -66,15 +84,35 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
     private void initViews() {
         tvWelcomeTenant = findViewById(R.id.tvWelcomeTenant);
         tvRoomInfo = findViewById(R.id.tvRoomInfo);
+        tvLandlordName = findViewById(R.id.tvLandlordName);
+        tvLandlordPhone = findViewById(R.id.tvLandlordPhone);
+        btnCallLandlord = findViewById(R.id.btnCallLandlord);
+
         cardLatestInvoice = findViewById(R.id.cardLatestInvoice);
+        cardRoomDetails = findViewById(R.id.cardRoomDetails);
+        cardRecentFeedback = findViewById(R.id.cardRecentFeedback);
+
         cardMenuTenantContract = findViewById(R.id.cardMenuTenantContract);
         cardMenuTenantInvoices = findViewById(R.id.cardMenuTenantInvoices);
         cardMenuSendFeedback = findViewById(R.id.cardMenuSendFeedback);
+
         tvLatestInvoiceStatus = findViewById(R.id.tvLatestInvoiceStatus);
         tvLatestInvoiceMonth = findViewById(R.id.tvLatestInvoiceMonth);
         tvLatestInvoiceTotal = findViewById(R.id.tvLatestInvoiceTotal);
         tvLatestInvoiceDetail = findViewById(R.id.tvLatestInvoiceDetail);
         btnViewInvoiceDetail = findViewById(R.id.btnViewInvoiceDetail);
+
+        tvRoomRent = findViewById(R.id.tvRoomRent);
+        tvDepositAmount = findViewById(R.id.tvDepositAmount);
+        tvRoomAreaCapacity = findViewById(R.id.tvRoomAreaCapacity);
+        tvContractPeriod = findViewById(R.id.tvContractPeriod);
+        tvRoomAmenities = findViewById(R.id.tvRoomAmenities);
+
+        tvRecentFeedbackStatus = findViewById(R.id.tvRecentFeedbackStatus);
+        tvRecentFeedbackTitle = findViewById(R.id.tvRecentFeedbackTitle);
+        tvRecentFeedbackDate = findViewById(R.id.tvRecentFeedbackDate);
+
+        tvServiceRates = findViewById(R.id.tvServiceRates);
         btnProfile = findViewById(R.id.btnProfile);
 
         tvWelcomeTenant.setText("Xin chào, " + sessionManager.getFullName());
@@ -82,18 +120,71 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
 
     private void loadTenantData() {
         currentTenant = khachThueDataSource.layTheoIdTaiKhoan(userId);
+        if (currentTenant == null) {
+            // Tự động tìm kiếm hồ sơ khách thuê trùng số điện thoại để liên kết
+            String phone = sessionManager.getPhone();
+            if (phone != null && !phone.isEmpty()) {
+                currentTenant = khachThueDataSource.layTheoSoDienThoai(phone);
+                if (currentTenant != null) {
+                    khachThueDataSource.lienKetTaiKhoan(currentTenant.getId(), userId);
+                }
+            }
+        }
+
         if (currentTenant != null) {
             activeContract = hopDongDataSource.layTheoKhachThue(currentTenant.getId());
             if (activeContract != null) {
                 tvRoomInfo.setText("Phòng đang cư trú: " + activeContract.getTenPhong());
+                cardRoomDetails.setVisibility(View.VISIBLE);
+
+                // Load Room Details
+                currentRoom = phongTroDataSource.layTheoId(activeContract.getIdPhong());
+                if (currentRoom != null) {
+                    tvRoomRent.setText(formatter.format(currentRoom.getGiaThueGoc()) + " đ/tháng");
+                    tvDepositAmount.setText(formatter.format(activeContract.getTienDatCoc()) + " đ");
+                    tvRoomAreaCapacity.setText(currentRoom.getDienTich() + " m² • Tối đa " + currentRoom.getSucChuaToiDa() + " người");
+                    tvContractPeriod.setText(activeContract.getNgayBatDau() + " → " + activeContract.getNgayKetThuc());
+                    String note = currentRoom.getGhiChu();
+                    tvRoomAmenities.setText("Tiện nghi: " + (note != null && !note.isEmpty() ? note : "Đang cập nhật"));
+
+                    // Load Landlord contact
+                    TaiKhoan landlord = taiKhoanDataSource.layTheoId(currentRoom.getIdQuanLy());
+                    if (landlord != null) {
+                        tvLandlordName.setText("Chủ trọ: " + landlord.getHoTen());
+                        tvLandlordPhone.setText("SĐT: " + landlord.getSoDienThoai());
+                        landlordPhoneNumber = landlord.getSoDienThoai();
+                    }
+
+                    // Load Services from Landlord
+                    loadServices(currentRoom.getIdQuanLy());
+                }
+
                 loadLatestInvoice(activeContract.getId());
+                loadRecentFeedback(currentTenant.getId());
             } else {
                 tvRoomInfo.setText("Hiện chưa có hợp đồng thuê phòng hiệu lực");
                 cardLatestInvoice.setVisibility(View.GONE);
+                cardRoomDetails.setVisibility(View.GONE);
             }
         } else {
-            tvRoomInfo.setText("Hồ sơ khách thuê đang cập nhật");
+            tvRoomInfo.setText("Hồ sơ khách thuê đang được quản lý cập nhật");
             cardLatestInvoice.setVisibility(View.GONE);
+            cardRoomDetails.setVisibility(View.GONE);
+        }
+    }
+
+    private void loadServices(int managerId) {
+        List<DichVu> services = dichVuDataSource.layTatCa(managerId);
+        if (!services.isEmpty()) {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < services.size(); i++) {
+                DichVu dv = services.get(i);
+                sb.append("• ").append(dv.getTenDichVu()).append(": ")
+                  .append(formatter.format(dv.getDonGia())).append(" đ / ")
+                  .append(dv.getDonViTinh());
+                if (i < services.size() - 1) sb.append("\n");
+            }
+            tvServiceRates.setText(sb.toString());
         }
     }
 
@@ -129,10 +220,44 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
         }
     }
 
+    private void loadRecentFeedback(int tenantId) {
+        List<PhanHoi> feedbacks = phanHoiDataSource.layTheoKhachThue(tenantId);
+        if (!feedbacks.isEmpty()) {
+            PhanHoi recent = feedbacks.get(0);
+            cardRecentFeedback.setVisibility(View.VISIBLE);
+            tvRecentFeedbackTitle.setText(recent.getTieuDe());
+            tvRecentFeedbackDate.setText("Ngày gửi: " + recent.getNgayGui());
+
+            String status = recent.getTrangThaiXuLy();
+            if ("HOAN_TAT".equals(status)) {
+                tvRecentFeedbackStatus.setText("ĐÃ XỬ LÝ XONG");
+                tvRecentFeedbackStatus.setBackgroundResource(R.drawable.bg_status_green);
+            } else if ("DANG_SUA".equals(status)) {
+                tvRecentFeedbackStatus.setText("ĐANG SỬA CHỮA");
+                tvRecentFeedbackStatus.setBackgroundResource(R.drawable.bg_status_blue);
+            } else {
+                tvRecentFeedbackStatus.setText("CHỜ TIẾP NHẬN");
+                tvRecentFeedbackStatus.setBackgroundResource(R.drawable.bg_status_orange);
+            }
+        } else {
+            cardRecentFeedback.setVisibility(View.GONE);
+        }
+    }
+
     private void setupListeners() {
         btnProfile.setOnClickListener(v -> {
             Intent intent = new Intent(this, HoSoCaNhanActivity.class);
             startActivity(intent);
+        });
+
+        btnCallLandlord.setOnClickListener(v -> {
+            if (landlordPhoneNumber != null && !landlordPhoneNumber.isEmpty()) {
+                Intent intent = new Intent(Intent.ACTION_DIAL);
+                intent.setData(Uri.parse("tel:" + landlordPhoneNumber));
+                startActivity(intent);
+            } else {
+                Toast.makeText(this, "Chưa có số điện thoại của chủ trọ", Toast.LENGTH_SHORT).show();
+            }
         });
 
         btnViewInvoiceDetail.setOnClickListener(v -> {

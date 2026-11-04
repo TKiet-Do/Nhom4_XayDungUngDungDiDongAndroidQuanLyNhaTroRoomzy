@@ -196,6 +196,60 @@ public class TaiKhoanDataSource {
         return db.update(DBHelper.TABLE_TAIKHOAN, values, DBHelper.FIELD_TAIKHOAN_ID + " = ?", new String[]{String.valueOf(id)}) > 0;
     }
 
+
+    /** Dem tong so tai khoan trong he thong. */
+    public int demTongTaiKhoan() {
+        SQLiteDatabase db = getDb();
+        Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + DBHelper.TABLE_TAIKHOAN, null);
+        int count = 0;
+        if (cursor != null && cursor.moveToFirst()) {
+            count = cursor.getInt(0);
+            cursor.close();
+        }
+        return count;
+    }
+
+    /** Lay tat ca tai khoan NGUOITHUE. */
+    public java.util.List<TaiKhoan> layTatCaNguoiThue() {
+        java.util.List<TaiKhoan> list = new java.util.ArrayList<>();
+        SQLiteDatabase db = getDb();
+        Cursor cursor = db.query(DBHelper.TABLE_TAIKHOAN, null,
+                DBHelper.FIELD_TAIKHOAN_VAI_TRO + " = ?", new String[]{"NGUOITHUE"},
+                null, null, DBHelper.FIELD_TAIKHOAN_HO_TEN + " ASC");
+        if (cursor != null) {
+            while (cursor.moveToNext()) {
+                list.add(cursorToTaiKhoan(cursor));
+            }
+            cursor.close();
+        }
+        return list;
+    }
+
+    /** Cap nhat trang thai tai khoan (HOAT_DONG / BI_KHOA). */
+    public boolean capNhatTrangThai(int id, String trangThai) {
+        SQLiteDatabase db = getDb();
+        ContentValues values = new ContentValues();
+        values.put(DBHelper.FIELD_TAIKHOAN_TRANG_THAI, trangThai);
+        return db.update(DBHelper.TABLE_TAIKHOAN, values, DBHelper.FIELD_TAIKHOAN_ID + " = ?",
+                new String[]{String.valueOf(id)}) > 0;
+    }
+
+    /** Quan ly tao tai khoan cho nguoi thue (vai tro NGUOITHUE). */
+    public long dangKyNguoiThue(TaiKhoan tk) {
+        SQLiteDatabase db = getDb();
+        if (kiemTraTonTai(tk.getTenDangNhap())) return -1;
+        if (kiemTraSoDienThoaiTonTai(tk.getSoDienThoai())) return -2;
+        String hashedPassword = BCrypt.withDefaults().hashToString(12, tk.getMatKhau().toCharArray());
+        ContentValues values = new ContentValues();
+        values.put(DBHelper.FIELD_TAIKHOAN_TEN_DANG_NHAP, tk.getTenDangNhap());
+        values.put(DBHelper.FIELD_TAIKHOAN_MAT_KHAU, hashedPassword);
+        values.put(DBHelper.FIELD_TAIKHOAN_HO_TEN, tk.getHoTen());
+        values.put(DBHelper.FIELD_TAIKHOAN_SO_DIEN_THOAI, tk.getSoDienThoai());
+        if (tk.getEmail() != null) values.put(DBHelper.FIELD_TAIKHOAN_EMAIL, tk.getEmail());
+        values.put(DBHelper.FIELD_TAIKHOAN_VAI_TRO, "NGUOITHUE");
+        values.put(DBHelper.FIELD_TAIKHOAN_TRANG_THAI, "HOAT_DONG");
+        return db.insertWithOnConflict(DBHelper.TABLE_TAIKHOAN, null, values, SQLiteDatabase.CONFLICT_IGNORE);
+    }
     private TaiKhoan cursorToTaiKhoan(Cursor cursor) {
         TaiKhoan tk = new TaiKhoan();
         tk.setId(cursor.getInt(cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_ID)));
