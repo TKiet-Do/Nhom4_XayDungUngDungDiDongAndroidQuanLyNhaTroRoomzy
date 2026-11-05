@@ -4,6 +4,7 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
 import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
 import com.rbys.roomzy.ui.manager.ChiTietHoaDonActivity;
@@ -173,10 +174,10 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
 
                 currentRoom = phongTroDataSource.layTheoId(activeContract.getIdPhong());
                 if (currentRoom != null) {
-                    tvRoomRent.setText(formatter.format(currentRoom.getGiaThueGoc()) + " đ/tháng");
-                    tvDepositAmount.setText(formatter.format(activeContract.getTienDatCoc()) + " đ");
+                    tvRoomRent.setText(AppFormatUtils.formatCurrency(currentRoom.getGiaThueGoc()) + "/tháng");
+                    tvDepositAmount.setText(AppFormatUtils.formatCurrency(activeContract.getTienDatCoc()));
                     tvRoomAreaCapacity.setText(currentRoom.getDienTich() + " m² • Tối đa " + currentRoom.getSucChuaToiDa() + " người");
-                    tvContractPeriod.setText(activeContract.getNgayBatDau() + " → " + activeContract.getNgayKetThuc());
+                    tvContractPeriod.setText(AppFormatUtils.formatDateRange(activeContract.getNgayBatDau(), activeContract.getNgayKetThuc()));
                     String note = currentRoom.getGhiChu();
                     tvRoomAmenities.setText("Tiện nghi: " + (note != null && !note.isEmpty() ? note : "Đang cập nhật"));
 
@@ -210,7 +211,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
             for (int i = 0; i < services.size(); i++) {
                 DichVu dv = services.get(i);
                 sb.append("• ").append(dv.getTenDichVu()).append(": ")
-                  .append(formatter.format(dv.getDonGia())).append(" đ / ")
+                  .append(AppFormatUtils.formatCurrency(dv.getDonGia())).append(" / ")
                   .append(dv.getDonViTinh());
                 if (i < services.size() - 1) sb.append("\n");
             }
@@ -223,8 +224,8 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
         if (!invoices.isEmpty()) {
             latestInvoice = invoices.get(0);
             if (cardLatestInvoice != null) cardLatestInvoice.setVisibility(View.VISIBLE);
-            tvLatestInvoiceMonth.setText("Kỳ cước: Tháng " + latestInvoice.getThangNam());
-            tvLatestInvoiceTotal.setText(formatter.format(latestInvoice.getTongTien()) + " đ");
+            tvLatestInvoiceMonth.setText("Kỳ cước: " + AppFormatUtils.formatMonth(latestInvoice.getThangNam()));
+            tvLatestInvoiceTotal.setText(AppFormatUtils.formatCurrency(latestInvoice.getTongTien()));
 
             double elecUsage = 0;
             double waterUsage = 0;
@@ -258,7 +259,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
             PhanHoi recent = feedbacks.get(0);
             if (cardRecentFeedback != null) cardRecentFeedback.setVisibility(View.VISIBLE);
             tvRecentFeedbackTitle.setText(recent.getTieuDe());
-            tvRecentFeedbackDate.setText("Ngày gửi: " + recent.getNgayGui());
+            tvRecentFeedbackDate.setText("Ngày gửi: " + AppFormatUtils.formatDateTime(recent.getNgayGui()));
 
             String status = recent.getTrangThaiXuLy();
             if ("HOAN_TAT".equals(status)) {

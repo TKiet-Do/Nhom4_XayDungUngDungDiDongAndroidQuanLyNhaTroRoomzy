@@ -4,6 +4,7 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
 
 import android.os.Bundle;
@@ -95,8 +96,8 @@ public class NguoiThueHopDongActivity extends BaseActivity {
             tvNoContract.setVisibility(View.GONE);
 
             tvContractRoom.setText("Phòng " + hd.getTenPhong());
-            tvContractPeriod.setText("Thời hạn: " + hd.getNgayBatDau() + " ~ " + hd.getNgayKetThuc());
-            tvDeposit.setText("Tiền cọc đảm bảo: " + formatter.format(hd.getTienDatCoc()) + " đ");
+            tvContractPeriod.setText("Thời hạn: " + AppFormatUtils.formatDateRange(hd.getNgayBatDau(), hd.getNgayKetThuc()));
+            tvDeposit.setText("Tiền cọc đảm bảo: " + AppFormatUtils.formatCurrency(hd.getTienDatCoc()));
             tvPaymentCycle.setText("Kỳ thanh toán: " + hd.getKyHanDongTien() + " tháng / lần");
 
             if ("HIEU_LUC".equals(hd.getTrangThai())) {
@@ -112,13 +113,13 @@ public class NguoiThueHopDongActivity extends BaseActivity {
                 tvTenantName.setText("Họ và tên: " + kt.getHoVaTen());
                 tvTenantCccd.setText("Số CCCD: " + kt.getSoCccd() + " • SĐT: " + kt.getSoDienThoai());
                 String que = kt.getQueQuan() != null ? kt.getQueQuan() : "Chưa cập nhật";
-                String ns = kt.getNgaySinh() != null ? kt.getNgaySinh() : "Chưa cập nhật";
+                String ns = kt.getNgaySinh() != null ? AppFormatUtils.formatDate(kt.getNgaySinh()) : "Chưa cập nhật";
                 tvTenantHometown.setText("Quê quán: " + que + " • Ngày sinh: " + ns);
             }
 
             PhongTro room = phongTroDataSource.layTheoId(hd.getIdPhong());
             if (room != null) {
-                tvRoomDetails.setText("Giá thuê gốc: " + formatter.format(room.getGiaThueGoc()) + " đ/tháng • Diện tích: " + room.getDienTich() + " m²");
+                tvRoomDetails.setText("Giá thuê: " + AppFormatUtils.formatCurrency(room.getGiaThueGoc()) + "/tháng • Diện tích: " + room.getDienTich() + " m²");
                 String note = room.getGhiChu();
                 tvRoomAmenities.setText("Tiện nghi: " + (note != null && !note.isEmpty() ? note : "Đang cập nhật"));
 

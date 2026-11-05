@@ -2,6 +2,7 @@ package com.rbys.roomzy.adapter;
 
 import com.rbys.roomzy.R;
 import com.rbys.roomzy.model.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,7 +15,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 
-import java.text.DecimalFormat;
 import java.util.List;
 
 public class HopDongAdapter extends RecyclerView.Adapter<HopDongAdapter.ViewHolder> {
@@ -26,7 +26,6 @@ public class HopDongAdapter extends RecyclerView.Adapter<HopDongAdapter.ViewHold
 
     private List<HopDong> list;
     private final OnHopDongListener listener;
-    private final DecimalFormat formatter = new DecimalFormat("#,###");
 
     public HopDongAdapter(List<HopDong> list, OnHopDongListener listener) {
         this.list = list;
@@ -50,8 +49,8 @@ public class HopDongAdapter extends RecyclerView.Adapter<HopDongAdapter.ViewHold
         HopDong hd = list.get(position);
         holder.tvContractRoom.setText("Phòng " + hd.getTenPhong());
         holder.tvTenantName.setText("Khách thuê: " + hd.getTenKhachThue());
-        holder.tvContractPeriod.setText("Thời hạn: " + hd.getNgayBatDau() + " ~ " + hd.getNgayKetThuc());
-        holder.tvDeposit.setText("Cọc: " + formatter.format(hd.getTienDatCoc()) + " đ");
+        holder.tvContractPeriod.setText("Thời hạn: " + AppFormatUtils.formatDateRange(hd.getNgayBatDau(), hd.getNgayKetThuc()));
+        holder.tvDeposit.setText("Cọc: " + AppFormatUtils.formatCurrency(hd.getTienDatCoc()));
 
         String status = hd.getTrangThai();
         if ("HIEU_LUC".equals(status)) {

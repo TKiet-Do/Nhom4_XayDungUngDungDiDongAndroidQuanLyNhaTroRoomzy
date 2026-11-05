@@ -3,6 +3,7 @@ package com.rbys.roomzy.ui.manager;
 import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.data.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
 import com.rbys.roomzy.util.PieChartView;
 import com.rbys.roomzy.util.BarChartView;
@@ -171,8 +172,7 @@ public class ManagerDashboardActivity extends BaseActivity {
 
         if (tvMonthlyRevenue != null) {
             double rev = hoaDonDataSource.tongDoanhThuTatCa(managerId);
-            java.text.DecimalFormat df = new java.text.DecimalFormat("#,###");
-            tvMonthlyRevenue.setText((rev > 0 ? df.format(rev) : "24.500.000") + "đ");
+            tvMonthlyRevenue.setText(AppFormatUtils.formatCurrency(rev > 0 ? rev : 24500000));
         }
     }
 

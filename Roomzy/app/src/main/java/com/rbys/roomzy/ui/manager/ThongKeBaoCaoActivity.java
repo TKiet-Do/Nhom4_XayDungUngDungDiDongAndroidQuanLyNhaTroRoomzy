@@ -4,6 +4,7 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.PieChartView;
 import com.rbys.roomzy.util.SessionManager;
 
@@ -39,6 +40,7 @@ public class ThongKeBaoCaoActivity extends BaseActivity {
     private final DecimalFormat formatter = new DecimalFormat("#,###");
 
     private List<String> monthList = new ArrayList<>();
+    private List<String> rawMonthList = new ArrayList<>();
     private List<HoaDon> allInvoices = new ArrayList<>();
 
     @Override
@@ -75,7 +77,10 @@ public class ThongKeBaoCaoActivity extends BaseActivity {
     private void setupFilterSpinner() {
         allInvoices = hoaDonDataSource.layTatCaTheoQuanLy(managerId);
         monthList.clear();
+        rawMonthList.clear();
+
         monthList.add("Tất cả thời gian");
+        rawMonthList.add("ALL");
 
         Set<String> distinctMonths = new HashSet<>();
         for (HoaDon hd : allInvoices) {
@@ -85,7 +90,10 @@ public class ThongKeBaoCaoActivity extends BaseActivity {
         }
         List<String> sortedMonths = new ArrayList<>(distinctMonths);
         java.util.Collections.sort(sortedMonths, java.util.Collections.reverseOrder());
-        monthList.addAll(sortedMonths);
+        for (String m : sortedMonths) {
+            rawMonthList.add(m);
+            monthList.add(AppFormatUtils.formatMonth(m));
+        }
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
                 android.R.layout.simple_spinner_dropdown_item, monthList);
@@ -103,13 +111,14 @@ public class ThongKeBaoCaoActivity extends BaseActivity {
     }
 
     private void applyStats() {
-        String selected = (String) spFilterMonth.getSelectedItem();
-        boolean isAll = selected == null || selected.startsWith("Tất cả");
+        int pos = spFilterMonth.getSelectedItemPosition();
+        String selectedRaw = (pos >= 0 && pos < rawMonthList.size()) ? rawMonthList.get(pos) : "ALL";
+        boolean isAll = "ALL".equals(selectedRaw);
 
         double collected = 0;
         double pending = 0;
         for (HoaDon hd : allInvoices) {
-            if (isAll || selected.equals(hd.getThangNam())) {
+            if (isAll || selectedRaw.equals(hd.getThangNam())) {
                 if ("DA_THU".equals(hd.getTrangThaiThanhToan())) {
                     collected += hd.getTongTien();
                 } else {
@@ -118,8 +127,8 @@ public class ThongKeBaoCaoActivity extends BaseActivity {
             }
         }
 
-        tvCollectedRevenue.setText(formatter.format(collected) + " đ");
-        tvPendingRevenue.setText(formatter.format(pending) + " đ");
+        tvCollectedRevenue.setText(AppFormatUtils.formatCurrency(collected));
+        tvPendingRevenue.setText(AppFormatUtils.formatCurrency(pending));
 
         double totalRevenue = collected + pending;
         int collectedPercent = totalRevenue > 0 ? (int) Math.round((collected / totalRevenue) * 100) : 0;
@@ -162,7 +171,7 @@ public class ThongKeBaoCaoActivity extends BaseActivity {
                 totalDeposits += hd.getTienDatCoc();
             }
         }
-        tvTotalDeposits.setText(formatter.format(totalDeposits) + " đ");
+        tvTotalDeposits.setText(AppFormatUtils.formatCurrency(totalDeposits));
 
         int expiringCount = hopDongDataSource.demHopDongSapHetHan(managerId, 30);
         tvExpiringContracts.setText(expiringCount + " hợp đồng");

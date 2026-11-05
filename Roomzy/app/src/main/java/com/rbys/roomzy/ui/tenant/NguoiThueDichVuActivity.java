@@ -4,6 +4,7 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
 
 import android.content.Intent;
@@ -121,13 +122,13 @@ public class NguoiThueDichVuActivity extends BaseActivity {
         for (DichVu dv : list) {
             String name = dv.getTenDichVu().toLowerCase();
             if (name.contains("wifi") || name.contains("internet")) {
-                tvPriceInternet.setText(formatter.format(dv.getDonGia()) + "đ/tháng");
+                tvPriceInternet.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + "/tháng");
             } else if (name.contains("giặt") || name.contains("giat")) {
-                tvPriceLaundry.setText(formatter.format(dv.getDonGia()) + "đ/tháng");
+                tvPriceLaundry.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + "/tháng");
             } else if (name.contains("nước") || name.contains("uống")) {
-                tvPriceWater.setText(formatter.format(dv.getDonGia()) + "đ/" + dv.getDonViTinh());
+                tvPriceWater.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + "/" + dv.getDonViTinh());
             } else if (name.contains("xe") || name.contains("gửi xe")) {
-                tvPriceParking.setText(formatter.format(dv.getDonGia()) + "đ/tháng");
+                tvPriceParking.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + "/tháng");
             }
         }
     }

@@ -2,6 +2,7 @@ package com.rbys.roomzy.adapter;
 
 import com.rbys.roomzy.R;
 import com.rbys.roomzy.model.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -45,7 +46,7 @@ public class PhanHoiAdapter extends RecyclerView.Adapter<PhanHoiAdapter.ViewHold
         PhanHoi ph = list.get(position);
         holder.tvFeedbackTitle.setText(ph.getTieuDe());
         String room = ph.getTenPhong() != null ? "Phòng " + ph.getTenPhong() + " • " : "";
-        holder.tvFeedbackRoomTenant.setText(room + ph.getNgayGui());
+        holder.tvFeedbackRoomTenant.setText(room + AppFormatUtils.formatDateTime(ph.getNgayGui()));
         holder.tvFeedbackContent.setText(ph.getNoiDung());
 
         String status = ph.getTrangThaiXuLy();

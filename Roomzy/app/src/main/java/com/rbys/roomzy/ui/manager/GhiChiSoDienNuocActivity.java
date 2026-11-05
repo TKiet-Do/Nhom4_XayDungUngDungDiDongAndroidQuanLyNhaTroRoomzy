@@ -5,6 +5,7 @@ import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
 import com.rbys.roomzy.adapter.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
 import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
 import com.rbys.roomzy.ui.auth.DangNhapActivity;
@@ -82,7 +83,7 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
     }
 
     private void setupMonth() {
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM", Locale.getDefault());
+        SimpleDateFormat sdf = new SimpleDateFormat("MM/yyyy", Locale.getDefault());
         etMonth.setText(sdf.format(Calendar.getInstance().getTime()));
     }
 
@@ -151,13 +152,21 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
         tilNewElectricity.setError(null);
         tilNewWater.setError(null);
 
-        if (TextUtils.isEmpty(month) || !month.matches("\\d{4}-\\d{2}")) {
-            tilMonth.setError("Kỳ cước phải có định dạng YYYY-MM (VD: 2026-10)");
+        if (TextUtils.isEmpty(month)) {
+            tilMonth.setError("Vui lòng nhập kỳ cước (VD: 10/2026 hoặc 2026-10)");
+            return;
+        }
+
+        if (month.matches("\\d{2}/\\d{4}")) {
+            String[] p = month.split("/");
+            month = p[1] + "-" + p[0];
+        } else if (!month.matches("\\d{4}-\\d{2}")) {
+            tilMonth.setError("Kỳ cước phải có định dạng MM/yyyy hoặc YYYY-MM (VD: 10/2026)");
             return;
         }
 
         if (hoaDonDataSource.kiemTraHoaDonTonTai(hd.getId(), month, 0)) {
-            tilMonth.setError("Hóa đơn kỳ " + month + " của phòng này đã được tạo trước đó!");
+            tilMonth.setError("Hóa đơn " + AppFormatUtils.formatMonth(month) + " của phòng này đã được tạo trước đó!");
             Toast.makeText(this, "Hóa đơn kỳ này đã tồn tại, tránh tạo trùng lặp!", Toast.LENGTH_LONG).show();
             return;
         }
@@ -230,7 +239,7 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
                 hoaDonDataSource.themChiTiet(ctFixed);
             }
 
-            Toast.makeText(this, "Tạo hóa đơn tháng " + month + " thành công!", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Tạo hóa đơn " + AppFormatUtils.formatMonth(month) + " thành công!", Toast.LENGTH_LONG).show();
 
             Intent intent = new Intent(this, ChiTietHoaDonActivity.class);
             Bundle bundle = new Bundle();

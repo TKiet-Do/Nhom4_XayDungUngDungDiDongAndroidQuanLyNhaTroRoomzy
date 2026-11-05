@@ -11,8 +11,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.rbys.roomzy.R;
 import com.rbys.roomzy.model.DichVu;
+import com.rbys.roomzy.util.AppFormatUtils;
 
-import java.text.DecimalFormat;
 import java.util.List;
 
 public class DichVuAdapter extends RecyclerView.Adapter<DichVuAdapter.ViewHolder> {
@@ -24,7 +24,6 @@ public class DichVuAdapter extends RecyclerView.Adapter<DichVuAdapter.ViewHolder
 
     private List<DichVu> data;
     private final OnActionListener listener;
-    private final DecimalFormat fmt = new DecimalFormat("#,###");
 
     public DichVuAdapter(List<DichVu> data, OnActionListener listener) {
         this.data = data;
@@ -47,7 +46,7 @@ public class DichVuAdapter extends RecyclerView.Adapter<DichVuAdapter.ViewHolder
     public void onBindViewHolder(@NonNull ViewHolder h, int position) {
         DichVu dv = data.get(position);
         h.tvTenDichVu.setText(dv.getTenDichVu());
-        h.tvDonGia.setText(fmt.format(dv.getDonGia()) + " đ / " + dv.getDonViTinh());
+        h.tvDonGia.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + " / " + dv.getDonViTinh());
         h.tvLoai.setText(dv.getLaDichVuDongHo() == 1 ? "Theo đồng hồ" : "Cố định / tháng");
         h.btnEdit.setOnClickListener(v -> listener.onEdit(dv));
         h.btnDelete.setOnClickListener(v -> listener.onDelete(dv));

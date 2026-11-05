@@ -5,6 +5,7 @@ import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
 import com.rbys.roomzy.adapter.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
 import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
 import com.rbys.roomzy.ui.auth.DangNhapActivity;
@@ -94,7 +95,7 @@ public class ThemSuaKhachThueActivity extends BaseActivity {
             etPhone.setText(currentTenant.getSoDienThoai());
             etCccd.setText(currentTenant.getSoCccd());
             etHometown.setText(currentTenant.getQueQuan());
-            etBirthday.setText(currentTenant.getNgaySinh());
+            etBirthday.setText(AppFormatUtils.formatDate(currentTenant.getNgaySinh()));
         }
     }
 
@@ -138,6 +139,8 @@ public class ThemSuaKhachThueActivity extends BaseActivity {
             etCccd.requestFocus();
             return;
         }
+
+        birthday = AppFormatUtils.toIsoDate(birthday);
 
         if (tenantId > 0) {
             currentTenant.setHoVaTen(fullName);

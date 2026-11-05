@@ -5,6 +5,7 @@ import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
 import com.rbys.roomzy.adapter.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
 import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
 import com.rbys.roomzy.ui.auth.DangNhapActivity;
@@ -100,7 +101,7 @@ public class ChiTietPhongActivity extends BaseActivity {
 
         tvHeaderRoom.setText("Phòng " + currentRoom.getSoPhong());
         tvRoomNumber.setText(currentRoom.getSoPhong());
-        tvRoomPrice.setText(formatter.format(currentRoom.getGiaThueGoc()) + " đ/tháng");
+        tvRoomPrice.setText(AppFormatUtils.formatCurrency(currentRoom.getGiaThueGoc()) + "/tháng");
         tvRoomArea.setText(currentRoom.getDienTich() > 0 ? currentRoom.getDienTich() + " m²" : "Chưa cập nhật");
         tvRoomCapacity.setText(currentRoom.getSucChuaToiDa() + " người");
         tvRoomNote.setText(currentRoom.getGhiChu() != null && !currentRoom.getGhiChu().isEmpty() ? currentRoom.getGhiChu() : "Không có");
@@ -133,7 +134,7 @@ public class ChiTietPhongActivity extends BaseActivity {
         for (HopDong hd : contracts) {
             if (hd.getIdPhong() == roomId && "HIEU_LUC".equals(hd.getTrangThai())) {
                 tvTenantName.setText("Khách thuê: " + hd.getTenKhachThue());
-                tvContractPeriod.setText("Thời hạn: " + hd.getNgayBatDau() + " ~ " + hd.getNgayKetThuc());
+                tvContractPeriod.setText("Thời hạn: " + AppFormatUtils.formatDateRange(hd.getNgayBatDau(), hd.getNgayKetThuc()));
                 return;
             }
         }

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -64,7 +64,7 @@
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text="Phòng P.101 • Trần Thị Thuê • 2026-10-10"
+                    android:text="Phòng P.101 • Trần Thị Thuê • 10/10/2026"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
             </LinearLayout>

@@ -5,6 +5,7 @@ import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
 import com.rbys.roomzy.adapter.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
 import com.rbys.roomzy.ui.manager.ChiTietHoaDonActivity;
 
@@ -118,10 +119,10 @@ public class NguoiThueHoaDonActivity extends BaseActivity {
 
         if (latestUnpaidInvoice != null) {
             if (cardHeroInvoice != null) cardHeroInvoice.setVisibility(View.VISIBLE);
-            if (tvHeroTotal != null) tvHeroTotal.setText(formatter.format(latestUnpaidInvoice.getTongTien()) + "đ");
+            if (tvHeroTotal != null) tvHeroTotal.setText(AppFormatUtils.formatCurrency(latestUnpaidInvoice.getTongTien()));
         } else if (!list.isEmpty()) {
             if (cardHeroInvoice != null) cardHeroInvoice.setVisibility(View.VISIBLE);
-            if (tvHeroTotal != null) tvHeroTotal.setText("0đ");
+            if (tvHeroTotal != null) tvHeroTotal.setText("0 đ");
             if (btnHeroPay != null) btnHeroPay.setText("Đã hoàn tất thanh toán");
         } else {
             if (cardHeroInvoice != null) cardHeroInvoice.setVisibility(View.GONE);

@@ -5,6 +5,7 @@ import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
 import com.rbys.roomzy.adapter.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
 import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
 import com.rbys.roomzy.ui.auth.DangNhapActivity;
@@ -90,7 +91,7 @@ public class ChiTietHoaDonActivity extends BaseActivity {
         }
 
         invoiceId = invoice.getId();
-        tvRoomAndMonth.setText("Phòng " + invoice.getTenPhong() + " • Tháng " + invoice.getThangNam());
+        tvRoomAndMonth.setText("Phòng " + invoice.getTenPhong() + " • " + AppFormatUtils.formatMonth(invoice.getThangNam()));
         tvTenantName.setText("Khách thuê: " + (invoice.getTenKhachThue() != null ? invoice.getTenKhachThue() : "--"));
 
         List<ChiTietHoaDon> details = hoaDonDataSource.layChiTiet(invoiceId);
@@ -115,15 +116,15 @@ public class ChiTietHoaDonActivity extends BaseActivity {
         tvElecLabel.setText("Điện: " + (long) elecOld + " -> " + (long) elecNew + " (" + (long) elecUsage + " kWh)");
         tvWaterLabel.setText("Nước: " + (long) waterOld + " -> " + (long) waterNew + " (" + (long) waterUsage + " m³)");
 
-        tvElecAmount.setText(formatter.format(elecMoney) + " đ");
-        tvWaterAmount.setText(formatter.format(waterMoney) + " đ");
-        tvTotalAmount.setText(formatter.format(invoice.getTongTien()) + " đ");
+        tvElecAmount.setText(AppFormatUtils.formatCurrency(elecMoney));
+        tvWaterAmount.setText(AppFormatUtils.formatCurrency(waterMoney));
+        tvTotalAmount.setText(AppFormatUtils.formatCurrency(invoice.getTongTien()));
 
         if ("DA_THU".equals(invoice.getTrangThaiThanhToan())) {
             tvPaymentStatus.setText("ĐÃ THU");
             tvPaymentStatus.setTextColor(ContextCompat.getColor(this, R.color.status_green));
             tvPaymentStatus.setBackgroundResource(R.drawable.bg_status_green);
-            tvPaymentDate.setText("Ngày thanh toán: " + (invoice.getNgayThanhToan() != null ? invoice.getNgayThanhToan() : "Đã xác nhận"));
+            tvPaymentDate.setText("Ngày thanh toán: " + (invoice.getNgayThanhToan() != null ? AppFormatUtils.formatDateTime(invoice.getNgayThanhToan()) : "Đã xác nhận"));
             btnConfirmPayment.setVisibility(View.GONE);
         } else {
             tvPaymentStatus.setText("CHƯA THU");
@@ -146,8 +147,8 @@ public class ChiTietHoaDonActivity extends BaseActivity {
             if (sessionManager != null && !sessionManager.laQuanLy()) {
                 new AlertDialog.Builder(this)
                         .setTitle("Hướng dẫn thanh toán chuyển khoản")
-                        .setMessage("Quý khách vui lòng chuyển khoản số tiền: " + formatter.format(invoice.getTongTien()) + " VNĐ\n\n"
-                                + "• Nội dung chuyển khoản: TT Phong " + invoice.getTenPhong() + " T" + invoice.getThangNam() + "\n"
+                        .setMessage("Quý khách vui lòng chuyển khoản số tiền: " + AppFormatUtils.formatCurrencyVnd(invoice.getTongTien()) + "\n\n"
+                                + "• Nội dung chuyển khoản: TT Phong " + invoice.getTenPhong() + " " + AppFormatUtils.formatMonthShort(invoice.getThangNam()) + "\n"
                                 + "• Sau khi chuyển khoản thành công, chủ trọ sẽ kiểm tra và xác nhận hóa đơn cho bạn.")
                         .setPositiveButton("Đã hiểu", null)
                         .show();
@@ -156,7 +157,7 @@ public class ChiTietHoaDonActivity extends BaseActivity {
 
             new AlertDialog.Builder(this)
                     .setTitle("Xác nhận thu tiền")
-                    .setMessage("Bạn có chắc chắn đã nhận đủ số tiền " + formatter.format(invoice.getTongTien()) + " đ cho phòng " + invoice.getTenPhong() + "?")
+                    .setMessage("Bạn có chắc chắn đã nhận đủ số tiền " + AppFormatUtils.formatCurrency(invoice.getTongTien()) + " cho phòng " + invoice.getTenPhong() + "?")
                     .setPositiveButton("Xác nhận đã thu", (dialog, which) -> {
                         boolean ok = hoaDonDataSource.xacNhanThanhToan(invoiceId);
                         if (ok) {
@@ -174,8 +175,8 @@ public class ChiTietHoaDonActivity extends BaseActivity {
             String shareBody = "THÔNG BÁO TIỀN PHÒNG ROOMZY\n"
                     + "Phòng: " + invoice.getTenPhong() + "\n"
                     + "Khách thuê: " + invoice.getTenKhachThue() + "\n"
-                    + "Kỳ cước: Tháng " + invoice.getThangNam() + "\n"
-                    + "Tổng tiền phải thanh toán: " + formatter.format(invoice.getTongTien()) + " VNĐ\n"
+                    + "Kỳ cước: " + AppFormatUtils.formatMonth(invoice.getThangNam()) + "\n"
+                    + "Tổng tiền phải thanh toán: " + AppFormatUtils.formatCurrencyVnd(invoice.getTongTien()) + "\n"
                     + "Trạng thái: " + ("DA_THU".equals(invoice.getTrangThaiThanhToan()) ? "Đã thanh toán" : "Chưa thanh toán");
 
             Intent shareIntent = new Intent(Intent.ACTION_SEND);

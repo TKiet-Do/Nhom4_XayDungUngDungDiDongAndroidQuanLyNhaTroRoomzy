@@ -2,6 +2,7 @@ package com.rbys.roomzy.adapter;
 
 import com.rbys.roomzy.R;
 import com.rbys.roomzy.model.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,7 +13,6 @@ import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.text.DecimalFormat;
 import java.util.List;
 
 public class HoaDonAdapter extends RecyclerView.Adapter<HoaDonAdapter.ViewHolder> {
@@ -23,7 +23,6 @@ public class HoaDonAdapter extends RecyclerView.Adapter<HoaDonAdapter.ViewHolder
 
     private List<HoaDon> list;
     private final OnItemClickListener listener;
-    private final DecimalFormat formatter = new DecimalFormat("#,###");
 
     public HoaDonAdapter(List<HoaDon> list, OnItemClickListener listener) {
         this.list = list;
@@ -45,9 +44,9 @@ public class HoaDonAdapter extends RecyclerView.Adapter<HoaDonAdapter.ViewHolder
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         HoaDon hd = list.get(position);
-        holder.tvInvoiceRoomMonth.setText("Phòng " + hd.getTenPhong() + " • Tháng " + hd.getThangNam());
+        holder.tvInvoiceRoomMonth.setText("Phòng " + hd.getTenPhong() + " • " + AppFormatUtils.formatMonth(hd.getThangNam()));
         holder.tvTenantName.setText("Khách thuê: " + (hd.getTenKhachThue() != null ? hd.getTenKhachThue() : "--"));
-        holder.tvInvoiceTotal.setText(formatter.format(hd.getTongTien()) + " đ");
+        holder.tvInvoiceTotal.setText(AppFormatUtils.formatCurrency(hd.getTongTien()));
 
         String status = hd.getTrangThaiThanhToan();
         if ("DA_THU".equals(status)) {

@@ -5,6 +5,7 @@ import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
 import com.rbys.roomzy.adapter.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
 import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
 import com.rbys.roomzy.ui.auth.DangNhapActivity;
@@ -96,7 +97,7 @@ public class LapHopDongActivity extends BaseActivity {
         int selectedIndex = 0;
         for (int i = 0; i < roomList.size(); i++) {
             PhongTro pt = roomList.get(i);
-            roomLabels.add("Phòng " + pt.getSoPhong() + " (" + (long) pt.getGiaThueGoc() + " đ)");
+            roomLabels.add("Phòng " + pt.getSoPhong() + " (" + AppFormatUtils.formatCurrency(pt.getGiaThueGoc()) + ")");
             if (pt.getId() == preselectedRoomId) {
                 selectedIndex = i;
             }
@@ -125,7 +126,7 @@ public class LapHopDongActivity extends BaseActivity {
     }
 
     private void setupDefaultDates() {
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
         Calendar cal = Calendar.getInstance();
         etStartDate.setText(sdf.format(cal.getTime()));
         cal.add(Calendar.YEAR, 1);
@@ -192,7 +193,10 @@ public class LapHopDongActivity extends BaseActivity {
         else if (cyclePos == 2) cycleMonths = 6;
         else if (cyclePos == 3) cycleMonths = 12;
 
-        HopDong hd = new HopDong(chosenRoom.getId(), chosenTenant.getId(), startDate, endDate, deposit, cycleMonths, "HIEU_LUC");
+        String isoStart = AppFormatUtils.toIsoDate(startDate);
+        String isoEnd = AppFormatUtils.toIsoDate(endDate);
+
+        HopDong hd = new HopDong(chosenRoom.getId(), chosenTenant.getId(), isoStart, isoEnd, deposit, cycleMonths, "HIEU_LUC");
 
         long id = hopDongDataSource.them(hd);
         if (id > 0) {

@@ -2,6 +2,7 @@ package com.rbys.roomzy.adapter;
 
 import com.rbys.roomzy.R;
 import com.rbys.roomzy.model.*;
+import com.rbys.roomzy.util.AppFormatUtils;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,7 +13,6 @@ import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.text.DecimalFormat;
 import java.util.List;
 
 public class PhongTroAdapter extends RecyclerView.Adapter<PhongTroAdapter.ViewHolder> {
@@ -23,7 +23,6 @@ public class PhongTroAdapter extends RecyclerView.Adapter<PhongTroAdapter.ViewHo
 
     private List<PhongTro> list;
     private final OnItemClickListener listener;
-    private final DecimalFormat formatter = new DecimalFormat("#,###");
 
     public PhongTroAdapter(List<PhongTro> list, OnItemClickListener listener) {
         this.list = list;
@@ -46,7 +45,7 @@ public class PhongTroAdapter extends RecyclerView.Adapter<PhongTroAdapter.ViewHo
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         PhongTro pt = list.get(position);
         holder.tvRoomNumber.setText(pt.getSoPhong());
-        holder.tvRoomPrice.setText(formatter.format(pt.getGiaThueGoc()) + " đ/tháng");
+        holder.tvRoomPrice.setText(AppFormatUtils.formatCurrency(pt.getGiaThueGoc()) + "/tháng");
 
         String area = pt.getDienTich() > 0 ? pt.getDienTich() + " m²" : "";
         String cap = "Tối đa " + pt.getSucChuaToiDa() + " người";
