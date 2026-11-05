@@ -206,6 +206,30 @@ public class HopDongDataSource {
         return layHopDongTheoKhachThue(idKhachThue);
     }
 
+    public HopDong layHopDongGanNhatTheoKhachThue(int idKhachThue) {
+        SQLiteDatabase db = getDb();
+        Cursor cursor = db.rawQuery(
+                "SELECT hd.*, p." + DBHelper.FIELD_PHONGTRO_SO_PHONG + ", k." + DBHelper.FIELD_KHACHTHUE_HO_VA_TEN + " FROM " + DBHelper.TABLE_HOPDONG + " hd " +
+                        "LEFT JOIN " + DBHelper.TABLE_PHONGTRO + " p ON hd." + DBHelper.FIELD_HOPDONG_ID_PHONG + " = p." + DBHelper.FIELD_PHONGTRO_ID + " " +
+                        "LEFT JOIN " + DBHelper.TABLE_KHACHTHUE + " k ON hd." + DBHelper.FIELD_HOPDONG_ID_KHACH_THUE + " = k." + DBHelper.FIELD_KHACHTHUE_ID + " " +
+                        "WHERE hd." + DBHelper.FIELD_HOPDONG_ID_KHACH_THUE + " = ? ORDER BY hd." + DBHelper.FIELD_HOPDONG_ID + " DESC LIMIT 1",
+                new String[]{String.valueOf(idKhachThue)});
+        HopDong hd = null;
+        if (cursor != null && cursor.moveToFirst()) {
+            hd = cursorToHopDong(cursor);
+            int idxRoom = cursor.getColumnIndex(DBHelper.FIELD_PHONGTRO_SO_PHONG);
+            if (idxRoom != -1 && !cursor.isNull(idxRoom)) {
+                hd.setTenPhong(cursor.getString(idxRoom));
+            }
+            int idxTenant = cursor.getColumnIndex(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN);
+            if (idxTenant != -1 && !cursor.isNull(idxTenant)) {
+                hd.setTenKhachThue(cursor.getString(idxTenant));
+            }
+            cursor.close();
+        }
+        return hd;
+    }
+
     public List<HopDong> layHopDongSapHetHan(int idQuanLy, int soNgay) {
         List<HopDong> list = new ArrayList<>();
         SQLiteDatabase db = getDb();

@@ -96,6 +96,27 @@ public class DangNhapActivity extends BaseActivity {
 
         sessionManager.luuPhienDangNhap(tk.getId(), tk.getTenDangNhap(), tk.getHoTen(), tk.getVaiTro(), tk.getSoDienThoai());
 
+        if (!"QUANLY".equals(tk.getVaiTro())) {
+            KhachThueDataSource khachThueDataSource = new KhachThueDataSource(this);
+            KhachThue kt = khachThueDataSource.layTheoIdTaiKhoan(tk.getId());
+            if (kt == null && tk.getSoDienThoai() != null && !tk.getSoDienThoai().isEmpty()) {
+                kt = khachThueDataSource.layTheoSoDienThoai(tk.getSoDienThoai());
+                if (kt != null) {
+                    khachThueDataSource.lienKetTaiKhoan(kt.getId(), tk.getId());
+                }
+            }
+            if (kt == null) {
+                KhachThue newKt = new KhachThue();
+                newKt.setIdTaiKhoan(tk.getId());
+                newKt.setHoVaTen(tk.getHoTen());
+                newKt.setSoDienThoai(tk.getSoDienThoai() != null ? tk.getSoDienThoai() : "0900000000");
+                newKt.setSoCccd("079" + String.format(java.util.Locale.getDefault(), "%09d", tk.getId()));
+                newKt.setQueQuan("Chưa cập nhật");
+                newKt.setNgaySinh("2000-01-01");
+                khachThueDataSource.them(newKt);
+            }
+        }
+
         Toast.makeText(this, "Đăng nhập thành công! Xin chào " + tk.getHoTen(), Toast.LENGTH_SHORT).show();
 
         Intent intent;

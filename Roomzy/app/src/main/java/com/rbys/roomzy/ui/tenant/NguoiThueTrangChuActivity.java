@@ -22,6 +22,7 @@ import com.google.android.material.card.MaterialCardView;
 
 import java.text.DecimalFormat;
 import java.util.List;
+import java.util.Locale;
 
 public class NguoiThueTrangChuActivity extends BaseActivity {
 
@@ -141,8 +142,31 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
             }
         }
 
+        if (currentTenant == null) {
+            KhachThue newKt = new KhachThue();
+            newKt.setIdTaiKhoan(userId);
+            String fullName = sessionManager.getFullName();
+            newKt.setHoVaTen(fullName != null && !fullName.isEmpty() ? fullName : "Khách thuê");
+            String phone = sessionManager.getPhone();
+            newKt.setSoDienThoai(phone != null && !phone.isEmpty() ? phone : "0900000000");
+            newKt.setSoCccd("079" + String.format(Locale.getDefault(), "%09d", userId));
+            newKt.setQueQuan("Chưa cập nhật");
+            newKt.setNgaySinh("2000-01-01");
+            long newId = khachThueDataSource.them(newKt);
+            if (newId > 0) {
+                newKt.setId((int) newId);
+                currentTenant = newKt;
+            }
+        }
+
         if (currentTenant != null) {
+            loadRecentFeedback(currentTenant.getId());
+
             activeContract = hopDongDataSource.layTheoKhachThue(currentTenant.getId());
+            if (activeContract == null) {
+                activeContract = hopDongDataSource.layHopDongGanNhatTheoKhachThue(currentTenant.getId());
+            }
+
             if (activeContract != null) {
                 tvRoomInfo.setText("Phòng đang cư trú: " + activeContract.getTenPhong());
                 if (cardRoomDetails != null) cardRoomDetails.setVisibility(View.VISIBLE);
@@ -167,7 +191,6 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
                 }
 
                 loadLatestInvoice(activeContract.getId());
-                loadRecentFeedback(currentTenant.getId());
             } else {
                 tvRoomInfo.setText("Hiện chưa có hợp đồng thuê phòng hiệu lực");
                 if (cardLatestInvoice != null) cardLatestInvoice.setVisibility(View.GONE);
@@ -324,12 +347,27 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
             });
         }
 
+        if (cardRecentFeedback != null) {
+            cardRecentFeedback.setOnClickListener(v -> {
+                Intent intent = new Intent(this, GuiPhanHoiActivity.class);
+                if (currentTenant != null) {
+                    intent.putExtra("tenant_id", currentTenant.getId());
+                }
+                if (activeContract != null) {
+                    intent.putExtra("room_id", activeContract.getIdPhong());
+                }
+                startActivity(intent);
+            });
+        }
+
         if (cardMenuSendFeedback != null) {
             cardMenuSendFeedback.setOnClickListener(v -> {
                 Intent intent = new Intent(this, GuiPhanHoiActivity.class);
-                if (activeContract != null && currentTenant != null) {
-                    intent.putExtra("room_id", activeContract.getIdPhong());
+                if (currentTenant != null) {
                     intent.putExtra("tenant_id", currentTenant.getId());
+                }
+                if (activeContract != null) {
+                    intent.putExtra("room_id", activeContract.getIdPhong());
                 }
                 startActivity(intent);
             });
@@ -366,9 +404,11 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
                 return true;
             } else if (itemId == R.id.nav_tenant_feedback) {
                 Intent intent = new Intent(this, GuiPhanHoiActivity.class);
-                if (activeContract != null && currentTenant != null) {
-                    intent.putExtra("room_id", activeContract.getIdPhong());
+                if (currentTenant != null) {
                     intent.putExtra("tenant_id", currentTenant.getId());
+                }
+                if (activeContract != null) {
+                    intent.putExtra("room_id", activeContract.getIdPhong());
                 }
                 startActivity(intent);
                 return true;

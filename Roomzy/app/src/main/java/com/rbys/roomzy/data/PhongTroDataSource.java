@@ -145,6 +145,21 @@ public class PhongTroDataSource {
         return list;
     }
 
+    public List<PhongTro> layTatCaPhong() {
+        List<PhongTro> list = new ArrayList<>();
+        SQLiteDatabase db = getDb();
+        Cursor cursor = db.query(DBHelper.TABLE_PHONGTRO, null,
+                null, null,
+                null, null, DBHelper.FIELD_PHONGTRO_SO_PHONG + " ASC");
+        if (cursor != null) {
+            while (cursor.moveToNext()) {
+                list.add(cursorToPhongTro(cursor));
+            }
+            cursor.close();
+        }
+        return list;
+    }
+
     public List<PhongTro> layTheoTrangThai(int idQuanLy, String trangThai) {
         List<PhongTro> list = new ArrayList<>();
         SQLiteDatabase db = getDb();

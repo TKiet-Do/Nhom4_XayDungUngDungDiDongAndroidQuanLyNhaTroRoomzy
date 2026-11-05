@@ -27,6 +27,7 @@ public class DangKyActivity extends BaseActivity {
     private ImageButton btnBack;
     private TextView tvLogin;
     private TaiKhoanDataSource taiKhoanDataSource;
+    private KhachThueDataSource khachThueDataSource;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +35,7 @@ public class DangKyActivity extends BaseActivity {
         setContentView(R.layout.activity_dang_ky);
 
         taiKhoanDataSource = new TaiKhoanDataSource(this);
+        khachThueDataSource = new KhachThueDataSource(this);
 
         initViews();
         setupListeners();
@@ -130,7 +132,22 @@ public class DangKyActivity extends BaseActivity {
 
         long result = taiKhoanDataSource.dangKy(tk);
         if (result > 0) {
-            String toastMsg = "QUANLY".equals(vaiTro) ? "Dang ky tai khoan Quan ly thanh cong! Vui long dang nhap." : "Dang ky tai khoan thanh cong! Vui long dang nhap.";
+            if ("NGUOITHUE".equals(vaiTro)) {
+                KhachThue existing = khachThueDataSource.layTheoSoDienThoai(phone);
+                if (existing != null) {
+                    khachThueDataSource.lienKetTaiKhoan(existing.getId(), (int) result);
+                } else {
+                    KhachThue newKt = new KhachThue();
+                    newKt.setIdTaiKhoan((int) result);
+                    newKt.setHoVaTen(fullName);
+                    newKt.setSoDienThoai(phone);
+                    newKt.setSoCccd("079" + String.format(java.util.Locale.getDefault(), "%09d", result));
+                    newKt.setQueQuan("Chưa cập nhật");
+                    newKt.setNgaySinh("2000-01-01");
+                    khachThueDataSource.them(newKt);
+                }
+            }
+            String toastMsg = "QUANLY".equals(vaiTro) ? "Đăng ký tài khoản Quản lý thành công! Vui lòng đăng nhập." : "Đăng ký tài khoản thành công! Vui lòng đăng nhập.";
             Toast.makeText(this, toastMsg, Toast.LENGTH_LONG).show();
             finish();
         } else if (result == -1) {

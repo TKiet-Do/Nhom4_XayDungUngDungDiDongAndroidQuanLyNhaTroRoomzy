@@ -150,6 +150,20 @@ public class QuanLyTaiKhoanNguoiThueActivity extends BaseActivity {
                 long result = taiKhoanDataSource.dangKyNguoiThue(newTk);
 
                 if (result > 0) {
+                    KhachThue existing = khachThueDataSource.layTheoSoDienThoai(sdt);
+                    if (existing != null) {
+                        khachThueDataSource.lienKetTaiKhoan(existing.getId(), (int) result);
+                    } else {
+                        KhachThue newKt = new KhachThue();
+                        newKt.setIdTaiKhoan((int) result);
+                        newKt.setHoVaTen(hoTen);
+                        newKt.setSoDienThoai(sdt);
+                        newKt.setSoCccd("079" + String.format(java.util.Locale.getDefault(), "%09d", result));
+                        newKt.setQueQuan("Chưa cập nhật");
+                        newKt.setNgaySinh("2000-01-01");
+                        khachThueDataSource.them(newKt);
+                    }
+
                     Toast.makeText(this, "Đã cấp tài khoản cho " + hoTen + " thành công!\n"
                             + "Username: " + username + " | Mật khẩu: " + password,
                             Toast.LENGTH_LONG).show();

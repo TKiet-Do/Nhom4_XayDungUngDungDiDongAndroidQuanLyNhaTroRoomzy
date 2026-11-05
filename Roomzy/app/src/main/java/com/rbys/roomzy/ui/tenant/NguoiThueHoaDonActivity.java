@@ -98,6 +98,9 @@ public class NguoiThueHoaDonActivity extends BaseActivity {
             }
             if (kt != null) {
                 HopDong hd = hopDongDataSource.layTheoKhachThue(kt.getId());
+                if (hd == null) {
+                    hd = hopDongDataSource.layHopDongGanNhatTheoKhachThue(kt.getId());
+                }
                 if (hd != null) contractId = hd.getId();
             }
         }
@@ -107,7 +110,7 @@ public class NguoiThueHoaDonActivity extends BaseActivity {
 
         latestUnpaidInvoice = null;
         for (HoaDon hd : list) {
-            if ("CHUA_THANH_TOAN".equals(hd.getTrangThaiThanhToan())) {
+            if ("CHUA_THU".equals(hd.getTrangThaiThanhToan()) || "CHUA_THANH_TOAN".equals(hd.getTrangThaiThanhToan())) {
                 latestUnpaidInvoice = hd;
                 break;
             }

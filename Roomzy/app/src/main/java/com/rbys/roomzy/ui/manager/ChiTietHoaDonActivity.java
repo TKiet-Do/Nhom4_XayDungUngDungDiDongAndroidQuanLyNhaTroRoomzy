@@ -33,6 +33,7 @@ public class ChiTietHoaDonActivity extends BaseActivity {
     private MaterialButton btnConfirmPayment, btnShareInvoice;
 
     private HoaDonDataSource hoaDonDataSource;
+    private SessionManager sessionManager;
     private int invoiceId;
     private HoaDon invoice;
     private final DecimalFormat formatter = new DecimalFormat("#,###");
@@ -42,6 +43,7 @@ public class ChiTietHoaDonActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chi_tiet_hoa_don);
 
+        sessionManager = new SessionManager(this);
         hoaDonDataSource = new HoaDonDataSource(this);
 
         Bundle bundle = getIntent().getExtras();
@@ -129,6 +131,11 @@ public class ChiTietHoaDonActivity extends BaseActivity {
             tvPaymentStatus.setBackgroundResource(R.drawable.bg_status_orange);
             tvPaymentDate.setText("Ngày thanh toán: Chưa thanh toán");
             btnConfirmPayment.setVisibility(View.VISIBLE);
+            if (sessionManager != null && !sessionManager.laQuanLy()) {
+                btnConfirmPayment.setText("HƯỚNG DẪN CHUYỂN KHOẢN");
+            } else {
+                btnConfirmPayment.setText("XÁC NHẬN ĐÃ THU TIỀN");
+            }
         }
     }
 
@@ -136,6 +143,17 @@ public class ChiTietHoaDonActivity extends BaseActivity {
         btnBack.setOnClickListener(v -> finish());
 
         btnConfirmPayment.setOnClickListener(v -> {
+            if (sessionManager != null && !sessionManager.laQuanLy()) {
+                new AlertDialog.Builder(this)
+                        .setTitle("Hướng dẫn thanh toán chuyển khoản")
+                        .setMessage("Quý khách vui lòng chuyển khoản số tiền: " + formatter.format(invoice.getTongTien()) + " VNĐ\n\n"
+                                + "• Nội dung chuyển khoản: TT Phong " + invoice.getTenPhong() + " T" + invoice.getThangNam() + "\n"
+                                + "• Sau khi chuyển khoản thành công, chủ trọ sẽ kiểm tra và xác nhận hóa đơn cho bạn.")
+                        .setPositiveButton("Đã hiểu", null)
+                        .show();
+                return;
+            }
+
             new AlertDialog.Builder(this)
                     .setTitle("Xác nhận thu tiền")
                     .setMessage("Bạn có chắc chắn đã nhận đủ số tiền " + formatter.format(invoice.getTongTien()) + " đ cho phòng " + invoice.getTenPhong() + "?")

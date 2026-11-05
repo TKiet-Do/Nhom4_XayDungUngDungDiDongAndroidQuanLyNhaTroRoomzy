@@ -7,6 +7,7 @@ import com.rbys.roomzy.data.*;
 import com.rbys.roomzy.adapter.PhanHoiAdapter;
 import com.rbys.roomzy.util.SessionManager;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
@@ -14,6 +15,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -30,6 +32,7 @@ import java.util.Locale;
 public class GuiPhanHoiActivity extends BaseActivity {
 
     private ImageButton btnBack;
+    private View layoutRoomSelector;
     private TextView tvRoomInfo;
     private TextInputEditText etTitle, etContent;
     private TextInputLayout tilTitle, tilContent;
@@ -41,11 +44,13 @@ public class GuiPhanHoiActivity extends BaseActivity {
     private PhanHoiDataSource phanHoiDataSource;
     private KhachThueDataSource khachThueDataSource;
     private HopDongDataSource hopDongDataSource;
+    private PhongTroDataSource phongTroDataSource;
     private SessionManager sessionManager;
     private PhanHoiAdapter adapter;
 
     private int roomId = -1;
     private int tenantId = -1;
+    private List<PhongTro> availableRooms = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,6 +61,7 @@ public class GuiPhanHoiActivity extends BaseActivity {
         phanHoiDataSource = new PhanHoiDataSource(this);
         khachThueDataSource = new KhachThueDataSource(this);
         hopDongDataSource = new HopDongDataSource(this);
+        phongTroDataSource = new PhongTroDataSource(this);
 
         roomId = getIntent().getIntExtra("room_id", -1);
         tenantId = getIntent().getIntExtra("tenant_id", -1);
@@ -68,6 +74,7 @@ public class GuiPhanHoiActivity extends BaseActivity {
 
     private void initViews() {
         btnBack = findViewById(R.id.btnBack);
+        layoutRoomSelector = findViewById(R.id.layoutRoomSelector);
         tvRoomInfo = findViewById(R.id.tvRoomInfo);
         etTitle = findViewById(R.id.etTitle);
         etContent = findViewById(R.id.etContent);
@@ -92,30 +99,106 @@ public class GuiPhanHoiActivity extends BaseActivity {
     }
 
     private void loadInfo() {
+        resolveTenantId();
+        resolveRoomId();
+        updateRoomDisplay();
+        loadHistory();
+    }
+
+    private void resolveTenantId() {
         if (tenantId <= 0) {
             KhachThue kt = khachThueDataSource.layTheoIdTaiKhoan(sessionManager.getUserId());
             if (kt == null) {
                 String phone = sessionManager.getPhone();
                 if (phone != null && !phone.isEmpty()) {
                     kt = khachThueDataSource.layTheoSoDienThoai(phone);
+                    if (kt != null) {
+                        khachThueDataSource.lienKetTaiKhoan(kt.getId(), sessionManager.getUserId());
+                    }
                 }
             }
+
+            if (kt == null) {
+                KhachThue newKt = new KhachThue();
+                newKt.setIdTaiKhoan(sessionManager.getUserId());
+                String fullName = sessionManager.getFullName();
+                newKt.setHoVaTen(fullName != null && !fullName.isEmpty() ? fullName : "Khách thuê");
+                String phone = sessionManager.getPhone();
+                newKt.setSoDienThoai(phone != null && !phone.isEmpty() ? phone : "0900000000");
+                newKt.setSoCccd("079" + String.format(Locale.getDefault(), "%09d", sessionManager.getUserId()));
+                newKt.setQueQuan("Chưa cập nhật");
+                newKt.setNgaySinh("2000-01-01");
+                long newId = khachThueDataSource.them(newKt);
+                if (newId > 0) {
+                    newKt.setId((int) newId);
+                    kt = newKt;
+                }
+            }
+
             if (kt != null) {
                 tenantId = kt.getId();
-                HopDong hd = hopDongDataSource.layTheoKhachThue(tenantId);
-                if (hd != null) {
-                    roomId = hd.getIdPhong();
-                    tvRoomInfo.setText("Báo sự cố cho: Phòng " + hd.getTenPhong());
-                }
-            }
-        } else {
-            HopDong hd = hopDongDataSource.layTheoKhachThue(tenantId);
-            if (hd != null) {
-                roomId = hd.getIdPhong();
-                tvRoomInfo.setText("Báo sự cố cho: Phòng " + hd.getTenPhong());
             }
         }
-        loadHistory();
+    }
+
+    private void resolveRoomId() {
+        if (roomId <= 0 && tenantId > 0) {
+            HopDong hd = hopDongDataSource.layTheoKhachThue(tenantId);
+            if (hd == null) {
+                hd = hopDongDataSource.layHopDongGanNhatTheoKhachThue(tenantId);
+            }
+            if (hd != null) {
+                roomId = hd.getIdPhong();
+            }
+        }
+
+        if (roomId <= 0) {
+            availableRooms = phongTroDataSource.layTatCaPhong();
+            if (!availableRooms.isEmpty()) {
+                roomId = availableRooms.get(0).getId();
+            }
+        }
+    }
+
+    private void updateRoomDisplay() {
+        if (tvRoomInfo == null) return;
+        if (roomId > 0) {
+            PhongTro pt = phongTroDataSource.layTheoId(roomId);
+            if (pt != null) {
+                tvRoomInfo.setText("Phòng " + pt.getSoPhong() + " (Chạm để đổi)");
+                return;
+            }
+        }
+        tvRoomInfo.setText("Chạm để chọn phòng gặp sự cố");
+    }
+
+    private void showRoomSelectionDialog() {
+        availableRooms = phongTroDataSource.layTatCaPhong();
+        if (availableRooms.isEmpty()) {
+            Toast.makeText(this, "Hệ thống chưa có danh sách phòng trọ", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String[] roomNames = new String[availableRooms.size()];
+        int selectedIndex = 0;
+        for (int i = 0; i < availableRooms.size(); i++) {
+            PhongTro p = availableRooms.get(i);
+            roomNames[i] = "Phòng " + p.getSoPhong() + " - " + p.getTrangThai();
+            if (p.getId() == roomId) {
+                selectedIndex = i;
+            }
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle("Chọn phòng gặp sự cố")
+                .setSingleChoiceItems(roomNames, selectedIndex, (dialog, which) -> {
+                    PhongTro selected = availableRooms.get(which);
+                    roomId = selected.getId();
+                    updateRoomDisplay();
+                    dialog.dismiss();
+                })
+                .setNegativeButton("Đóng", null)
+                .show();
     }
 
     private void loadHistory() {
@@ -138,6 +221,10 @@ public class GuiPhanHoiActivity extends BaseActivity {
     private void setupListeners() {
         btnBack.setOnClickListener(v -> finish());
         btnSubmit.setOnClickListener(v -> handleSubmit());
+
+        if (layoutRoomSelector != null) {
+            layoutRoomSelector.setOnClickListener(v -> showRoomSelectionDialog());
+        }
 
         btnTagElec.setOnClickListener(v -> {
             etTitle.setText("Sự cố hệ thống điện / chập cháy bóng đèn");
@@ -162,8 +249,15 @@ public class GuiPhanHoiActivity extends BaseActivity {
     }
 
     private void handleSubmit() {
-        if (roomId <= 0 || tenantId <= 0) {
-            Toast.makeText(this, "Không xác định được phòng thuê của bạn để gửi phản ánh!", Toast.LENGTH_SHORT).show();
+        resolveTenantId();
+        if (tenantId <= 0) {
+            Toast.makeText(this, "Không xác định được danh tính người thuê. Vui lòng thử lại!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (roomId <= 0) {
+            showRoomSelectionDialog();
+            Toast.makeText(this, "Vui lòng chọn phòng gặp sự cố!", Toast.LENGTH_SHORT).show();
             return;
         }
 

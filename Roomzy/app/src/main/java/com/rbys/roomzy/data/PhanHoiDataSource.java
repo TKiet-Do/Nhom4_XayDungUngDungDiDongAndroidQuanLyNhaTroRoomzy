@@ -65,15 +65,21 @@ public class PhanHoiDataSource {
         SQLiteDatabase db = getDb();
         Cursor cursor = db.rawQuery(
                 "SELECT ph.*, p." + DBHelper.FIELD_PHONGTRO_SO_PHONG + ", k." + DBHelper.FIELD_KHACHTHUE_HO_VA_TEN + " FROM " + DBHelper.TABLE_PHANHOI + " ph " +
-                        "INNER JOIN " + DBHelper.TABLE_PHONGTRO + " p ON ph." + DBHelper.FIELD_PHANHOI_ID_PHONG + " = p." + DBHelper.FIELD_PHONGTRO_ID + " " +
-                        "INNER JOIN " + DBHelper.TABLE_KHACHTHUE + " k ON ph." + DBHelper.FIELD_PHANHOI_ID_KHACH_THUE + " = k." + DBHelper.FIELD_KHACHTHUE_ID + " " +
+                        "LEFT JOIN " + DBHelper.TABLE_PHONGTRO + " p ON ph." + DBHelper.FIELD_PHANHOI_ID_PHONG + " = p." + DBHelper.FIELD_PHONGTRO_ID + " " +
+                        "LEFT JOIN " + DBHelper.TABLE_KHACHTHUE + " k ON ph." + DBHelper.FIELD_PHANHOI_ID_KHACH_THUE + " = k." + DBHelper.FIELD_KHACHTHUE_ID + " " +
                         "WHERE p." + DBHelper.FIELD_PHONGTRO_ID_QUAN_LY + " = ? ORDER BY ph." + DBHelper.FIELD_PHANHOI_NGAY_GUI + " DESC",
                 new String[]{String.valueOf(idQuanLy)});
         if (cursor != null) {
             while (cursor.moveToNext()) {
                 PhanHoi ph = cursorToPhanHoi(cursor);
-                ph.setTenPhong(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_PHONGTRO_SO_PHONG)));
-                ph.setTenKhachThue(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN)));
+                int idxRoom = cursor.getColumnIndex(DBHelper.FIELD_PHONGTRO_SO_PHONG);
+                if (idxRoom != -1 && !cursor.isNull(idxRoom)) {
+                    ph.setTenPhong(cursor.getString(idxRoom));
+                }
+                int idxTenant = cursor.getColumnIndex(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN);
+                if (idxTenant != -1 && !cursor.isNull(idxTenant)) {
+                    ph.setTenKhachThue(cursor.getString(idxTenant));
+                }
                 list.add(ph);
             }
             cursor.close();
@@ -86,15 +92,21 @@ public class PhanHoiDataSource {
         SQLiteDatabase db = getDb();
         Cursor cursor = db.rawQuery(
                 "SELECT ph.*, p." + DBHelper.FIELD_PHONGTRO_SO_PHONG + ", k." + DBHelper.FIELD_KHACHTHUE_HO_VA_TEN + " FROM " + DBHelper.TABLE_PHANHOI + " ph " +
-                        "INNER JOIN " + DBHelper.TABLE_PHONGTRO + " p ON ph." + DBHelper.FIELD_PHANHOI_ID_PHONG + " = p." + DBHelper.FIELD_PHONGTRO_ID + " " +
-                        "INNER JOIN " + DBHelper.TABLE_KHACHTHUE + " k ON ph." + DBHelper.FIELD_PHANHOI_ID_KHACH_THUE + " = k." + DBHelper.FIELD_KHACHTHUE_ID + " " +
+                        "LEFT JOIN " + DBHelper.TABLE_PHONGTRO + " p ON ph." + DBHelper.FIELD_PHANHOI_ID_PHONG + " = p." + DBHelper.FIELD_PHONGTRO_ID + " " +
+                        "LEFT JOIN " + DBHelper.TABLE_KHACHTHUE + " k ON ph." + DBHelper.FIELD_PHANHOI_ID_KHACH_THUE + " = k." + DBHelper.FIELD_KHACHTHUE_ID + " " +
                         "WHERE ph." + DBHelper.FIELD_PHANHOI_ID_KHACH_THUE + " = ? ORDER BY ph." + DBHelper.FIELD_PHANHOI_NGAY_GUI + " DESC",
                 new String[]{String.valueOf(idKhachThue)});
         if (cursor != null) {
             while (cursor.moveToNext()) {
                 PhanHoi ph = cursorToPhanHoi(cursor);
-                ph.setTenPhong(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_PHONGTRO_SO_PHONG)));
-                ph.setTenKhachThue(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN)));
+                int idxRoom = cursor.getColumnIndex(DBHelper.FIELD_PHONGTRO_SO_PHONG);
+                if (idxRoom != -1 && !cursor.isNull(idxRoom)) {
+                    ph.setTenPhong(cursor.getString(idxRoom));
+                }
+                int idxTenant = cursor.getColumnIndex(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN);
+                if (idxTenant != -1 && !cursor.isNull(idxTenant)) {
+                    ph.setTenKhachThue(cursor.getString(idxTenant));
+                }
                 list.add(ph);
             }
             cursor.close();

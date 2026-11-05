@@ -77,6 +77,9 @@ public class NguoiThueDichVuActivity extends BaseActivity {
         }
         if (kt != null) {
             HopDong hd = hopDongDataSource.layTheoKhachThue(kt.getId());
+            if (hd == null) {
+                hd = hopDongDataSource.layHopDongGanNhatTheoKhachThue(kt.getId());
+            }
             if (hd != null) {
                 PhongTro pt = phongTroDataSource.layTheoId(hd.getIdPhong());
                 if (pt != null) {
@@ -87,32 +90,44 @@ public class NguoiThueDichVuActivity extends BaseActivity {
                 }
             }
         }
+        if (landlordPhone == null || landlordPhone.isEmpty()) {
+            TaiKhoan defaultAdmin = taiKhoanDataSource.layTheoId(1);
+            if (defaultAdmin != null && defaultAdmin.getSoDienThoai() != null) {
+                landlordPhone = defaultAdmin.getSoDienThoai();
+            }
+        }
     }
 
     private void loadServiceRates() {
+        int managerId = 1;
         KhachThue kt = khachThueDataSource.layTheoIdTaiKhoan(sessionManager.getUserId());
         if (kt == null && sessionManager.getPhone() != null) {
             kt = khachThueDataSource.layTheoSoDienThoai(sessionManager.getPhone());
         }
         if (kt != null) {
             HopDong hd = hopDongDataSource.layTheoKhachThue(kt.getId());
+            if (hd == null) {
+                hd = hopDongDataSource.layHopDongGanNhatTheoKhachThue(kt.getId());
+            }
             if (hd != null) {
                 PhongTro pt = phongTroDataSource.layTheoId(hd.getIdPhong());
                 if (pt != null) {
-                    List<DichVu> list = dichVuDataSource.layTatCa(pt.getIdQuanLy());
-                    for (DichVu dv : list) {
-                        String name = dv.getTenDichVu().toLowerCase();
-                        if (name.contains("wifi") || name.contains("internet")) {
-                            tvPriceInternet.setText(formatter.format(dv.getDonGia()) + "đ/tháng");
-                        } else if (name.contains("giặt") || name.contains("giat")) {
-                            tvPriceLaundry.setText(formatter.format(dv.getDonGia()) + "đ/tháng");
-                        } else if (name.contains("nước") || name.contains("uống")) {
-                            tvPriceWater.setText(formatter.format(dv.getDonGia()) + "đ/" + dv.getDonViTinh());
-                        } else if (name.contains("xe") || name.contains("gửi xe")) {
-                            tvPriceParking.setText(formatter.format(dv.getDonGia()) + "đ/tháng");
-                        }
-                    }
+                    managerId = pt.getIdQuanLy();
                 }
+            }
+        }
+
+        List<DichVu> list = dichVuDataSource.layTatCa(managerId);
+        for (DichVu dv : list) {
+            String name = dv.getTenDichVu().toLowerCase();
+            if (name.contains("wifi") || name.contains("internet")) {
+                tvPriceInternet.setText(formatter.format(dv.getDonGia()) + "đ/tháng");
+            } else if (name.contains("giặt") || name.contains("giat")) {
+                tvPriceLaundry.setText(formatter.format(dv.getDonGia()) + "đ/tháng");
+            } else if (name.contains("nước") || name.contains("uống")) {
+                tvPriceWater.setText(formatter.format(dv.getDonGia()) + "đ/" + dv.getDonViTinh());
+            } else if (name.contains("xe") || name.contains("gửi xe")) {
+                tvPriceParking.setText(formatter.format(dv.getDonGia()) + "đ/tháng");
             }
         }
     }

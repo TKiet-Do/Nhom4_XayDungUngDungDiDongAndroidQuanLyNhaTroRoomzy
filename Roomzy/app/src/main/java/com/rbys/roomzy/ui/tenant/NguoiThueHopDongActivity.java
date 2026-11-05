@@ -84,6 +84,9 @@ public class NguoiThueHopDongActivity extends BaseActivity {
             }
             if (kt != null) {
                 hd = hopDongDataSource.layTheoKhachThue(kt.getId());
+                if (hd == null) {
+                    hd = hopDongDataSource.layHopDongGanNhatTheoKhachThue(kt.getId());
+                }
             }
         }
 

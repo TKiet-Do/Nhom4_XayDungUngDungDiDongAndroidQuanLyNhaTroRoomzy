@@ -109,6 +109,13 @@ public class HoSoCaNhanActivity extends BaseActivity {
         boolean ok = taiKhoanDataSource.capNhatThongTin(userId, fullName, phone);
         if (ok) {
             sessionManager.capNhatThongTin(fullName, phone);
+            KhachThueDataSource ktDataSource = new KhachThueDataSource(this);
+            KhachThue kt = ktDataSource.layTheoIdTaiKhoan(userId);
+            if (kt != null) {
+                kt.setHoVaTen(fullName);
+                kt.setSoDienThoai(phone);
+                ktDataSource.capNhat(kt);
+            }
             tvUserFullName.setText(fullName);
             tvAvatarInitial.setText(String.valueOf(fullName.charAt(0)).toUpperCase());
             Toast.makeText(this, "Cập nhật hồ sơ thành công!", Toast.LENGTH_SHORT).show();
