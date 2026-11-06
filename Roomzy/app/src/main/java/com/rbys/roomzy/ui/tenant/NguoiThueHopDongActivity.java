@@ -102,10 +102,12 @@ public class NguoiThueHopDongActivity extends BaseActivity {
 
             if ("HIEU_LUC".equals(hd.getTrangThai())) {
                 tvContractStatus.setText("HIỆU LỰC");
+                tvContractStatus.setTextColor(getColor(R.color.status_green_text));
                 tvContractStatus.setBackgroundResource(R.drawable.bg_status_green);
             } else {
                 tvContractStatus.setText("THANH LÝ");
-                tvContractStatus.setBackgroundResource(R.drawable.bg_status_blue);
+                tvContractStatus.setTextColor(getColor(R.color.status_grey_text));
+                tvContractStatus.setBackgroundResource(R.drawable.bg_status_grey);
             }
 
             KhachThue kt = khachThueDataSource.layTheoId(hd.getIdKhachThue());

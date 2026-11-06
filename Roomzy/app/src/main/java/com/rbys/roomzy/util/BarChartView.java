@@ -55,9 +55,10 @@ public class BarChartView extends View {
         highlightPaint.setColor(Color.parseColor("#2563EB"));
         highlightPaint.setStyle(Paint.Style.FILL);
 
-        labelPaint.setColor(Color.parseColor("#94A3B8"));
+        float density = getResources().getDisplayMetrics().density;
+        labelPaint.setColor(Color.parseColor("#64748B"));
         labelPaint.setTextAlign(Paint.Align.CENTER);
-        labelPaint.setTextSize(26f);
+        labelPaint.setTextSize(density * 11f);
     }
 
     public void setData(List<BarItem> newItems) {
@@ -89,8 +90,9 @@ public class BarChartView extends View {
             if (item.value > maxVal) maxVal = item.value;
         }
 
-        float bottomMargin = 45f;
-        float chartHeight = height - bottomMargin - 20f;
+        float density = getResources().getDisplayMetrics().density;
+        float bottomMargin = density * 22f;
+        float chartHeight = height - bottomMargin - (density * 8f);
         int count = items.size();
         float totalSpacing = width * 0.15f;
         float itemWidth = (width - totalSpacing) / count;
@@ -109,7 +111,7 @@ public class BarChartView extends View {
             rectF.set(cx - (barWidth / 2f), top, cx + (barWidth / 2f), bottom);
             canvas.drawRoundRect(rectF, cornerRadius, cornerRadius, item.isHighlighted ? highlightPaint : barPaint);
 
-            canvas.drawText(item.label, cx, height - 10f, labelPaint);
+            canvas.drawText(item.label, cx, height - (density * 5f), labelPaint);
         }
     }
 }

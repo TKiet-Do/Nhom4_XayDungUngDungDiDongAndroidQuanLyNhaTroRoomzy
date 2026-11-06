@@ -37,6 +37,8 @@ public class PieChartView extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint centerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint subTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint emptyPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rectF = new RectF();
     private String centerText = "";
     private String centerSubtext = "";
@@ -61,9 +63,16 @@ public class PieChartView extends View {
         centerPaint.setColor(Color.WHITE);
         centerPaint.setStyle(Paint.Style.FILL);
 
-        textPaint.setColor(Color.DKGRAY);
+        emptyPaint.setColor(Color.parseColor("#E2E8F0"));
+        emptyPaint.setStyle(Paint.Style.FILL);
+
+        textPaint.setColor(Color.parseColor("#1E293B"));
         textPaint.setTextAlign(Paint.Align.CENTER);
         textPaint.setFakeBoldText(true);
+
+        subTextPaint.setColor(Color.parseColor("#64748B"));
+        subTextPaint.setTextAlign(Paint.Align.CENTER);
+        subTextPaint.setFakeBoldText(false);
     }
 
     public void setCenterText(String centerText, String centerSubtext) {
@@ -93,50 +102,83 @@ public class PieChartView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        if (slices.isEmpty()) return;
-
-        float total = 0f;
-        for (Slice s : slices) total += s.value;
-        if (total <= 0f) return;
 
         int width = getWidth();
         int height = getHeight();
+        if (width <= 0 || height <= 0) return;
+
         int minSize = Math.min(width, height);
         float padding = minSize * 0.08f;
         float radius = (minSize / 2f) - padding;
+        if (radius <= 0) return;
 
         float cx = width / 2f;
         float cy = height / 2f;
         rectF.set(cx - radius, cy - radius, cx + radius, cy + radius);
 
-        float currentAngle = -90f;
-        for (Slice s : slices) {
-            if (s.value <= 0) continue;
-            float sweepAngle = (s.value / total) * 360f;
-            paint.setColor(s.color);
-            canvas.drawArc(rectF, currentAngle, sweepAngle, true, paint);
-            currentAngle += sweepAngle;
+        float total = 0f;
+        for (Slice s : slices) total += s.value;
+
+        if (slices.isEmpty() || total <= 0f) {
+            // Vẽ vòng cung trung tính khi chưa có dữ liệu để không bao giờ bị trắng màn hình
+            canvas.drawArc(rectF, 0f, 360f, true, emptyPaint);
+        } else {
+            float currentAngle = -90f;
+            for (Slice s : slices) {
+                if (s.value <= 0) continue;
+                float sweepAngle = (s.value / total) * 360f;
+                paint.setColor(s.color);
+                canvas.drawArc(rectF, currentAngle, sweepAngle, true, paint);
+                currentAngle += sweepAngle;
+            }
         }
 
         float innerRadius = radius * 0.58f;
         canvas.drawCircle(cx, cy, innerRadius, centerPaint);
 
-        if (!centerText.isEmpty()) {
-            textPaint.setTextSize(innerRadius * 0.42f);
-            textPaint.setColor(Color.parseColor("#1F2937"));
-            float textY = cy + (innerRadius * 0.05f);
-            if (!centerSubtext.isEmpty()) {
-                textY = cy - (innerRadius * 0.08f);
-            }
-            canvas.drawText(centerText, cx, textY, textPaint);
+        String mainText = !centerText.isEmpty() ? centerText : (total <= 0f ? "0%" : "");
+        String subText = !centerSubtext.isEmpty() ? centerSubtext : (total <= 0f ? "Chưa có dữ liệu" : "");
 
-            if (!centerSubtext.isEmpty()) {
-                Paint subPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                subPaint.setColor(Color.parseColor("#6B7280"));
-                subPaint.setTextSize(innerRadius * 0.24f);
-                subPaint.setTextAlign(Paint.Align.CENTER);
-                canvas.drawText(centerSubtext, cx, textY + (innerRadius * 0.32f), subPaint);
+        float maxTextWidth = innerRadius * 1.7f;
+
+        if (!mainText.isEmpty() && !subText.isEmpty()) {
+            float mainSize = innerRadius * 0.38f;
+            textPaint.setTextSize(mainSize);
+            while (textPaint.measureText(mainText) > maxTextWidth && mainSize > 12f) {
+                mainSize -= 2f;
+                textPaint.setTextSize(mainSize);
             }
+
+            float subSize = Math.max(10f, innerRadius * 0.22f);
+            subTextPaint.setTextSize(subSize);
+            while (subTextPaint.measureText(subText) > maxTextWidth && subSize > 9f) {
+                subSize -= 1f;
+                subTextPaint.setTextSize(subSize);
+            }
+
+            Paint.FontMetrics fm = textPaint.getFontMetrics();
+            Paint.FontMetrics subFm = subTextPaint.getFontMetrics();
+
+            float mainHeight = fm.descent - fm.ascent;
+            float subHeight = subFm.descent - subFm.ascent;
+            float spacing = 4f;
+            float totalHeight = mainHeight + subHeight + spacing;
+
+            float mainBaseline = cy - (totalHeight / 2f) - fm.ascent;
+            canvas.drawText(mainText, cx, mainBaseline, textPaint);
+
+            float subBaseline = mainBaseline + fm.descent + spacing - subFm.ascent;
+            canvas.drawText(subText, cx, subBaseline, subTextPaint);
+        } else if (!mainText.isEmpty()) {
+            float mainSize = innerRadius * 0.44f;
+            textPaint.setTextSize(mainSize);
+            while (textPaint.measureText(mainText) > maxTextWidth && mainSize > 12f) {
+                mainSize -= 2f;
+                textPaint.setTextSize(mainSize);
+            }
+            Paint.FontMetrics fm = textPaint.getFontMetrics();
+            float textY = cy - ((fm.ascent + fm.descent) / 2f);
+            canvas.drawText(mainText, cx, textY, textPaint);
         }
     }
 }

@@ -169,7 +169,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
             }
 
             if (activeContract != null) {
-                tvRoomInfo.setText("Phòng đang cư trú: " + activeContract.getTenPhong());
+                tvRoomInfo.setText(activeContract.getTenPhong());
                 if (cardRoomDetails != null) cardRoomDetails.setVisibility(View.VISIBLE);
 
                 currentRoom = phongTroDataSource.layTheoId(activeContract.getIdPhong());
@@ -241,11 +241,11 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
 
             if ("DA_THU".equals(latestInvoice.getTrangThaiThanhToan())) {
                 tvLatestInvoiceStatus.setText("ĐÃ THANH TOÁN");
-                tvLatestInvoiceStatus.setTextColor(getColor(R.color.status_green));
+                tvLatestInvoiceStatus.setTextColor(getColor(R.color.status_green_text));
                 tvLatestInvoiceStatus.setBackgroundResource(R.drawable.bg_status_green);
             } else {
                 tvLatestInvoiceStatus.setText("CHƯA THANH TOÁN");
-                tvLatestInvoiceStatus.setTextColor(getColor(R.color.status_orange));
+                tvLatestInvoiceStatus.setTextColor(getColor(R.color.status_orange_text));
                 tvLatestInvoiceStatus.setBackgroundResource(R.drawable.bg_status_orange);
             }
         } else {
@@ -264,15 +264,15 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
             String status = recent.getTrangThaiXuLy();
             if ("HOAN_TAT".equals(status)) {
                 tvRecentFeedbackStatus.setText("ĐÃ XỬ LÝ XONG");
-                tvRecentFeedbackStatus.setTextColor(getColor(R.color.status_green));
+                tvRecentFeedbackStatus.setTextColor(getColor(R.color.status_green_text));
                 tvRecentFeedbackStatus.setBackgroundResource(R.drawable.bg_status_green);
             } else if ("DANG_SUA".equals(status)) {
                 tvRecentFeedbackStatus.setText("ĐANG SỬA CHỮA");
-                tvRecentFeedbackStatus.setTextColor(getColor(R.color.status_blue));
+                tvRecentFeedbackStatus.setTextColor(getColor(R.color.status_blue_text));
                 tvRecentFeedbackStatus.setBackgroundResource(R.drawable.bg_status_blue);
             } else {
                 tvRecentFeedbackStatus.setText("CHỜ TIẾP NHẬN");
-                tvRecentFeedbackStatus.setTextColor(getColor(R.color.status_orange));
+                tvRecentFeedbackStatus.setTextColor(getColor(R.color.status_orange_text));
                 tvRecentFeedbackStatus.setBackgroundResource(R.drawable.bg_status_orange);
             }
         } else {

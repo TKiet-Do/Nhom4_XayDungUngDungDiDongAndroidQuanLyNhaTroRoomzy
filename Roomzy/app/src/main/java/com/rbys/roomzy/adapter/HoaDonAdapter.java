@@ -51,11 +51,11 @@ public class HoaDonAdapter extends RecyclerView.Adapter<HoaDonAdapter.ViewHolder
         String status = hd.getTrangThaiThanhToan();
         if ("DA_THU".equals(status)) {
             holder.tvInvoiceStatus.setText("ĐÃ THU");
-            holder.tvInvoiceStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_green));
+            holder.tvInvoiceStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_green_text));
             holder.tvInvoiceStatus.setBackgroundResource(R.drawable.bg_status_green);
         } else {
             holder.tvInvoiceStatus.setText("CHƯA THU");
-            holder.tvInvoiceStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_orange));
+            holder.tvInvoiceStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_orange_text));
             holder.tvInvoiceStatus.setBackgroundResource(R.drawable.bg_status_orange);
         }
 

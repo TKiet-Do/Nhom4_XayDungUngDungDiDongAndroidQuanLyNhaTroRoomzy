@@ -109,20 +109,20 @@ public class ChiTietPhongActivity extends BaseActivity {
         String status = currentRoom.getTrangThai();
         if ("TRONG".equals(status)) {
             tvRoomStatus.setText("TRỐNG");
-            tvRoomStatus.setTextColor(ContextCompat.getColor(this, R.color.status_green));
+            tvRoomStatus.setTextColor(ContextCompat.getColor(this, R.color.status_green_text));
             tvRoomStatus.setBackgroundResource(R.drawable.bg_status_green);
             cardContractInfo.setVisibility(View.GONE);
             btnCreateContract.setVisibility(View.VISIBLE);
         } else if ("DANG_THUE".equals(status)) {
             tvRoomStatus.setText("ĐANG THUÊ");
-            tvRoomStatus.setTextColor(ContextCompat.getColor(this, R.color.status_blue));
+            tvRoomStatus.setTextColor(ContextCompat.getColor(this, R.color.status_blue_text));
             tvRoomStatus.setBackgroundResource(R.drawable.bg_status_blue);
             cardContractInfo.setVisibility(View.VISIBLE);
             btnCreateContract.setVisibility(View.GONE);
             loadActiveContract();
         } else {
             tvRoomStatus.setText("SỬA CHỮA");
-            tvRoomStatus.setTextColor(ContextCompat.getColor(this, R.color.status_orange));
+            tvRoomStatus.setTextColor(ContextCompat.getColor(this, R.color.status_orange_text));
             tvRoomStatus.setBackgroundResource(R.drawable.bg_status_orange);
             cardContractInfo.setVisibility(View.GONE);
             btnCreateContract.setVisibility(View.GONE);

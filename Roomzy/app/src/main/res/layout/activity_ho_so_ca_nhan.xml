@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -106,8 +106,9 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="12dp"
                         android:paddingBottom="4dp"
+                        android:singleLine="true"
                         android:text="QUẢN LÝ"
-                        android:textColor="@color/primary"
+                        android:textColor="@color/status_blue_text"
                         android:textSize="11sp"
                         android:textStyle="bold" />
 
@@ -179,8 +180,10 @@
                         android:id="@+id/btnUpdateProfile"
                         style="@style/Widget.Roomzy.Button"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:text="Cập nhật thông tin"
+                        android:textColor="@color/white"
                         android:textSize="14sp" />
 
                 </LinearLayout>
@@ -190,7 +193,8 @@
                 android:id="@+id/btnChangePassword"
                 style="@style/Widget.Roomzy.Button.Outlined"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:layout_marginBottom="10dp"
                 android:text="Đổi mật khẩu"
                 android:textColor="@color/primary"
@@ -203,9 +207,11 @@
                 android:id="@+id/btnLogout"
                 style="@style/Widget.Roomzy.Button"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:backgroundTint="@color/status_red"
                 android:text="Đăng xuất"
+                android:textColor="@color/white"
                 android:textSize="14sp"
                 app:icon="@drawable/ic_logout"
                 app:iconGravity="textStart"

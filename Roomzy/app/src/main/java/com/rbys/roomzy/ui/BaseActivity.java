@@ -19,9 +19,14 @@ import com.rbys.roomzy.R;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
+    static {
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO);
         setupSystemBars();
     }
 
@@ -65,8 +70,8 @@ public abstract class BaseActivity extends AppCompatActivity {
                 }
 
                 if (bottomNav != null) {
+                    // Do not squash bottomNav with manual padding, so BottomNavigationView text labels remain 100% visible
                     v.setPadding(insets.left, insets.top, insets.right, 0);
-                    bottomNav.setPadding(insets.left, 0, insets.right, insets.bottom);
                 } else {
                     v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
                 }

@@ -52,15 +52,15 @@ public class PhanHoiAdapter extends RecyclerView.Adapter<PhanHoiAdapter.ViewHold
         String status = ph.getTrangThaiXuLy();
         if ("CHO_XU_LY".equals(status)) {
             holder.tvFeedbackStatus.setText("CHỜ XỬ LÝ");
-            holder.tvFeedbackStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_red));
+            holder.tvFeedbackStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_red_text));
             holder.tvFeedbackStatus.setBackgroundResource(R.drawable.bg_status_red);
         } else if ("DANG_SUA".equals(status)) {
             holder.tvFeedbackStatus.setText("ĐANG SỬA");
-            holder.tvFeedbackStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_orange));
+            holder.tvFeedbackStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_orange_text));
             holder.tvFeedbackStatus.setBackgroundResource(R.drawable.bg_status_orange);
         } else {
             holder.tvFeedbackStatus.setText("HOÀN TẤT");
-            holder.tvFeedbackStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_green));
+            holder.tvFeedbackStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_green_text));
             holder.tvFeedbackStatus.setBackgroundResource(R.drawable.bg_status_green);
         }
 

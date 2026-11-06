@@ -55,13 +55,13 @@ public class HopDongAdapter extends RecyclerView.Adapter<HopDongAdapter.ViewHold
         String status = hd.getTrangThai();
         if ("HIEU_LUC".equals(status)) {
             holder.tvContractStatus.setText("HIỆU LỰC");
-            holder.tvContractStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_green));
+            holder.tvContractStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_green_text));
             holder.tvContractStatus.setBackgroundResource(R.drawable.bg_status_green);
             holder.btnLiquidate.setVisibility(View.VISIBLE);
         } else {
             holder.tvContractStatus.setText("THANH LÝ");
-            holder.tvContractStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.text_secondary));
-            holder.tvContractStatus.setBackgroundResource(R.drawable.bg_status_blue);
+            holder.tvContractStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_grey_text));
+            holder.tvContractStatus.setBackgroundResource(R.drawable.bg_status_grey);
             holder.btnLiquidate.setVisibility(View.GONE);
         }
 

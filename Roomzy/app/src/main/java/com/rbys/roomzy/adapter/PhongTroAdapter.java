@@ -61,15 +61,15 @@ public class PhongTroAdapter extends RecyclerView.Adapter<PhongTroAdapter.ViewHo
         String status = pt.getTrangThai();
         if ("TRONG".equals(status)) {
             holder.tvRoomStatus.setText("TRỐNG");
-            holder.tvRoomStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_green));
+            holder.tvRoomStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_green_text));
             holder.tvRoomStatus.setBackgroundResource(R.drawable.bg_status_green);
         } else if ("DANG_THUE".equals(status)) {
             holder.tvRoomStatus.setText("ĐANG THUÊ");
-            holder.tvRoomStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_blue));
+            holder.tvRoomStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_blue_text));
             holder.tvRoomStatus.setBackgroundResource(R.drawable.bg_status_blue);
         } else {
             holder.tvRoomStatus.setText("SỬA CHỮA");
-            holder.tvRoomStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_orange));
+            holder.tvRoomStatus.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.status_orange_text));
             holder.tvRoomStatus.setBackgroundResource(R.drawable.bg_status_orange);
         }
 

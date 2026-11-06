@@ -122,13 +122,13 @@ public class ChiTietHoaDonActivity extends BaseActivity {
 
         if ("DA_THU".equals(invoice.getTrangThaiThanhToan())) {
             tvPaymentStatus.setText("ĐÃ THU");
-            tvPaymentStatus.setTextColor(ContextCompat.getColor(this, R.color.status_green));
+            tvPaymentStatus.setTextColor(ContextCompat.getColor(this, R.color.status_green_text));
             tvPaymentStatus.setBackgroundResource(R.drawable.bg_status_green);
             tvPaymentDate.setText("Ngày thanh toán: " + (invoice.getNgayThanhToan() != null ? AppFormatUtils.formatDateTime(invoice.getNgayThanhToan()) : "Đã xác nhận"));
             btnConfirmPayment.setVisibility(View.GONE);
         } else {
             tvPaymentStatus.setText("CHƯA THU");
-            tvPaymentStatus.setTextColor(ContextCompat.getColor(this, R.color.status_orange));
+            tvPaymentStatus.setTextColor(ContextCompat.getColor(this, R.color.status_orange_text));
             tvPaymentStatus.setBackgroundResource(R.drawable.bg_status_orange);
             tvPaymentDate.setText("Ngày thanh toán: Chưa thanh toán");
             btnConfirmPayment.setVisibility(View.VISIBLE);
