@@ -144,6 +144,8 @@ public class ChiTietHoaDonActivity extends BaseActivity {
         btnBack.setOnClickListener(v -> finish());
 
         btnConfirmPayment.setOnClickListener(v -> {
+            if (isFinishing() || isDestroyed()) return;
+            if (invoice == null) return;
             if (sessionManager != null && !sessionManager.laQuanLy()) {
                 new AlertDialog.Builder(this)
                         .setTitle("Hướng dẫn thanh toán chuyển khoản")
@@ -172,6 +174,7 @@ public class ChiTietHoaDonActivity extends BaseActivity {
         });
 
         btnShareInvoice.setOnClickListener(v -> {
+            if (invoice == null) return;
             String shareBody = "THÔNG BÁO TIỀN PHÒNG ROOMZY\n"
                     + "Phòng: " + invoice.getTenPhong() + "\n"
                     + "Khách thuê: " + invoice.getTenKhachThue() + "\n"
@@ -179,11 +182,15 @@ public class ChiTietHoaDonActivity extends BaseActivity {
                     + "Tổng tiền phải thanh toán: " + AppFormatUtils.formatCurrencyVnd(invoice.getTongTien()) + "\n"
                     + "Trạng thái: " + ("DA_THU".equals(invoice.getTrangThaiThanhToan()) ? "Đã thanh toán" : "Chưa thanh toán");
 
-            Intent shareIntent = new Intent(Intent.ACTION_SEND);
-            shareIntent.setType("text/plain");
-            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Hóa đơn tiền phòng " + invoice.getTenPhong());
-            shareIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
-            startActivity(Intent.createChooser(shareIntent, "Chia sẻ hóa đơn qua"));
+            try {
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType("text/plain");
+                shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Hóa đơn tiền phòng " + invoice.getTenPhong());
+                shareIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
+                startActivity(Intent.createChooser(shareIntent, "Chia sẻ hóa đơn qua"));
+            } catch (Exception e) {
+                Toast.makeText(this, "Không thể chia sẻ hóa đơn", Toast.LENGTH_SHORT).show();
+            }
         });
     }
 }

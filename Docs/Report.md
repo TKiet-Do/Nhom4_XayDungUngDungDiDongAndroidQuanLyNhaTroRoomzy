@@ -271,7 +271,7 @@ Giao diện người dùng của Roomzy được xây dựng theo chuẩn Materi
    - **`DoiMatKhauActivity` (Màn hình Đổi mật khẩu):** Cho phép người dùng chủ động cập nhật mật khẩu định kỳ sau khi đăng nhập.
    - **`HoSoCaNhanActivity` (Màn hình Hồ sơ cá nhân):** Hiển thị và cập nhật thông tin cá nhân của người dùng, tự động đồng bộ sang bảng khách thuê nếu là người thuê.
 
-2. **Phân hệ chức năng dành cho Quản lý (13 Activities):**
+2. **Phân hệ chức năng dành cho Quản lý (15 Activities):**
    - **`ManagerDashboardActivity` (Bảng điều khiển Quản lý):** Trung tâm tổng hợp số liệu vận hành khu trọ: tổng số phòng, số phòng trống, số phòng đang thuê, số hóa đơn chưa thanh toán, các phản ánh sự cố đang chờ xử lý, tích hợp biểu đồ tròn tỷ lệ lấp đầy phòng và biểu đồ cột doanh thu 6 tháng.
    - **`DanhSachPhongActivity` (Danh sách phòng trọ):** Hiển thị danh mục toàn bộ phòng trọ kèm huy hiệu trạng thái (Trống, Đang thuê, Sửa chữa) cùng thanh lọc theo trạng thái và tìm kiếm phòng.
    - **`ChiTietPhongActivity` (Chi tiết phòng trọ):** Cung cấp thông số cấu hình phòng, giá thuê gốc, hợp đồng hiện hành và thông tin khách thuê đại diện.
@@ -360,7 +360,7 @@ flowchart LR
 
 ## 1.4. Cơ sở dữ liệu của ứng dụng
 
-Cơ sở dữ liệu của ứng dụng được xây dựng trên hệ quản trị cơ sở dữ liệu quan hệ nhúng **SQLite** có sẵn trong Android SDK, được quản lý thông qua lớp `DBHelper` (kế thừa từ `SQLiteOpenHelper`). Hệ thống áp dụng phiên bản cơ sở dữ liệu `DATABASE_VERSION = 4` với 8 bảng dữ liệu quan hệ được chuẩn hóa đạt **Dạng chuẩn 3 (3NF)** nhằm loại bỏ dư thừa thông tin, duy trì tính toàn vẹn tham chiếu và tối ưu hóa hiệu năng truy vấn trên thiết bị di động.
+Cơ sở dữ liệu của ứng dụng được xây dựng trên hệ quản trị cơ sở dữ liệu quan hệ nhúng **SQLite** có sẵn trong Android SDK, được quản lý thông qua lớp `DBHelper` (kế thừa từ `SQLiteOpenHelper`). Hệ thống áp dụng phiên bản cơ sở dữ liệu `DATABASE_VERSION = 6` với 8 bảng dữ liệu quan hệ được chuẩn hóa đạt **Dạng chuẩn 3 (3NF)** nhằm loại bỏ dư thừa thông tin, duy trì tính toàn vẹn tham chiếu và tối ưu hóa hiệu năng truy vấn trên thiết bị di động.
 
 ### 1.4.1. Sơ đồ thực thể - mối quan hệ (ERD Diagram)
 
@@ -601,22 +601,24 @@ Hệ thống cơ sở dữ liệu SQLite của Roomzy được thiết kế và 
    - Cột `tong_tien` trong bảng `hoadon` được lưu trữ như một giá trị snapshot bất biến (Immutable Financial Snapshot) phục vụ mục đích bảo toàn chứng từ tài chính lịch sử, đảm bảo giá trị thanh toán thực tế không bị thay đổi khi cấu hình dịch vụ hoặc biểu giá được cập nhật sau thời điểm phát hành hóa đơn.
 
 ### 1.4.4. Kiến trúc tổ chức mã nguồn và quản lý dữ liệu
-Mã nguồn ứng dụng bao gồm **56 lớp Java** được tổ chức theo cấu trúc phân tầng rõ ràng (Modular Package Layout):
-1. **Gói mô hình thực thể (`com.rbys.roomzy.model` - 8 POJO Models):**
+Mã nguồn ứng dụng bao gồm **57 lớp Java** được tổ chức theo cấu trúc phân tầng rõ ràng (Modular Package Layout):
+1. **Lớp khởi tạo gốc (`com.rbys.roomzy` - 1 Class):**
+   - `MainActivity`: Màn hình khởi tạo ứng dụng, đóng vai trò điều phối định tuyến ban đầu.
+2. **Gói mô hình thực thể (`com.rbys.roomzy.model` - 8 POJO Models):**
    - Định nghĩa các lớp thực thể: `TaiKhoan`, `PhongTro`, `KhachThue`, `HopDong`, `DichVu`, `HoaDon`, `ChiTietHoaDon`, `PhanHoi`.
    - Các lớp hiện thực giao diện `Serializable`, hỗ trợ truyền/nhận đối tượng nguyên vẹn giữa các `Activity` thông qua `Intent` và `Bundle`.
-2. **Gói truy xuất dữ liệu (`com.rbys.roomzy.data` - 9 Classes):**
-   - `DBHelper`: Kế thừa `SQLiteOpenHelper`, quản lý vòng đời tạo bảng, nâng cấp phiên bản (`DATABASE_VERSION = 4`) và bật ràng buộc khóa ngoại `PRAGMA foreign_keys=ON;`.
+3. **Gói truy xuất dữ liệu (`com.rbys.roomzy.data` - 9 Classes):**
+   - `DBHelper`: Kế thừa `SQLiteOpenHelper`, quản lý vòng đời tạo bảng, nâng cấp phiên bản (`DATABASE_VERSION = 6`) và bật ràng buộc khóa ngoại `PRAGMA foreign_keys=ON;`.
    - `DatabaseSeeder`: Cung cấp hàm `seedIfEmpty()`, tự động nạp dữ liệu khởi tạo phong phú và tối ưu băm mật khẩu một lần.
    - Các lớp nguồn dữ liệu chuyên trách (`*DataSource`): `TaiKhoanDataSource`, `PhongTroDataSource`, `KhachThueDataSource`, `HopDongDataSource`, `DichVuDataSource`, `HoaDonDataSource`, `PhanHoiDataSource`. Đảm bảo đóng mở kết nối rõ ràng (`open()`, `close()`), thao tác với `ContentValues`, `Cursor` theo các phương thức CRUD an toàn.
-3. **Gói giao diện (`com.rbys.roomzy.ui` - 27 Classes):**
-   - `BaseActivity`: Lớp nền quản lý trạng thái chung, xử lý tràn viền Window Insets cho các thiết bị đời mới.
+4. **Gói giao diện (`com.rbys.roomzy.ui` - 28 Classes):**
+   - `BaseActivity`: Lớp nền trừu tượng quản lý trạng thái chung, xử lý tràn viền Window Insets cho các thiết bị đời mới.
    - `ui.auth` (7 Activities): Phân hệ xác thực, đăng nhập, đăng ký, OTP và hồ sơ cá nhân.
    - `ui.manager` (15 Activities): Phân hệ nghiệp vụ dành cho chủ nhà trọ.
    - `ui.tenant` (5 Activities): Phân hệ nghiệp vụ dành cho người thuê trọ.
-4. **Gói bộ tiếp hợp danh sách (`com.rbys.roomzy.adapter` - 6 Adapters):**
+5. **Gói bộ tiếp hợp danh sách (`com.rbys.roomzy.adapter` - 6 Adapters):**
    - Quản lý hiển thị `RecyclerView`: `PhongTroAdapter`, `KhachThueAdapter`, `HopDongAdapter`, `HoaDonAdapter`, `PhanHoiAdapter`, `DichVuAdapter`.
-5. **Gói tiện ích (`com.rbys.roomzy.util` - 5 Classes):**
+6. **Gói tiện ích (`com.rbys.roomzy.util` - 5 Classes):**
    - `SessionManager`: Quản lý phiên làm việc của người dùng bằng `SharedPreferences`.
    - `AppFormatUtils`: Chuẩn hóa hiển thị tiền tệ VNĐ (dấu chấm `.`), ngày tháng `dd/MM/yyyy`, giờ `HH:mm dd/MM/yyyy`, kỳ cước `Tháng MM/yyyy` và chuyển đổi ISO.
    - `PieChartView`: Custom Widget vẽ biểu đồ tròn/donut thống kê tỷ lệ lấp đầy phòng và doanh thu.
@@ -641,7 +643,7 @@ Hệ thống triển khai các giải pháp an toàn thông tin kỹ thuật sau
 ### 1.4.6. Bộ dữ liệu thử nghiệm và kiểm thử hệ thống (Dataset Seeding)
 Để phục vụ công tác kiểm thử toàn diện các chức năng ứng dụng, lớp `DatabaseSeeder.java` tích hợp bộ dữ liệu thực tế:
 1. **Dữ liệu tài khoản & khách thuê:**
-   - 2 tài khoản Quản lý: `chutro1` (Nguyễn Văn Quản Lý - SĐT `0901234567`) và `chutro2` (Huỳnh Đăng Khoa - SĐT `0901234568`).
+   - 2 tài khoản Quản lý: `chutro1` (Huỳnh Đăng Khoa - SĐT `0373819370`, email `dangkhoaforhost@gmail.com`) và `chutro2` (Đỗ Tuấn Kiệt - SĐT `0819450339`, email `kietdt3@gmail.com`).
    - 60 tài khoản Người thuê: Gồm tài khoản mặc định `khach1` (Trần Thị Thuê Phòng) và 59 tài khoản `khach2` đến `khach60` tương ứng với sinh viên trong danh sách lớp học phần. Mật khẩu đồng bộ cho toàn bộ tài khoản thử nghiệm là `Password123@`.
    - Mỗi khách thuê đều sở hữu mã định danh CCCD 12 số duy nhất, quê quán tại các tỉnh thành thực tế và ngày sinh hợp lệ.
 2. **Dữ liệu phòng trọ:**
@@ -667,7 +669,7 @@ Kế hoạch phân công nhiệm vụ của các thành viên trong nhóm đư�
 
 | STT | MSSV | Họ tên | Vai trò | Nội dung thực hiện |
 |:---:|:---:|:---|:---|:---|
-| **1** | **2324802010254** | **Huỳnh Đăng Khoa** | **Leader**<br>**Database Developer**<br>**Android Developer** | - Chịu trách nhiệm điều phối tiến độ, phân chia nhiệm vụ cho các thành viên trong nhóm.<br>- Khảo sát yêu cầu nghiệp vụ và thiết kế mô hình cơ sở dữ liệu quan hệ SQLite chuẩn 3NF.<br>- Thiết lập kiến trúc an toàn thông tin: Băm mật khẩu BCrypt, phòng chống SQL Injection, phân quyền RBAC và kiểm soát dữ liệu theo tài khoản quản lý (`id_quan_ly`).<br>- Xây dựng các lớp khởi tạo CSDL (`DBHelper` v4) và các lớp nguồn dữ liệu (`*DataSource`).<br>- Hiện thực lập trình các màn hình: Bảng điều khiển Quản lý, Quản lý danh mục phòng trọ, Ghi nhận chỉ số điện nước, Khởi tạo và quản lý hóa đơn tháng, Báo cáo thống kê, Chuẩn hóa hiển thị tiền tệ/ngày tháng Việt Nam.<br>- Quản lý kho mã nguồn dự án trên GitHub và thực hiện tích hợp mã nguồn. |
+| **1** | **2324802010254** | **Huỳnh Đăng Khoa** | **Leader**<br>**Database Developer**<br>**Android Developer** | - Chịu trách nhiệm điều phối tiến độ, phân chia nhiệm vụ cho các thành viên trong nhóm.<br>- Khảo sát yêu cầu nghiệp vụ và thiết kế mô hình cơ sở dữ liệu quan hệ SQLite chuẩn 3NF.<br>- Thiết lập kiến trúc an toàn thông tin: Băm mật khẩu BCrypt, phòng chống SQL Injection, phân quyền RBAC và kiểm soát dữ liệu theo tài khoản quản lý (`id_quan_ly`).<br>- Xây dựng các lớp khởi tạo CSDL (`DBHelper` v6) và các lớp nguồn dữ liệu (`*DataSource`).<br>- Hiện thực lập trình các màn hình: Bảng điều khiển Quản lý, Quản lý danh mục phòng trọ, Ghi nhận chỉ số điện nước, Khởi tạo và quản lý hóa đơn tháng, Báo cáo thống kê, Chuẩn hóa hiển thị tiền tệ/ngày tháng Việt Nam.<br>- Quản lý kho mã nguồn dự án trên GitHub và thực hiện tích hợp mã nguồn. |
 | **2** | **2324802010265** | **Đỗ Tuấn Kiệt** | **Reporter**<br>**Presenter**<br>**Android Developer** | - Khảo sát thực tế nghiệp vụ, xây dựng hệ thống ca sử dụng (Use Case UML) và làm rõ các mối quan hệ `<<include>>`, `<<extend>>`.<br>- Thiết kế layout giao diện người dùng (XML) theo quy chuẩn Material Design 3 trên Android Studio.<br>- Hiện thực lập trình phân hệ Xác thực & Bảo mật: Màn hình Đăng nhập, Đăng ký, Quên mật khẩu, Xác thực OTP, Đặt lại mật khẩu, Đổi mật khẩu và Quản lý hồ sơ cá nhân.<br>- Hiện thực các màn hình: Quản lý khách thuê, Quản lý hợp đồng, Phản ánh sự cố kỹ thuật và các màn hình phân hệ Người thuê trọ.<br>- Soạn thảo toàn văn tài liệu báo cáo Đồ án môn học theo đúng mẫu quy định của nhà trường.<br>- Thiết kế slide thuyết trình và chuẩn bị kịch bản demo ứng dụng trong buổi báo cáo bảo vệ đồ án. |
 
 ---
@@ -816,7 +818,7 @@ Biểu đồ cột `BarChartView` được thiết kế để trực quan hóa l
 
 - **Các bước hiện thực:**
   - *Bước 1:* Kiểm tra định dạng số điện thoại (phải gồm đúng 10 chữ số và bắt đầu bằng số 0), kiểm tra độ mạnh mật khẩu (tối thiểu 8 ký tự, có đủ chữ hoa, chữ thường và chữ số).
-  - *Bước 2:* Gọi các phương thức kiểm tra trùng lặp `kiemTraTenDangNhapTonTai()` và `kiemTraSoDienThoaiTonTai()`. Nếu đã tồn tại, hiển thị thông báo lỗi chi tiết trên ô nhập liệu.
+  - *Bước 2:* Gọi các phương thức kiểm tra trùng lặp `kiemTraTonTai()` (kiểm tra tên đăng nhập) và `kiemTraSoDienThoaiTonTai()`. Nếu đã tồn tại, hiển thị thông báo lỗi chi tiết trên ô nhập liệu.
   - *Bước 3:* Thực hiện băm mật khẩu bằng `BCrypt.withDefaults().hashToString(12, password.toCharArray())`, lưu tài khoản mới với vai trò mặc định `QUANLY`, tự động khởi tạo danh mục dịch vụ cơ bản và thông báo đăng ký thành công.
 
 #### 3.1.1.3. Chuỗi màn hình Quên mật khẩu, Xác thực OTP và Đặt lại mật khẩu

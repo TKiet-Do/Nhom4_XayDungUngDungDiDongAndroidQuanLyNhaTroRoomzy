@@ -4,11 +4,7 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
-import com.rbys.roomzy.adapter.*;
 import com.rbys.roomzy.util.SessionManager;
-import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
-import com.rbys.roomzy.ui.auth.DangNhapActivity;
-
 
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -109,6 +105,9 @@ public class ThemSuaPhongActivity extends BaseActivity {
             } else {
                 rbEmpty.setChecked(true);
             }
+        } else if (roomId > 0) {
+            Toast.makeText(this, "Không tìm thấy dữ liệu phòng cần sửa!", Toast.LENGTH_SHORT).show();
+            finish();
         }
     }
 
@@ -119,8 +118,8 @@ public class ThemSuaPhongActivity extends BaseActivity {
 
     private void handleSave() {
         String roomNumber = etRoomNumber.getText() != null ? etRoomNumber.getText().toString().trim() : "";
-        String priceStr = etPrice.getText() != null ? etPrice.getText().toString().trim() : "";
-        String areaStr = etArea.getText() != null ? etArea.getText().toString().trim() : "";
+        String priceStr = etPrice.getText() != null ? etPrice.getText().toString().trim().replace(".", "").replace(",", "") : "";
+        String areaStr = etArea.getText() != null ? etArea.getText().toString().trim().replace(",", ".") : "";
         String capacityStr = etCapacity.getText() != null ? etCapacity.getText().toString().trim() : "";
         String note = etNote.getText() != null ? etNote.getText().toString().trim() : "";
 
@@ -182,6 +181,15 @@ public class ThemSuaPhongActivity extends BaseActivity {
         }
 
         if (roomId > 0) {
+            if (currentRoom == null) {
+                currentRoom = phongTroDataSource.layTheoId(roomId, managerId);
+            }
+            if (currentRoom == null) {
+                Toast.makeText(this, "Không thể cập nhật do phòng không tồn tại!", Toast.LENGTH_SHORT).show();
+                finish();
+                return;
+            }
+
             currentRoom.setSoPhong(roomNumber);
             currentRoom.setGiaThueGoc(price);
             currentRoom.setDienTich(area);

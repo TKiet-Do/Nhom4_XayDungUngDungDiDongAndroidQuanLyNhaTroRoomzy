@@ -67,9 +67,15 @@ public class GuiPhanHoiActivity extends BaseActivity {
         tenantId = getIntent().getIntExtra("tenant_id", -1);
 
         initViews();
-        loadInfo();
         setupRecyclerView();
+        loadInfo();
         setupListeners();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadHistory();
     }
 
     private void initViews() {
@@ -93,9 +99,11 @@ public class GuiPhanHoiActivity extends BaseActivity {
     }
 
     private void setupRecyclerView() {
-        rvFeedbackHistory.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new PhanHoiAdapter(new ArrayList<>(), null);
-        rvFeedbackHistory.setAdapter(adapter);
+        if (rvFeedbackHistory != null) {
+            rvFeedbackHistory.setLayoutManager(new LinearLayoutManager(this));
+            adapter = new PhanHoiAdapter(new ArrayList<>(), null);
+            rvFeedbackHistory.setAdapter(adapter);
+        }
     }
 
     private void loadInfo() {
@@ -173,8 +181,9 @@ public class GuiPhanHoiActivity extends BaseActivity {
     }
 
     private void showRoomSelectionDialog() {
+        if (isFinishing() || isDestroyed()) return;
         availableRooms = phongTroDataSource.layTatCaPhong();
-        if (availableRooms.isEmpty()) {
+        if (availableRooms == null || availableRooms.isEmpty()) {
             Toast.makeText(this, "Hệ thống chưa có danh sách phòng trọ", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -202,50 +211,63 @@ public class GuiPhanHoiActivity extends BaseActivity {
     }
 
     private void loadHistory() {
+        if (adapter == null) return;
         if (tenantId > 0) {
             List<PhanHoi> history = phanHoiDataSource.layTheoKhachThue(tenantId);
-            adapter.updateData(history);
-            if (history.isEmpty()) {
-                tvEmptyHistory.setVisibility(View.VISIBLE);
-                rvFeedbackHistory.setVisibility(View.GONE);
+            if (history != null) {
+                adapter.updateData(history);
+            }
+            if (history == null || history.isEmpty()) {
+                if (tvEmptyHistory != null) tvEmptyHistory.setVisibility(View.VISIBLE);
+                if (rvFeedbackHistory != null) rvFeedbackHistory.setVisibility(View.GONE);
             } else {
-                tvEmptyHistory.setVisibility(View.GONE);
-                rvFeedbackHistory.setVisibility(View.VISIBLE);
+                if (tvEmptyHistory != null) tvEmptyHistory.setVisibility(View.GONE);
+                if (rvFeedbackHistory != null) rvFeedbackHistory.setVisibility(View.VISIBLE);
             }
         } else {
-            tvEmptyHistory.setVisibility(View.VISIBLE);
-            rvFeedbackHistory.setVisibility(View.GONE);
+            if (tvEmptyHistory != null) tvEmptyHistory.setVisibility(View.VISIBLE);
+            if (rvFeedbackHistory != null) rvFeedbackHistory.setVisibility(View.GONE);
         }
     }
 
     private void setupListeners() {
-        btnBack.setOnClickListener(v -> finish());
-        btnSubmit.setOnClickListener(v -> handleSubmit());
+        if (btnBack != null) btnBack.setOnClickListener(v -> finish());
+        if (btnSubmit != null) btnSubmit.setOnClickListener(v -> handleSubmit());
 
         if (layoutRoomSelector != null) {
             layoutRoomSelector.setOnClickListener(v -> showRoomSelectionDialog());
         }
 
-        btnTagElec.setOnClickListener(v -> {
-            etTitle.setText("Sự cố hệ thống điện / chập cháy bóng đèn");
-            etContent.requestFocus();
-        });
-        btnTagWater.setOnClickListener(v -> {
-            etTitle.setText("Vòi nước rò rỉ / bồn cầu nghẹt nước");
-            etContent.requestFocus();
-        });
-        btnTagAC.setOnClickListener(v -> {
-            etTitle.setText("Máy lạnh thổi gió không mát / rỉ nước");
-            etContent.requestFocus();
-        });
-        btnTagWifi.setOnClickListener(v -> {
-            etTitle.setText("Mất kết nối mạng Internet Wifi");
-            etContent.requestFocus();
-        });
-        btnTagDoor.setOnClickListener(v -> {
-            etTitle.setText("Khóa cửa chính / ổ khóa bị kẹt hỏng");
-            etContent.requestFocus();
-        });
+        if (btnTagElec != null) {
+            btnTagElec.setOnClickListener(v -> {
+                if (etTitle != null) etTitle.setText("Sự cố hệ thống điện / chập cháy bóng đèn");
+                if (etContent != null) etContent.requestFocus();
+            });
+        }
+        if (btnTagWater != null) {
+            btnTagWater.setOnClickListener(v -> {
+                if (etTitle != null) etTitle.setText("Vòi nước rò rỉ / bồn cầu nghẹt nước");
+                if (etContent != null) etContent.requestFocus();
+            });
+        }
+        if (btnTagAC != null) {
+            btnTagAC.setOnClickListener(v -> {
+                if (etTitle != null) etTitle.setText("Máy lạnh thổi gió không mát / rỉ nước");
+                if (etContent != null) etContent.requestFocus();
+            });
+        }
+        if (btnTagWifi != null) {
+            btnTagWifi.setOnClickListener(v -> {
+                if (etTitle != null) etTitle.setText("Mất kết nối mạng Internet Wifi");
+                if (etContent != null) etContent.requestFocus();
+            });
+        }
+        if (btnTagDoor != null) {
+            btnTagDoor.setOnClickListener(v -> {
+                if (etTitle != null) etTitle.setText("Khóa cửa chính / ổ khóa bị kẹt hỏng");
+                if (etContent != null) etContent.requestFocus();
+            });
+        }
     }
 
     private void handleSubmit() {

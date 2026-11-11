@@ -88,8 +88,17 @@ public class LapHopDongActivity extends BaseActivity {
         roomList = phongTroDataSource.layTheoTrangThai(managerId, "TRONG");
         if (preselectedRoomId > 0) {
             PhongTro selected = phongTroDataSource.layTheoId(preselectedRoomId, managerId);
-            if (selected != null && !roomList.contains(selected)) {
-                roomList.add(0, selected);
+            if (selected != null) {
+                boolean exists = false;
+                for (PhongTro p : roomList) {
+                    if (p.getId() == selected.getId()) {
+                        exists = true;
+                        break;
+                    }
+                }
+                if (!exists) {
+                    roomList.add(0, selected);
+                }
             }
         }
 
@@ -179,8 +188,13 @@ public class LapHopDongActivity extends BaseActivity {
 
         double deposit = 0;
         if (!TextUtils.isEmpty(depositStr)) {
+            String sanitized = depositStr.replace(",", "").replace(".", "").replace(" ", "");
             try {
-                deposit = Double.parseDouble(depositStr);
+                deposit = Double.parseDouble(sanitized);
+                if (deposit < 0) {
+                    tilDeposit.setError("Số tiền cọc không được âm");
+                    return;
+                }
             } catch (NumberFormatException e) {
                 tilDeposit.setError("Số tiền cọc không hợp lệ");
                 return;

@@ -90,8 +90,10 @@ public class XuLyPhanHoiActivity extends BaseActivity {
 
     private void loadFeedbacks() {
         List<PhanHoi> all = phanHoiDataSource.layTatCaTheoQuanLy(managerId);
+        if (all == null) all = new ArrayList<>();
         List<PhanHoi> filtered = new ArrayList<>();
         for (PhanHoi ph : all) {
+            if (ph == null) continue;
             if ("ALL".equals(currentStatusFilter) || currentStatusFilter.equals(ph.getTrangThaiXuLy())) {
                 filtered.add(ph);
             }
@@ -108,6 +110,7 @@ public class XuLyPhanHoiActivity extends BaseActivity {
     }
 
     private void showStatusUpdateDialog(PhanHoi ph) {
+        if (isFinishing() || isDestroyed() || ph == null) return;
         String[] options = {"Chờ xử lý", "Đang sửa chữa", "Đã hoàn tất"};
         int checkedItem = 0;
         if ("DANG_SUA".equals(ph.getTrangThaiXuLy())) checkedItem = 1;

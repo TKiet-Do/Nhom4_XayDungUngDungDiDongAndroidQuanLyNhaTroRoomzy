@@ -115,16 +115,20 @@ public class DanhSachHopDongActivity extends BaseActivity {
         } else {
             List<HopDong> all = hopDongDataSource.layTatCaTheoQuanLy(managerId);
             list = new ArrayList<>();
-            for (HopDong hd : all) {
-                if (currentFilter == 1 && "HIEU_LUC".equals(hd.getTrangThai())) {
-                    list.add(hd);
-                } else if (currentFilter == 3 && "THANH_LY".equals(hd.getTrangThai())) {
-                    list.add(hd);
-                } else if (currentFilter == 0) {
-                    list.add(hd);
+            if (all != null) {
+                for (HopDong hd : all) {
+                    if (hd == null) continue;
+                    if (currentFilter == 1 && "HIEU_LUC".equals(hd.getTrangThai())) {
+                        list.add(hd);
+                    } else if (currentFilter == 3 && "THANH_LY".equals(hd.getTrangThai())) {
+                        list.add(hd);
+                    } else if (currentFilter == 0) {
+                        list.add(hd);
+                    }
                 }
             }
         }
+        if (list == null) list = new ArrayList<>();
 
         adapter.updateData(list);
         if (list.isEmpty()) {
@@ -137,6 +141,7 @@ public class DanhSachHopDongActivity extends BaseActivity {
     }
 
     private void confirmLiquidate(HopDong hd) {
+        if (isFinishing() || isDestroyed() || hd == null) return;
         new AlertDialog.Builder(this)
                 .setTitle("Thanh lý hợp đồng")
                 .setMessage("Bạn có chắc chắn muốn thanh lý hợp đồng phòng " + hd.getTenPhong() + "? Phòng sẽ tự động chuyển về trạng thái 'TRỐNG'.")

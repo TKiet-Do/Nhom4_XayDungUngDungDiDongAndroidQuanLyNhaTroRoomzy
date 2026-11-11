@@ -69,13 +69,15 @@ public class TaiKhoanDataSource {
         Cursor cursor = db.query(DBHelper.TABLE_TAIKHOAN, null,
                 DBHelper.FIELD_TAIKHOAN_TEN_DANG_NHAP + " = ? AND " + DBHelper.FIELD_TAIKHOAN_TRANG_THAI + " = ?",
                 new String[]{tenDangNhap, "HOAT_DONG"}, null, null, null);
-        if (cursor != null && cursor.moveToFirst()) {
-            String hashedPassword = cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_MAT_KHAU));
-            BCrypt.Result result = BCrypt.verifyer().verify(matKhau.toCharArray(), hashedPassword);
-            if (result.verified) {
-                TaiKhoan tk = cursorToTaiKhoan(cursor);
-                cursor.close();
-                return tk;
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                String hashedPassword = cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_MAT_KHAU));
+                BCrypt.Result result = BCrypt.verifyer().verify(matKhau.toCharArray(), hashedPassword);
+                if (result.verified) {
+                    TaiKhoan tk = cursorToTaiKhoan(cursor);
+                    cursor.close();
+                    return tk;
+                }
             }
             cursor.close();
         }
@@ -96,8 +98,10 @@ public class TaiKhoanDataSource {
         Cursor cursor = db.query(DBHelper.TABLE_TAIKHOAN, null,
                 DBHelper.FIELD_TAIKHOAN_ID + " = ?", new String[]{String.valueOf(id)}, null, null, null);
         TaiKhoan tk = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            tk = cursorToTaiKhoan(cursor);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                tk = cursorToTaiKhoan(cursor);
+            }
             cursor.close();
         }
         return tk;
@@ -108,8 +112,10 @@ public class TaiKhoanDataSource {
         Cursor cursor = db.query(DBHelper.TABLE_TAIKHOAN, null,
                 DBHelper.FIELD_TAIKHOAN_SO_DIEN_THOAI + " = ?", new String[]{soDienThoai}, null, null, null);
         TaiKhoan tk = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            tk = cursorToTaiKhoan(cursor);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                tk = cursorToTaiKhoan(cursor);
+            }
             cursor.close();
         }
         return tk;
@@ -121,8 +127,10 @@ public class TaiKhoanDataSource {
                 DBHelper.FIELD_TAIKHOAN_EMAIL + " = ? OR " + DBHelper.FIELD_TAIKHOAN_SO_DIEN_THOAI + " = ? OR " + DBHelper.FIELD_TAIKHOAN_TEN_DANG_NHAP + " = ?",
                 new String[]{input, input, input}, null, null, null);
         TaiKhoan tk = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            tk = cursorToTaiKhoan(cursor);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                tk = cursorToTaiKhoan(cursor);
+            }
             cursor.close();
         }
         return tk;
@@ -140,25 +148,29 @@ public class TaiKhoanDataSource {
         SQLiteDatabase db = getDb();
         Cursor cursor = db.query(DBHelper.TABLE_TAIKHOAN, new String[]{DBHelper.FIELD_TAIKHOAN_MA_OTP, DBHelper.FIELD_TAIKHOAN_THOI_GIAN_OTP},
                 DBHelper.FIELD_TAIKHOAN_ID + " = ?", new String[]{String.valueOf(id)}, null, null, null);
-        if (cursor != null && cursor.moveToFirst()) {
-            String maOtp = cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_MA_OTP));
-            String thoiGian = cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_THOI_GIAN_OTP));
-            cursor.close();
-            if (maOtp != null && maOtp.equals(otp)) {
-                long otpTime = 0;
-                try {
-                    otpTime = java.text.SimpleDateFormat.getDateTimeInstance().parse(thoiGian).getTime();
-                } catch (Exception e) {
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                String maOtp = cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_MA_OTP));
+                String thoiGian = cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_TAIKHOAN_THOI_GIAN_OTP));
+                cursor.close();
+                if (maOtp != null && maOtp.equals(otp)) {
+                    long otpTime = 0;
                     try {
-                        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault());
-                        otpTime = sdf.parse(thoiGian).getTime();
-                    } catch (Exception ex) {
-                        return false;
+                        otpTime = java.text.SimpleDateFormat.getDateTimeInstance().parse(thoiGian).getTime();
+                    } catch (Exception e) {
+                        try {
+                            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault());
+                            otpTime = sdf.parse(thoiGian).getTime();
+                        } catch (Exception ex) {
+                            return false;
+                        }
                     }
+                    long now = System.currentTimeMillis();
+                    return (now - otpTime) <= 5 * 60 * 1000;
                 }
-                long now = System.currentTimeMillis();
-                return (now - otpTime) <= 5 * 60 * 1000;
+                return false;
             }
+            cursor.close();
         }
         return false;
     }
@@ -167,13 +179,17 @@ public class TaiKhoanDataSource {
         SQLiteDatabase db = getDb();
         Cursor cursor = db.query(DBHelper.TABLE_TAIKHOAN, new String[]{DBHelper.FIELD_TAIKHOAN_MAT_KHAU},
                 DBHelper.FIELD_TAIKHOAN_ID + " = ?", new String[]{String.valueOf(id)}, null, null, null);
-        if (cursor != null && cursor.moveToFirst()) {
-            String hashedPassword = cursor.getString(0);
-            cursor.close();
-            BCrypt.Result result = BCrypt.verifyer().verify(matKhauCu.toCharArray(), hashedPassword);
-            if (result.verified) {
-                return datLaiMatKhau(id, matKhauMoi);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                String hashedPassword = cursor.getString(0);
+                cursor.close();
+                BCrypt.Result result = BCrypt.verifyer().verify(matKhauCu.toCharArray(), hashedPassword);
+                if (result.verified) {
+                    return datLaiMatKhau(id, matKhauMoi);
+                }
+                return false;
             }
+            cursor.close();
         }
         return false;
     }
@@ -201,8 +217,10 @@ public class TaiKhoanDataSource {
         SQLiteDatabase db = getDb();
         Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + DBHelper.TABLE_TAIKHOAN, null);
         int count = 0;
-        if (cursor != null && cursor.moveToFirst()) {
-            count = cursor.getInt(0);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                count = cursor.getInt(0);
+            }
             cursor.close();
         }
         return count;

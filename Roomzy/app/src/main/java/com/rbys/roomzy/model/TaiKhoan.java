@@ -59,6 +59,19 @@ public class TaiKhoan implements Serializable {
     public void setThoiGianOtp(String thoiGianOtp) { this.thoiGianOtp = thoiGianOtp; }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        TaiKhoan taiKhoan = (TaiKhoan) o;
+        return id == taiKhoan.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+
+    @Override
     public String toString() {
         return id + "\t" + tenDangNhap + "\t" + hoTen + "\t" + vaiTro;
     }

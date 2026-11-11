@@ -117,7 +117,7 @@ public class HoSoCaNhanActivity extends BaseActivity {
                 ktDataSource.capNhat(kt);
             }
             tvUserFullName.setText(fullName);
-            tvAvatarInitial.setText(String.valueOf(fullName.charAt(0)).toUpperCase());
+            tvAvatarInitial.setText(!TextUtils.isEmpty(fullName) ? String.valueOf(fullName.charAt(0)).toUpperCase() : "U");
             Toast.makeText(this, "Cập nhật hồ sơ thành công!", Toast.LENGTH_SHORT).show();
         } else {
             Toast.makeText(this, "Cập nhật thất bại, vui lòng thử lại!", Toast.LENGTH_SHORT).show();

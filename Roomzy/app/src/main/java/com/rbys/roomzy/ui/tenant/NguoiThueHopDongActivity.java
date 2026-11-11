@@ -46,8 +46,13 @@ public class NguoiThueHopDongActivity extends BaseActivity {
         taiKhoanDataSource = new TaiKhoanDataSource(this);
 
         initViews();
-        loadContract();
         btnBack.setOnClickListener(v -> finish());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadContract();
     }
 
     private void initViews() {

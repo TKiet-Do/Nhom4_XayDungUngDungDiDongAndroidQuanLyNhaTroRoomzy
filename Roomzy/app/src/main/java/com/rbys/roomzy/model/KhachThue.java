@@ -52,6 +52,19 @@ public class KhachThue implements Serializable {
     public void setTenPhong(String tenPhong) { this.tenPhong = tenPhong; }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        KhachThue khachThue = (KhachThue) o;
+        return id == khachThue.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+
+    @Override
     public String toString() {
         return hoVaTen + " - " + soDienThoai + (tenPhong != null ? " (" + tenPhong + ")" : "");
     }

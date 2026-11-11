@@ -74,6 +74,7 @@ public class QuanLyTaiKhoanNguoiThueActivity extends BaseActivity {
         adapter = new TenantAccountAdapter(new ArrayList<>(), new TenantAccountAdapter.OnActionListener() {
             @Override
             public void onToggleStatus(TaiKhoan tk) {
+                if (isFinishing() || isDestroyed() || tk == null) return;
                 String newStatus = "HOAT_DONG".equals(tk.getTrangThai()) ? "BI_KHOA" : "HOAT_DONG";
                 String action = "HOAT_DONG".equals(newStatus) ? "mở khóa" : "khóa";
                 new AlertDialog.Builder(QuanLyTaiKhoanNguoiThueActivity.this)
@@ -100,18 +101,24 @@ public class QuanLyTaiKhoanNguoiThueActivity extends BaseActivity {
 
     private void loadAccounts() {
         List<TaiKhoan> list = taiKhoanDataSource.layTatCaNguoiThue();
-        adapter.updateData(list, khachThueDataSource);
-        if (list.isEmpty()) {
-            tvEmpty.setVisibility(View.VISIBLE);
-            rvTaiKhoan.setVisibility(View.GONE);
-        } else {
-            tvEmpty.setVisibility(View.GONE);
-            rvTaiKhoan.setVisibility(View.VISIBLE);
+        if (list == null) list = new ArrayList<>();
+        if (adapter != null) adapter.updateData(list, khachThueDataSource);
+        if (tvEmpty != null && rvTaiKhoan != null) {
+            if (list.isEmpty()) {
+                tvEmpty.setVisibility(View.VISIBLE);
+                rvTaiKhoan.setVisibility(View.GONE);
+            } else {
+                tvEmpty.setVisibility(View.GONE);
+                rvTaiKhoan.setVisibility(View.VISIBLE);
+            }
         }
-        tvAccountCount.setText(list.size() + " tài khoản người thuê");
+        if (tvAccountCount != null) {
+            tvAccountCount.setText(list.size() + " tài khoản người thuê");
+        }
     }
 
     private void showCapTaiKhoanDialog() {
+        if (isFinishing() || isDestroyed()) return;
         View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_cap_tai_khoan, null);
         TextInputEditText etHoTen = dialogView.findViewById(R.id.etHoTen);
         TextInputEditText etSdt = dialogView.findViewById(R.id.etSoDienThoai);

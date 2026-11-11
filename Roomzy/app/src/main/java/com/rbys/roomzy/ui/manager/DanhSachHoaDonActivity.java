@@ -105,8 +105,10 @@ public class DanhSachHoaDonActivity extends BaseActivity {
 
     private void loadInvoices() {
         List<HoaDon> all = hoaDonDataSource.layTatCaTheoQuanLy(managerId);
+        if (all == null) all = new ArrayList<>();
         List<HoaDon> filtered = new ArrayList<>();
         for (HoaDon hd : all) {
+            if (hd == null) continue;
             if ("ALL".equals(currentStatusFilter) || currentStatusFilter.equals(hd.getTrangThaiThanhToan())) {
                 filtered.add(hd);
             }

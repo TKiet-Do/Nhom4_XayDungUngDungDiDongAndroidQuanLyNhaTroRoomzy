@@ -4,12 +4,8 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
-import com.rbys.roomzy.adapter.*;
 import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
-import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
-import com.rbys.roomzy.ui.auth.DangNhapActivity;
-
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -133,7 +129,7 @@ public class ChiTietPhongActivity extends BaseActivity {
         List<HopDong> contracts = hopDongDataSource.layTatCaTheoQuanLy(managerId);
         for (HopDong hd : contracts) {
             if (hd.getIdPhong() == roomId && "HIEU_LUC".equals(hd.getTrangThai())) {
-                tvTenantName.setText("Khách thuê: " + hd.getTenKhachThue());
+                tvTenantName.setText("Khách thuê: " + (hd.getTenKhachThue() != null ? hd.getTenKhachThue() : "--"));
                 tvContractPeriod.setText("Thời hạn: " + AppFormatUtils.formatDateRange(hd.getNgayBatDau(), hd.getNgayKetThuc()));
                 return;
             }
@@ -144,6 +140,7 @@ public class ChiTietPhongActivity extends BaseActivity {
     private void setupListeners() {
         btnBack.setOnClickListener(v -> finish());
         btnEditRoom.setOnClickListener(v -> {
+            if (currentRoom == null) return;
             Intent intent = new Intent(this, ThemSuaPhongActivity.class);
             Bundle bundle = new Bundle();
             bundle.putInt("room_id", roomId);
@@ -153,6 +150,7 @@ public class ChiTietPhongActivity extends BaseActivity {
         });
 
         btnCreateContract.setOnClickListener(v -> {
+            if (currentRoom == null) return;
             Intent intent = new Intent(this, LapHopDongActivity.class);
             Bundle bundle = new Bundle();
             bundle.putInt("room_id", roomId);
@@ -165,6 +163,9 @@ public class ChiTietPhongActivity extends BaseActivity {
     }
 
     private void handleDeleteRoom() {
+        if (isFinishing() || isDestroyed()) return;
+        if (currentRoom == null) return;
+
         if (phongTroDataSource.coHopDongHieuLuc(roomId)) {
             new AlertDialog.Builder(this)
                     .setTitle("Không thể xóa phòng")

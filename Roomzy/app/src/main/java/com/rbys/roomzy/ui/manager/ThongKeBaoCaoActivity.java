@@ -76,6 +76,7 @@ public class ThongKeBaoCaoActivity extends BaseActivity {
 
     private void setupFilterSpinner() {
         allInvoices = hoaDonDataSource.layTatCaTheoQuanLy(managerId);
+        if (allInvoices == null) allInvoices = new ArrayList<>();
         monthList.clear();
         rawMonthList.clear();
 
@@ -166,9 +167,11 @@ public class ThongKeBaoCaoActivity extends BaseActivity {
 
         List<HopDong> contracts = hopDongDataSource.layTatCaTheoQuanLy(managerId);
         double totalDeposits = 0;
-        for (HopDong hd : contracts) {
-            if ("HIEU_LUC".equals(hd.getTrangThai())) {
-                totalDeposits += hd.getTienDatCoc();
+        if (contracts != null) {
+            for (HopDong hd : contracts) {
+                if (hd != null && "HIEU_LUC".equals(hd.getTrangThai())) {
+                    totalDeposits += hd.getTienDatCoc();
+                }
             }
         }
         tvTotalDeposits.setText(AppFormatUtils.formatCurrency(totalDeposits));

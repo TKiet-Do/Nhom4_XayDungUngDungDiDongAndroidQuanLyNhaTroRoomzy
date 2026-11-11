@@ -101,6 +101,7 @@ public class QuenMatKhauActivity extends BaseActivity {
         com.rbys.roomzy.util.EmailHelper.sendOtpEmail(recipientEmail, otp, new com.rbys.roomzy.util.EmailHelper.EmailCallback() {
             @Override
             public void onSuccess() {
+                if (isFinishing() || isDestroyed()) return;
                 Toast.makeText(QuenMatKhauActivity.this, "Đã gửi mã OTP tới " + finalEmail, Toast.LENGTH_LONG).show();
 
                 Intent intent = new Intent(QuenMatKhauActivity.this, XacThucOtpActivity.class);
@@ -115,6 +116,7 @@ public class QuenMatKhauActivity extends BaseActivity {
 
             @Override
             public void onError(String errorMessage) {
+                if (isFinishing() || isDestroyed()) return;
                 btnSendOtp.setEnabled(true);
                 btnSendOtp.setText("GỬI MÃ XÁC THỰC OTP");
                 Toast.makeText(QuenMatKhauActivity.this, "Gửi mail thất bại: " + errorMessage + ". Mã OTP test: " + otp, Toast.LENGTH_LONG).show();

@@ -53,6 +53,19 @@ public class PhongTro implements Serializable {
     public void setGhiChu(String ghiChu) { this.ghiChu = ghiChu; }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        PhongTro phongTro = (PhongTro) o;
+        return id == phongTro.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+
+    @Override
     public String toString() {
         return soPhong + " - " + (long) giaThueGoc + " VNĐ (" + trangThai + ")";
     }

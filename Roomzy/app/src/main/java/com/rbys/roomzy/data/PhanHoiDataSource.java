@@ -122,8 +122,10 @@ public class PhanHoiDataSource {
                         "WHERE p." + DBHelper.FIELD_PHONGTRO_ID_QUAN_LY + " = ? AND ph." + DBHelper.FIELD_PHANHOI_TRANG_THAI_XU_LY + " = 'CHO_XU_LY'",
                 new String[]{String.valueOf(idQuanLy)});
         int count = 0;
-        if (cursor != null && cursor.moveToFirst()) {
-            count = cursor.getInt(0);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                count = cursor.getInt(0);
+            }
             cursor.close();
         }
         return count;

@@ -110,8 +110,10 @@ public class PhongTroDataSource {
         Cursor cursor = db.query(DBHelper.TABLE_PHONGTRO, null,
                 DBHelper.FIELD_PHONGTRO_ID + " = ?", new String[]{String.valueOf(id)}, null, null, null);
         PhongTro pt = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            pt = cursorToPhongTro(cursor);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                pt = cursorToPhongTro(cursor);
+            }
             cursor.close();
         }
         return pt;
@@ -123,8 +125,10 @@ public class PhongTroDataSource {
                 DBHelper.FIELD_PHONGTRO_ID + " = ? AND " + DBHelper.FIELD_PHONGTRO_ID_QUAN_LY + " = ?",
                 new String[]{String.valueOf(id), String.valueOf(idQuanLy)}, null, null, null);
         PhongTro pt = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            pt = cursorToPhongTro(cursor);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                pt = cursorToPhongTro(cursor);
+            }
             cursor.close();
         }
         return pt;
@@ -182,8 +186,10 @@ public class PhongTroDataSource {
                 "SELECT COUNT(*) FROM " + DBHelper.TABLE_PHONGTRO + " WHERE " + DBHelper.FIELD_PHONGTRO_ID_QUAN_LY + " = ? AND " + DBHelper.FIELD_PHONGTRO_TRANG_THAI + " = ?",
                 new String[]{String.valueOf(idQuanLy), trangThai});
         int count = 0;
-        if (cursor != null && cursor.moveToFirst()) {
-            count = cursor.getInt(0);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                count = cursor.getInt(0);
+            }
             cursor.close();
         }
         return count;
@@ -195,8 +201,10 @@ public class PhongTroDataSource {
                 "SELECT COUNT(*) FROM " + DBHelper.TABLE_PHONGTRO + " WHERE " + DBHelper.FIELD_PHONGTRO_ID_QUAN_LY + " = ?",
                 new String[]{String.valueOf(idQuanLy)});
         int count = 0;
-        if (cursor != null && cursor.moveToFirst()) {
-            count = cursor.getInt(0);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                count = cursor.getInt(0);
+            }
             cursor.close();
         }
         return count;

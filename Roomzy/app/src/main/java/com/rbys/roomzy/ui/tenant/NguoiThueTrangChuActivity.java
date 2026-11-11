@@ -30,7 +30,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
     private TextView tvWelcomeTenant, tvRoomInfo;
     private TextView tvLandlordName, tvLandlordPhone;
     private MaterialButton btnCallLandlord, btnSmsLandlord;
-    private MaterialCardView cardLatestInvoice, cardRoomDetails, cardRecentFeedback;
+    private MaterialCardView cardLatestInvoice, cardRoomDetails, cardRecentFeedback, cardNewInvoiceNotification;
     private View cardMenuTenantContract, cardMenuTenantInvoices, cardMenuSendFeedback, cardMenuTenantServices;
     private TextView tvPaymentHistoryLink;
     private BottomNavigationView bottomNavTenant;
@@ -41,7 +41,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
     private TextView tvRoomRent, tvDepositAmount, tvRoomAreaCapacity, tvContractPeriod, tvRoomAmenities;
     private TextView tvRecentFeedbackStatus, tvRecentFeedbackTitle, tvRecentFeedbackDate;
     private TextView tvServiceRates;
-    private ImageButton btnProfile;
+    private ImageButton btnProfile, btnNotification;
 
     private SessionManager sessionManager;
     private KhachThueDataSource khachThueDataSource;
@@ -103,6 +103,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
         cardLatestInvoice = findViewById(R.id.cardLatestInvoice);
         cardRoomDetails = findViewById(R.id.cardRoomDetails);
         cardRecentFeedback = findViewById(R.id.cardRecentFeedback);
+        cardNewInvoiceNotification = findViewById(R.id.cardNewInvoiceNotification);
 
         cardMenuTenantContract = findViewById(R.id.cardMenuTenantContract);
         cardMenuTenantInvoices = findViewById(R.id.cardMenuTenantInvoices);
@@ -127,6 +128,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
 
         tvServiceRates = findViewById(R.id.tvServiceRates);
         btnProfile = findViewById(R.id.btnProfile);
+        btnNotification = findViewById(R.id.btnNotification);
 
         tvWelcomeTenant.setText("Xin chào, " + sessionManager.getFullName());
     }
@@ -206,47 +208,61 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
 
     private void loadServices(int managerId) {
         List<DichVu> services = dichVuDataSource.layTatCa(managerId);
-        if (!services.isEmpty()) {
+        if (services != null && !services.isEmpty()) {
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < services.size(); i++) {
                 DichVu dv = services.get(i);
-                sb.append("• ").append(dv.getTenDichVu()).append(": ")
+                if (dv == null) continue;
+                sb.append("• ").append(dv.getTenDichVu() != null ? dv.getTenDichVu() : "").append(": ")
                   .append(AppFormatUtils.formatCurrency(dv.getDonGia())).append(" / ")
-                  .append(dv.getDonViTinh());
+                  .append(dv.getDonViTinh() != null ? dv.getDonViTinh() : "");
                 if (i < services.size() - 1) sb.append("\n");
             }
-            tvServiceRates.setText(sb.toString());
+            if (tvServiceRates != null) tvServiceRates.setText(sb.toString());
         }
     }
 
     private void loadLatestInvoice(int contractId) {
         List<HoaDon> invoices = hoaDonDataSource.layTheoHopDong(contractId);
-        if (!invoices.isEmpty()) {
+        if (invoices != null && !invoices.isEmpty()) {
             latestInvoice = invoices.get(0);
             if (cardLatestInvoice != null) cardLatestInvoice.setVisibility(View.VISIBLE);
-            tvLatestInvoiceMonth.setText("Kỳ cước: " + AppFormatUtils.formatMonth(latestInvoice.getThangNam()));
-            tvLatestInvoiceTotal.setText(AppFormatUtils.formatCurrency(latestInvoice.getTongTien()));
+            if (tvLatestInvoiceMonth != null && latestInvoice != null) {
+                tvLatestInvoiceMonth.setText("Kỳ cước: " + AppFormatUtils.formatMonth(latestInvoice.getThangNam()));
+            }
+            if (tvLatestInvoiceTotal != null && latestInvoice != null) {
+                tvLatestInvoiceTotal.setText(AppFormatUtils.formatCurrency(latestInvoice.getTongTien()));
+            }
 
             double elecUsage = 0;
             double waterUsage = 0;
-            List<ChiTietHoaDon> details = hoaDonDataSource.layChiTiet(latestInvoice.getId());
-            for (ChiTietHoaDon ct : details) {
-                if (ct.getDonViTinh() != null && ct.getDonViTinh().equalsIgnoreCase("kWh")) {
-                    elecUsage = ct.getSoLuong();
-                } else if (ct.getDonViTinh() != null && ct.getDonViTinh().toLowerCase().contains("khối")) {
-                    waterUsage = ct.getSoLuong();
+            if (latestInvoice != null) {
+                List<ChiTietHoaDon> details = hoaDonDataSource.layChiTiet(latestInvoice.getId());
+                if (details != null) {
+                    for (ChiTietHoaDon ct : details) {
+                        if (ct == null) continue;
+                        if (ct.getDonViTinh() != null && ct.getDonViTinh().equalsIgnoreCase("kWh")) {
+                            elecUsage = ct.getSoLuong();
+                        } else if (ct.getDonViTinh() != null && ct.getDonViTinh().toLowerCase().contains("khối")) {
+                            waterUsage = ct.getSoLuong();
+                        }
+                    }
                 }
             }
-            tvLatestInvoiceDetail.setText("Điện: " + (long) elecUsage + " kWh • Nước: " + (long) waterUsage + " m³");
+            if (tvLatestInvoiceDetail != null) {
+                tvLatestInvoiceDetail.setText("Điện: " + (long) elecUsage + " kWh • Nước: " + (long) waterUsage + " m³");
+            }
 
-            if ("DA_THU".equals(latestInvoice.getTrangThaiThanhToan())) {
-                tvLatestInvoiceStatus.setText("ĐÃ THANH TOÁN");
-                tvLatestInvoiceStatus.setTextColor(getColor(R.color.status_green_text));
-                tvLatestInvoiceStatus.setBackgroundResource(R.drawable.bg_status_green);
-            } else {
-                tvLatestInvoiceStatus.setText("CHƯA THANH TOÁN");
-                tvLatestInvoiceStatus.setTextColor(getColor(R.color.status_orange_text));
-                tvLatestInvoiceStatus.setBackgroundResource(R.drawable.bg_status_orange);
+            if (tvLatestInvoiceStatus != null && latestInvoice != null) {
+                if ("DA_THU".equals(latestInvoice.getTrangThaiThanhToan())) {
+                    tvLatestInvoiceStatus.setText("ĐÃ THANH TOÁN");
+                    tvLatestInvoiceStatus.setTextColor(getColor(R.color.status_green_text));
+                    tvLatestInvoiceStatus.setBackgroundResource(R.drawable.bg_status_green);
+                } else {
+                    tvLatestInvoiceStatus.setText("CHƯA THANH TOÁN");
+                    tvLatestInvoiceStatus.setTextColor(getColor(R.color.status_orange_text));
+                    tvLatestInvoiceStatus.setBackgroundResource(R.drawable.bg_status_orange);
+                }
             }
         } else {
             if (cardLatestInvoice != null) cardLatestInvoice.setVisibility(View.GONE);
@@ -255,25 +271,29 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
 
     private void loadRecentFeedback(int tenantId) {
         List<PhanHoi> feedbacks = phanHoiDataSource.layTheoKhachThue(tenantId);
-        if (!feedbacks.isEmpty()) {
+        if (feedbacks != null && !feedbacks.isEmpty()) {
             PhanHoi recent = feedbacks.get(0);
-            if (cardRecentFeedback != null) cardRecentFeedback.setVisibility(View.VISIBLE);
-            tvRecentFeedbackTitle.setText(recent.getTieuDe());
-            tvRecentFeedbackDate.setText("Ngày gửi: " + AppFormatUtils.formatDateTime(recent.getNgayGui()));
+            if (recent != null) {
+                if (cardRecentFeedback != null) cardRecentFeedback.setVisibility(View.VISIBLE);
+                if (tvRecentFeedbackTitle != null) tvRecentFeedbackTitle.setText(recent.getTieuDe());
+                if (tvRecentFeedbackDate != null) tvRecentFeedbackDate.setText("Ngày gửi: " + AppFormatUtils.formatDateTime(recent.getNgayGui()));
 
-            String status = recent.getTrangThaiXuLy();
-            if ("HOAN_TAT".equals(status)) {
-                tvRecentFeedbackStatus.setText("ĐÃ XỬ LÝ XONG");
-                tvRecentFeedbackStatus.setTextColor(getColor(R.color.status_green_text));
-                tvRecentFeedbackStatus.setBackgroundResource(R.drawable.bg_status_green);
-            } else if ("DANG_SUA".equals(status)) {
-                tvRecentFeedbackStatus.setText("ĐANG SỬA CHỮA");
-                tvRecentFeedbackStatus.setTextColor(getColor(R.color.status_blue_text));
-                tvRecentFeedbackStatus.setBackgroundResource(R.drawable.bg_status_blue);
-            } else {
-                tvRecentFeedbackStatus.setText("CHỜ TIẾP NHẬN");
-                tvRecentFeedbackStatus.setTextColor(getColor(R.color.status_orange_text));
-                tvRecentFeedbackStatus.setBackgroundResource(R.drawable.bg_status_orange);
+                String status = recent.getTrangThaiXuLy();
+                if (tvRecentFeedbackStatus != null) {
+                    if ("HOAN_TAT".equals(status)) {
+                        tvRecentFeedbackStatus.setText("ĐÃ XỬ LÝ XONG");
+                        tvRecentFeedbackStatus.setTextColor(getColor(R.color.status_green_text));
+                        tvRecentFeedbackStatus.setBackgroundResource(R.drawable.bg_status_green);
+                    } else if ("DANG_SUA".equals(status)) {
+                        tvRecentFeedbackStatus.setText("ĐANG SỬA CHỮA");
+                        tvRecentFeedbackStatus.setTextColor(getColor(R.color.status_blue_text));
+                        tvRecentFeedbackStatus.setBackgroundResource(R.drawable.bg_status_blue);
+                    } else {
+                        tvRecentFeedbackStatus.setText("CHỜ TIẾP NHẬN");
+                        tvRecentFeedbackStatus.setTextColor(getColor(R.color.status_orange_text));
+                        tvRecentFeedbackStatus.setBackgroundResource(R.drawable.bg_status_orange);
+                    }
+                }
             }
         } else {
             if (cardRecentFeedback != null) cardRecentFeedback.setVisibility(View.GONE);
@@ -289,9 +309,13 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
         if (btnCallLandlord != null) {
             btnCallLandlord.setOnClickListener(v -> {
                 if (landlordPhoneNumber != null && !landlordPhoneNumber.isEmpty()) {
-                    Intent intent = new Intent(Intent.ACTION_DIAL);
-                    intent.setData(Uri.parse("tel:" + landlordPhoneNumber));
-                    startActivity(intent);
+                    try {
+                        Intent intent = new Intent(Intent.ACTION_DIAL);
+                        intent.setData(Uri.parse("tel:" + landlordPhoneNumber));
+                        startActivity(intent);
+                    } catch (Exception e) {
+                        Toast.makeText(this, "Không tìm thấy ứng dụng gọi điện trên thiết bị", Toast.LENGTH_SHORT).show();
+                    }
                 } else {
                     Toast.makeText(this, "Chưa có số điện thoại của chủ trọ", Toast.LENGTH_SHORT).show();
                 }
@@ -301,9 +325,13 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
         if (btnSmsLandlord != null) {
             btnSmsLandlord.setOnClickListener(v -> {
                 if (landlordPhoneNumber != null && !landlordPhoneNumber.isEmpty()) {
-                    Intent intent = new Intent(Intent.ACTION_SENDTO);
-                    intent.setData(Uri.parse("smsto:" + landlordPhoneNumber));
-                    startActivity(intent);
+                    try {
+                        Intent intent = new Intent(Intent.ACTION_SENDTO);
+                        intent.setData(Uri.parse("smsto:" + landlordPhoneNumber));
+                        startActivity(intent);
+                    } catch (Exception e) {
+                        Toast.makeText(this, "Không tìm thấy ứng dụng nhắn tin trên thiết bị", Toast.LENGTH_SHORT).show();
+                    }
                 } else {
                     Toast.makeText(this, "Chưa có số điện thoại của chủ trọ", Toast.LENGTH_SHORT).show();
                 }
@@ -320,13 +348,53 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
             });
         }
 
-        btnViewInvoiceDetail.setOnClickListener(v -> {
-            if (latestInvoice != null) {
-                Intent intent = new Intent(this, ChiTietHoaDonActivity.class);
-                intent.putExtra("invoice_id", latestInvoice.getId());
-                startActivity(intent);
-            }
-        });
+        if (btnNotification != null) {
+            btnNotification.setOnClickListener(v -> {
+                if (latestInvoice != null) {
+                    Intent intent = new Intent(this, ChiTietHoaDonActivity.class);
+                    intent.putExtra("invoice_id", latestInvoice.getId());
+                    startActivity(intent);
+                } else {
+                    Intent intent = new Intent(this, NguoiThueHoaDonActivity.class);
+                    if (activeContract != null) {
+                        intent.putExtra("contract_id", activeContract.getId());
+                    }
+                    startActivity(intent);
+                }
+            });
+        }
+
+        if (cardNewInvoiceNotification != null) {
+            cardNewInvoiceNotification.setOnClickListener(v -> {
+                if (latestInvoice != null) {
+                    Intent intent = new Intent(this, ChiTietHoaDonActivity.class);
+                    intent.putExtra("invoice_id", latestInvoice.getId());
+                    startActivity(intent);
+                } else {
+                    Intent intent = new Intent(this, NguoiThueHoaDonActivity.class);
+                    if (activeContract != null) {
+                        intent.putExtra("contract_id", activeContract.getId());
+                    }
+                    startActivity(intent);
+                }
+            });
+        }
+
+        if (btnViewInvoiceDetail != null) {
+            btnViewInvoiceDetail.setOnClickListener(v -> {
+                if (latestInvoice != null) {
+                    Intent intent = new Intent(this, ChiTietHoaDonActivity.class);
+                    intent.putExtra("invoice_id", latestInvoice.getId());
+                    startActivity(intent);
+                } else {
+                    Intent intent = new Intent(this, NguoiThueHoaDonActivity.class);
+                    if (activeContract != null) {
+                        intent.putExtra("contract_id", activeContract.getId());
+                    }
+                    startActivity(intent);
+                }
+            });
+        }
 
         if (cardMenuTenantContract != null) {
             cardMenuTenantContract.setOnClickListener(v -> {

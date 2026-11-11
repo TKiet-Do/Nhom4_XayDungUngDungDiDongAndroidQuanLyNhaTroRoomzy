@@ -4,12 +4,7 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
-import com.rbys.roomzy.adapter.*;
 import com.rbys.roomzy.util.AppFormatUtils;
-import com.rbys.roomzy.util.SessionManager;
-import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
-import com.rbys.roomzy.ui.auth.DangNhapActivity;
-
 
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -96,6 +91,9 @@ public class ThemSuaKhachThueActivity extends BaseActivity {
             etCccd.setText(currentTenant.getSoCccd());
             etHometown.setText(currentTenant.getQueQuan());
             etBirthday.setText(AppFormatUtils.formatDate(currentTenant.getNgaySinh()));
+        } else if (tenantId > 0) {
+            Toast.makeText(this, "Không tìm thấy hồ sơ khách thuê!", Toast.LENGTH_SHORT).show();
+            finish();
         }
     }
 
@@ -143,6 +141,15 @@ public class ThemSuaKhachThueActivity extends BaseActivity {
         birthday = AppFormatUtils.toIsoDate(birthday);
 
         if (tenantId > 0) {
+            if (currentTenant == null) {
+                currentTenant = khachThueDataSource.layTheoId(tenantId);
+            }
+            if (currentTenant == null) {
+                Toast.makeText(this, "Hồ sơ khách thuê không tồn tại!", Toast.LENGTH_SHORT).show();
+                finish();
+                return;
+            }
+
             currentTenant.setHoVaTen(fullName);
             currentTenant.setSoDienThoai(phone);
             currentTenant.setSoCccd(cccd);
@@ -169,6 +176,9 @@ public class ThemSuaKhachThueActivity extends BaseActivity {
     }
 
     private void handleDelete() {
+        if (isFinishing() || isDestroyed()) return;
+        if (tenantId <= 0) return;
+
         if (khachThueDataSource.coHopDongHieuLuc(tenantId)) {
             new AlertDialog.Builder(this)
                     .setTitle("Không thể xóa khách thuê")

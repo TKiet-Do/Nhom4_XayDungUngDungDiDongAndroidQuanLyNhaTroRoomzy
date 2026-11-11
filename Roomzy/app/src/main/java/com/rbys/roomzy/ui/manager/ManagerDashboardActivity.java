@@ -247,55 +247,82 @@ public class ManagerDashboardActivity extends BaseActivity {
             });
         }
 
-        btnProfile.setOnClickListener(v -> {
-            Intent intent = new Intent(this, HoSoCaNhanActivity.class);
-            startActivity(intent);
-        });
+        if (btnProfile != null) {
+            btnProfile.setOnClickListener(v -> {
+                Intent intent = new Intent(this, HoSoCaNhanActivity.class);
+                startActivity(intent);
+            });
+        }
 
-        cardMenuRooms.setOnClickListener(v -> {
-            Intent intent = new Intent(this, DanhSachPhongActivity.class);
-            startActivity(intent);
-        });
+        if (btnNotificationManager != null) {
+            btnNotificationManager.setOnClickListener(v -> {
+                Intent intent = new Intent(this, XuLyPhanHoiActivity.class);
+                startActivity(intent);
+            });
+        }
 
-        cardMenuTenants.setOnClickListener(v -> {
-            Intent intent = new Intent(this, DanhSachKhachThueActivity.class);
-            startActivity(intent);
-        });
+        if (cardMenuRooms != null) {
+            cardMenuRooms.setOnClickListener(v -> {
+                Intent intent = new Intent(this, DanhSachPhongActivity.class);
+                startActivity(intent);
+            });
+        }
 
-        cardMenuContracts.setOnClickListener(v -> {
-            Intent intent = new Intent(this, DanhSachHopDongActivity.class);
-            startActivity(intent);
-        });
+        if (cardMenuTenants != null) {
+            cardMenuTenants.setOnClickListener(v -> {
+                Intent intent = new Intent(this, DanhSachKhachThueActivity.class);
+                startActivity(intent);
+            });
+        }
 
-        cardMenuMeters.setOnClickListener(v -> {
-            Intent intent = new Intent(this, GhiChiSoDienNuocActivity.class);
-            startActivity(intent);
-        });
+        if (cardMenuContracts != null) {
+            cardMenuContracts.setOnClickListener(v -> {
+                Intent intent = new Intent(this, DanhSachHopDongActivity.class);
+                startActivity(intent);
+            });
+        }
 
-        cardMenuInvoices.setOnClickListener(v -> {
-            Intent intent = new Intent(this, DanhSachHoaDonActivity.class);
-            startActivity(intent);
-        });
+        if (cardMenuMeters != null) {
+            cardMenuMeters.setOnClickListener(v -> {
+                Intent intent = new Intent(this, GhiChiSoDienNuocActivity.class);
+                startActivity(intent);
+            });
+        }
 
-        cardUnpaidInvoicesAlert.setOnClickListener(v -> {
-            Intent intent = new Intent(this, DanhSachHoaDonActivity.class);
-            startActivity(intent);
-        });
+        if (cardMenuInvoices != null) {
+            cardMenuInvoices.setOnClickListener(v -> {
+                Intent intent = new Intent(this, DanhSachHoaDonActivity.class);
+                startActivity(intent);
+            });
+        }
 
-        cardMenuFeedback.setOnClickListener(v -> {
-            Intent intent = new Intent(this, XuLyPhanHoiActivity.class);
-            startActivity(intent);
-        });
+        if (cardUnpaidInvoicesAlert != null) {
+            cardUnpaidInvoicesAlert.setOnClickListener(v -> {
+                Intent intent = new Intent(this, DanhSachHoaDonActivity.class);
+                startActivity(intent);
+            });
+        }
 
-        cardPendingFeedbacksAlert.setOnClickListener(v -> {
-            Intent intent = new Intent(this, XuLyPhanHoiActivity.class);
-            startActivity(intent);
-        });
+        if (cardMenuFeedback != null) {
+            cardMenuFeedback.setOnClickListener(v -> {
+                Intent intent = new Intent(this, XuLyPhanHoiActivity.class);
+                startActivity(intent);
+            });
+        }
 
-        cardMenuReports.setOnClickListener(v -> {
-            Intent intent = new Intent(this, ThongKeBaoCaoActivity.class);
-            startActivity(intent);
-        });
+        if (cardPendingFeedbacksAlert != null) {
+            cardPendingFeedbacksAlert.setOnClickListener(v -> {
+                Intent intent = new Intent(this, XuLyPhanHoiActivity.class);
+                startActivity(intent);
+            });
+        }
+
+        if (cardMenuReports != null) {
+            cardMenuReports.setOnClickListener(v -> {
+                Intent intent = new Intent(this, ThongKeBaoCaoActivity.class);
+                startActivity(intent);
+            });
+        }
 
         if (cardMenuServices != null) {
             cardMenuServices.setOnClickListener(v -> {

@@ -4,11 +4,8 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.*;
 import com.rbys.roomzy.data.*;
-import com.rbys.roomzy.adapter.*;
 import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
-import com.rbys.roomzy.ui.auth.HoSoCaNhanActivity;
-import com.rbys.roomzy.ui.auth.DangNhapActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -98,7 +95,9 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
 
         List<String> labels = new ArrayList<>();
         for (HopDong hd : activeContracts) {
-            labels.add("Phòng " + hd.getTenPhong() + " (" + hd.getTenKhachThue() + ")");
+            String roomName = hd.getTenPhong() != null ? hd.getTenPhong() : "";
+            String tenantName = hd.getTenKhachThue() != null ? hd.getTenKhachThue() : "";
+            labels.add("Phòng " + roomName + " (" + tenantName + ")");
         }
         if (labels.isEmpty()) {
             labels.add("Chưa có phòng nào đang thuê");
@@ -120,11 +119,14 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
     }
 
     private void loadLastMeters(HopDong hd) {
+        if (hd == null) return;
         double[] lastMeters = hoaDonDataSource.layChiSoCuoiCungTheoPhong(hd.getIdPhong());
-        etOldElectricity.setText(String.valueOf(lastMeters[0]));
-        etOldWater.setText(String.valueOf(lastMeters[1]));
-        etNewElectricity.setText(String.valueOf(lastMeters[0]));
-        etNewWater.setText(String.valueOf(lastMeters[1]));
+        if (lastMeters != null && lastMeters.length >= 2) {
+            etOldElectricity.setText(String.valueOf(lastMeters[0]));
+            etOldWater.setText(String.valueOf(lastMeters[1]));
+            etNewElectricity.setText(String.valueOf(lastMeters[0]));
+            etNewWater.setText(String.valueOf(lastMeters[1]));
+        }
     }
 
     private void setupListeners() {
@@ -142,6 +144,8 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
         if (selectedPos < 0 || selectedPos >= activeContracts.size()) return;
 
         HopDong hd = activeContracts.get(selectedPos);
+        if (hd == null) return;
+
         String month = etMonth.getText() != null ? etMonth.getText().toString().trim() : "";
         String oldElecStr = etOldElectricity.getText() != null ? etOldElectricity.getText().toString().trim() : "";
         String newElecStr = etNewElectricity.getText() != null ? etNewElectricity.getText().toString().trim() : "";
@@ -149,7 +153,9 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
         String newWaterStr = etNewWater.getText() != null ? etNewWater.getText().toString().trim() : "";
 
         tilMonth.setError(null);
+        tilOldElectricity.setError(null);
         tilNewElectricity.setError(null);
+        tilOldWater.setError(null);
         tilNewWater.setError(null);
 
         if (TextUtils.isEmpty(month)) {
@@ -171,10 +177,54 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
             return;
         }
 
-        double oldElec = Double.parseDouble(!oldElecStr.isEmpty() ? oldElecStr : "0");
-        double newElec = Double.parseDouble(!newElecStr.isEmpty() ? newElecStr : "0");
-        double oldWater = Double.parseDouble(!oldWaterStr.isEmpty() ? oldWaterStr : "0");
-        double newWater = Double.parseDouble(!newWaterStr.isEmpty() ? newWaterStr : "0");
+        double oldElec = 0;
+        double newElec = 0;
+        double oldWater = 0;
+        double newWater = 0;
+
+        try {
+            oldElec = Double.parseDouble(!oldElecStr.isEmpty() ? oldElecStr.replace(",", ".") : "0");
+            if (oldElec < 0) {
+                tilOldElectricity.setError("Chỉ số không được là số âm");
+                return;
+            }
+        } catch (NumberFormatException e) {
+            tilOldElectricity.setError("Chỉ số điện cũ không hợp lệ");
+            return;
+        }
+
+        try {
+            newElec = Double.parseDouble(!newElecStr.isEmpty() ? newElecStr.replace(",", ".") : "0");
+            if (newElec < 0) {
+                tilNewElectricity.setError("Chỉ số không được là số âm");
+                return;
+            }
+        } catch (NumberFormatException e) {
+            tilNewElectricity.setError("Chỉ số điện mới không hợp lệ");
+            return;
+        }
+
+        try {
+            oldWater = Double.parseDouble(!oldWaterStr.isEmpty() ? oldWaterStr.replace(",", ".") : "0");
+            if (oldWater < 0) {
+                tilOldWater.setError("Chỉ số không được là số âm");
+                return;
+            }
+        } catch (NumberFormatException e) {
+            tilOldWater.setError("Chỉ số nước cũ không hợp lệ");
+            return;
+        }
+
+        try {
+            newWater = Double.parseDouble(!newWaterStr.isEmpty() ? newWaterStr.replace(",", ".") : "0");
+            if (newWater < 0) {
+                tilNewWater.setError("Chỉ số không được là số âm");
+                return;
+            }
+        } catch (NumberFormatException e) {
+            tilNewWater.setError("Chỉ số nước mới không hợp lệ");
+            return;
+        }
 
         if (newElec < oldElec) {
             tilNewElectricity.setError("Chỉ số điện mới phải lớn hơn hoặc bằng chỉ số cũ");
@@ -224,6 +274,10 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
 
         long invoiceId = hoaDonDataSource.them(invoice);
         if (invoiceId > 0) {
+            invoice.setId((int) invoiceId);
+            if (room != null) invoice.setTenPhong(room.getSoPhong());
+            invoice.setTenKhachThue(hd.getTenKhachThue());
+
             if (elecDvId > 0) {
                 ChiTietHoaDon ctElec = new ChiTietHoaDon((int) invoiceId, elecDvId, elecUsage, elecAmount, elecRate, oldElec, newElec);
                 hoaDonDataSource.themChiTiet(ctElec);

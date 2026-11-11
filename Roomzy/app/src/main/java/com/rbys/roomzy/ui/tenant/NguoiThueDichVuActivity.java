@@ -47,6 +47,11 @@ public class NguoiThueDichVuActivity extends BaseActivity {
         taiKhoanDataSource = new TaiKhoanDataSource(this);
 
         initViews();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
         loadLandlordContact();
         loadServiceRates();
     }
@@ -62,9 +67,13 @@ public class NguoiThueDichVuActivity extends BaseActivity {
         btnBack.setOnClickListener(v -> finish());
         btnContactLandlordServices.setOnClickListener(v -> {
             if (landlordPhone != null && !landlordPhone.isEmpty()) {
-                Intent intent = new Intent(Intent.ACTION_DIAL);
-                intent.setData(Uri.parse("tel:" + landlordPhone));
-                startActivity(intent);
+                try {
+                    Intent intent = new Intent(Intent.ACTION_DIAL);
+                    intent.setData(Uri.parse("tel:" + landlordPhone));
+                    startActivity(intent);
+                } catch (Exception e) {
+                    Toast.makeText(this, "Không tìm thấy ứng dụng gọi điện trên thiết bị", Toast.LENGTH_SHORT).show();
+                }
             } else {
                 Toast.makeText(this, "Vui lòng liên hệ trực tiếp với chủ trọ của bạn", Toast.LENGTH_SHORT).show();
             }
@@ -119,16 +128,19 @@ public class NguoiThueDichVuActivity extends BaseActivity {
         }
 
         List<DichVu> list = dichVuDataSource.layTatCa(managerId);
-        for (DichVu dv : list) {
-            String name = dv.getTenDichVu().toLowerCase();
-            if (name.contains("wifi") || name.contains("internet")) {
-                tvPriceInternet.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + "/tháng");
-            } else if (name.contains("giặt") || name.contains("giat")) {
-                tvPriceLaundry.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + "/tháng");
-            } else if (name.contains("nước") || name.contains("uống")) {
-                tvPriceWater.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + "/" + dv.getDonViTinh());
-            } else if (name.contains("xe") || name.contains("gửi xe")) {
-                tvPriceParking.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + "/tháng");
+        if (list != null) {
+            for (DichVu dv : list) {
+                if (dv == null || dv.getTenDichVu() == null) continue;
+                String name = dv.getTenDichVu().toLowerCase();
+                if (name.contains("wifi") || name.contains("internet")) {
+                    if (tvPriceInternet != null) tvPriceInternet.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + "/tháng");
+                } else if (name.contains("giặt") || name.contains("giat")) {
+                    if (tvPriceLaundry != null) tvPriceLaundry.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + "/tháng");
+                } else if (name.contains("nước") || name.contains("uống")) {
+                    if (tvPriceWater != null) tvPriceWater.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + "/" + dv.getDonViTinh());
+                } else if (name.contains("xe") || name.contains("gửi xe")) {
+                    if (tvPriceParking != null) tvPriceParking.setText(AppFormatUtils.formatCurrency(dv.getDonGia()) + "/tháng");
+                }
             }
         }
     }

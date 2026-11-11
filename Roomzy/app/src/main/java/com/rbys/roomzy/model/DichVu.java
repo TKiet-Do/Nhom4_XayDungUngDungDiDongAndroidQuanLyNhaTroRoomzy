@@ -43,6 +43,19 @@ public class DichVu implements Serializable {
     public void setLaDichVuDongHo(int laDichVuDongHo) { this.laDichVuDongHo = laDichVuDongHo; }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        DichVu dichVu = (DichVu) o;
+        return id == dichVu.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+
+    @Override
     public String toString() {
         return tenDichVu + " (" + (long) donGia + "đ/" + donViTinh + ")";
     }

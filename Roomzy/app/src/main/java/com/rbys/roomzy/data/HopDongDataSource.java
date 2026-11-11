@@ -87,8 +87,10 @@ public class HopDongDataSource {
             int idPhong = -1;
             Cursor cursor = db.query(DBHelper.TABLE_HOPDONG, new String[]{DBHelper.FIELD_HOPDONG_ID_PHONG}, DBHelper.FIELD_HOPDONG_ID + " = ?",
                     new String[]{String.valueOf(id)}, null, null, null);
-            if (cursor != null && cursor.moveToFirst()) {
-                idPhong = cursor.getInt(0);
+            if (cursor != null) {
+                if (cursor.moveToFirst()) {
+                    idPhong = cursor.getInt(0);
+                }
                 cursor.close();
             }
 
@@ -157,10 +159,12 @@ public class HopDongDataSource {
                         "WHERE hd." + DBHelper.FIELD_HOPDONG_ID + " = ?",
                 new String[]{String.valueOf(id)});
         HopDong hd = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            hd = cursorToHopDong(cursor);
-            hd.setTenPhong(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_PHONGTRO_SO_PHONG)));
-            hd.setTenKhachThue(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN)));
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                hd = cursorToHopDong(cursor);
+                hd.setTenPhong(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_PHONGTRO_SO_PHONG)));
+                hd.setTenKhachThue(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN)));
+            }
             cursor.close();
         }
         return hd;
@@ -175,10 +179,12 @@ public class HopDongDataSource {
                         "WHERE hd." + DBHelper.FIELD_HOPDONG_ID_PHONG + " = ? AND hd." + DBHelper.FIELD_HOPDONG_TRANG_THAI + " = 'HIEU_LUC'",
                 new String[]{String.valueOf(idPhong)});
         HopDong hd = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            hd = cursorToHopDong(cursor);
-            hd.setTenPhong(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_PHONGTRO_SO_PHONG)));
-            hd.setTenKhachThue(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN)));
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                hd = cursorToHopDong(cursor);
+                hd.setTenPhong(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_PHONGTRO_SO_PHONG)));
+                hd.setTenKhachThue(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN)));
+            }
             cursor.close();
         }
         return hd;
@@ -193,10 +199,12 @@ public class HopDongDataSource {
                         "WHERE hd." + DBHelper.FIELD_HOPDONG_ID_KHACH_THUE + " = ? AND hd." + DBHelper.FIELD_HOPDONG_TRANG_THAI + " = 'HIEU_LUC'",
                 new String[]{String.valueOf(idKhachThue)});
         HopDong hd = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            hd = cursorToHopDong(cursor);
-            hd.setTenPhong(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_PHONGTRO_SO_PHONG)));
-            hd.setTenKhachThue(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN)));
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                hd = cursorToHopDong(cursor);
+                hd.setTenPhong(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_PHONGTRO_SO_PHONG)));
+                hd.setTenKhachThue(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN)));
+            }
             cursor.close();
         }
         return hd;
@@ -215,15 +223,17 @@ public class HopDongDataSource {
                         "WHERE hd." + DBHelper.FIELD_HOPDONG_ID_KHACH_THUE + " = ? ORDER BY hd." + DBHelper.FIELD_HOPDONG_ID + " DESC LIMIT 1",
                 new String[]{String.valueOf(idKhachThue)});
         HopDong hd = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            hd = cursorToHopDong(cursor);
-            int idxRoom = cursor.getColumnIndex(DBHelper.FIELD_PHONGTRO_SO_PHONG);
-            if (idxRoom != -1 && !cursor.isNull(idxRoom)) {
-                hd.setTenPhong(cursor.getString(idxRoom));
-            }
-            int idxTenant = cursor.getColumnIndex(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN);
-            if (idxTenant != -1 && !cursor.isNull(idxTenant)) {
-                hd.setTenKhachThue(cursor.getString(idxTenant));
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                hd = cursorToHopDong(cursor);
+                int idxRoom = cursor.getColumnIndex(DBHelper.FIELD_PHONGTRO_SO_PHONG);
+                if (idxRoom != -1 && !cursor.isNull(idxRoom)) {
+                    hd.setTenPhong(cursor.getString(idxRoom));
+                }
+                int idxTenant = cursor.getColumnIndex(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN);
+                if (idxTenant != -1 && !cursor.isNull(idxTenant)) {
+                    hd.setTenKhachThue(cursor.getString(idxTenant));
+                }
             }
             cursor.close();
         }

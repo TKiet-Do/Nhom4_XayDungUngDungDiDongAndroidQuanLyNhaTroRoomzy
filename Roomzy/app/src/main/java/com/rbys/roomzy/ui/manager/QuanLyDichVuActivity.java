@@ -92,6 +92,7 @@ public class QuanLyDichVuActivity extends BaseActivity {
         btnBack.setOnClickListener(v -> finish());
         btnAddService.setOnClickListener(v -> showDichVuDialog(null));
         btnInitDefault.setOnClickListener(v -> {
+            if (isFinishing() || isDestroyed()) return;
             new AlertDialog.Builder(this)
                     .setTitle("Tạo dịch vụ mặc định")
                     .setMessage("Hệ thống sẽ tạo các dịch vụ mặc định: Điện sinh hoạt, Nước sinh hoạt, Wifi, Vệ sinh. Chỉ thực hiện nếu chưa có dịch vụ nào.")
@@ -107,18 +108,24 @@ public class QuanLyDichVuActivity extends BaseActivity {
 
     private void loadServices() {
         List<DichVu> list = dichVuDataSource.layTatCa(managerId);
-        adapter.updateData(list);
-        if (list.isEmpty()) {
-            tvEmpty.setVisibility(View.VISIBLE);
-            rvDichVu.setVisibility(View.GONE);
-        } else {
-            tvEmpty.setVisibility(View.GONE);
-            rvDichVu.setVisibility(View.VISIBLE);
+        if (list == null) list = new ArrayList<>();
+        if (adapter != null) adapter.updateData(list);
+        if (tvEmpty != null && rvDichVu != null) {
+            if (list.isEmpty()) {
+                tvEmpty.setVisibility(View.VISIBLE);
+                rvDichVu.setVisibility(View.GONE);
+            } else {
+                tvEmpty.setVisibility(View.GONE);
+                rvDichVu.setVisibility(View.VISIBLE);
+            }
         }
-        tvServiceCount.setText(list.size() + " dịch vụ đang áp dụng");
+        if (tvServiceCount != null) {
+            tvServiceCount.setText(list.size() + " dịch vụ đang áp dụng");
+        }
     }
 
     private void showDichVuDialog(DichVu editDv) {
+        if (isFinishing() || isDestroyed()) return;
         boolean isEdit = editDv != null;
         View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_them_sua_dich_vu, null);
 
@@ -172,7 +179,8 @@ public class QuanLyDichVuActivity extends BaseActivity {
 
                 double donGia;
                 try {
-                    donGia = Double.parseDouble(donGiaStr);
+                    String sanitized = donGiaStr.replace(",", "").replace(".", "").replace(" ", "");
+                    donGia = Double.parseDouble(sanitized);
                     if (donGia < 0) throw new NumberFormatException();
                 } catch (NumberFormatException e) {
                     tilDonGia.setError("Đơn giá không hợp lệ");
@@ -212,6 +220,7 @@ public class QuanLyDichVuActivity extends BaseActivity {
     }
 
     private void confirmDelete(DichVu dv) {
+        if (isFinishing() || isDestroyed() || dv == null) return;
         new AlertDialog.Builder(this)
                 .setTitle("Xóa dịch vụ")
                 .setMessage("Bạn có chắc muốn xóa dịch vụ \"" + dv.getTenDichVu() + "\"?\nLưu ý: không thể xóa nếu dịch vụ đã được dùng trong hóa đơn.")

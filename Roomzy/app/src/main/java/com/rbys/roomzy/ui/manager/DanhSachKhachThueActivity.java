@@ -109,6 +109,7 @@ public class DanhSachKhachThueActivity extends BaseActivity {
 
     private void loadTenants() {
         allTenants = khachThueDataSource.layTatCaTheoQuanLy(managerId);
+        if (allTenants == null) allTenants = new ArrayList<>();
         filterTenants();
     }
 

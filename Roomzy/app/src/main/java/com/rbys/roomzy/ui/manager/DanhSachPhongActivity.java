@@ -126,6 +126,7 @@ public class DanhSachPhongActivity extends BaseActivity {
 
     private void loadRooms() {
         allRooms = phongTroDataSource.layTatCa(managerId);
+        if (allRooms == null) allRooms = new ArrayList<>();
         filterRooms();
     }
 

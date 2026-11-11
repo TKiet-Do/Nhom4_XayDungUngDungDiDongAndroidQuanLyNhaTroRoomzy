@@ -106,8 +106,10 @@ public class KhachThueDataSource {
         Cursor cursor = db.query(DBHelper.TABLE_KHACHTHUE, null,
                 DBHelper.FIELD_KHACHTHUE_ID + " = ?", new String[]{String.valueOf(id)}, null, null, null);
         KhachThue kt = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            kt = cursorToKhachThue(cursor);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                kt = cursorToKhachThue(cursor);
+            }
             cursor.close();
         }
         return kt;
@@ -118,8 +120,10 @@ public class KhachThueDataSource {
         Cursor cursor = db.query(DBHelper.TABLE_KHACHTHUE, null,
                 DBHelper.FIELD_KHACHTHUE_ID_TAI_KHOAN + " = ?", new String[]{String.valueOf(idTaiKhoan)}, null, null, null);
         KhachThue kt = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            kt = cursorToKhachThue(cursor);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                kt = cursorToKhachThue(cursor);
+            }
             cursor.close();
         }
         return kt;
@@ -134,8 +138,10 @@ public class KhachThueDataSource {
         Cursor cursor = db.query(DBHelper.TABLE_KHACHTHUE, null,
                 DBHelper.FIELD_KHACHTHUE_SO_DIEN_THOAI + " = ?", new String[]{phone}, null, null, null);
         KhachThue kt = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            kt = cursorToKhachThue(cursor);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                kt = cursorToKhachThue(cursor);
+            }
             cursor.close();
         }
         return kt;

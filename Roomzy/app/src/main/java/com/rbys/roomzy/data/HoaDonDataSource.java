@@ -154,10 +154,12 @@ public class HoaDonDataSource {
                         "WHERE hd." + DBHelper.FIELD_HOADON_ID + " = ?",
                 new String[]{String.valueOf(id)});
         HoaDon hd = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            hd = cursorToHoaDon(cursor);
-            hd.setTenPhong(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_PHONGTRO_SO_PHONG)));
-            hd.setTenKhachThue(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN)));
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                hd = cursorToHoaDon(cursor);
+                hd.setTenPhong(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_PHONGTRO_SO_PHONG)));
+                hd.setTenKhachThue(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.FIELD_KHACHTHUE_HO_VA_TEN)));
+            }
             cursor.close();
         }
         return hd;
@@ -206,8 +208,10 @@ public class HoaDonDataSource {
                         "WHERE p." + DBHelper.FIELD_PHONGTRO_ID_QUAN_LY + " = ? AND hd." + DBHelper.FIELD_HOADON_TRANG_THAI_THANH_TOAN + " = 'CHUA_THU'",
                 new String[]{String.valueOf(idQuanLy)});
         int count = 0;
-        if (cursor != null && cursor.moveToFirst()) {
-            count = cursor.getInt(0);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                count = cursor.getInt(0);
+            }
             cursor.close();
         }
         return count;
@@ -223,8 +227,10 @@ public class HoaDonDataSource {
                         "AND hd." + DBHelper.FIELD_HOADON_THANG_NAM + " = ?",
                 new String[]{String.valueOf(idQuanLy), thangNam});
         double total = 0;
-        if (cursor != null && cursor.moveToFirst()) {
-            total = cursor.getDouble(0);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                total = cursor.getDouble(0);
+            }
             cursor.close();
         }
         return total;
@@ -239,8 +245,10 @@ public class HoaDonDataSource {
                         "WHERE p." + DBHelper.FIELD_PHONGTRO_ID_QUAN_LY + " = ? AND hd." + DBHelper.FIELD_HOADON_TRANG_THAI_THANH_TOAN + " = 'DA_THU'",
                 new String[]{String.valueOf(idQuanLy)});
         double total = 0;
-        if (cursor != null && cursor.moveToFirst()) {
-            total = cursor.getDouble(0);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                total = cursor.getDouble(0);
+            }
             cursor.close();
         }
         return total;

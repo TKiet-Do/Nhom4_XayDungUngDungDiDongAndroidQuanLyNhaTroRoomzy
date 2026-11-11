@@ -54,8 +54,13 @@ public class NguoiThueHoaDonActivity extends BaseActivity {
 
         initViews();
         setupRecyclerView();
-        loadInvoices();
         btnBack.setOnClickListener(v -> finish());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadInvoices();
     }
 
     private void initViews() {

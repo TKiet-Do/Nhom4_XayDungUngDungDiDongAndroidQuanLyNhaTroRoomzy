@@ -52,6 +52,19 @@ public class HoaDon implements Serializable {
     public void setTenKhachThue(String tenKhachThue) { this.tenKhachThue = tenKhachThue; }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        HoaDon hoaDon = (HoaDon) o;
+        return id == hoaDon.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+
+    @Override
     public String toString() {
         return "Hóa đơn " + thangNam + " - Phòng " + tenPhong + " (" + (long) tongTien + " VNĐ)";
     }
