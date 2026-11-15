@@ -28,6 +28,7 @@ public class DatabaseSeeder {
         db.delete(DBHelper.TABLE_HOADON, null, null);
         db.delete(DBHelper.TABLE_PHANHOI, null, null);
         db.delete(DBHelper.TABLE_HOPDONG, null, null);
+        db.delete(DBHelper.TABLE_PHONGTRO_DICHVU, null, null);
         db.delete(DBHelper.TABLE_DICHVU, null, null);
         db.delete(DBHelper.TABLE_KHACHTHUE, null, null);
         db.delete(DBHelper.TABLE_PHONGTRO, null, null);
@@ -61,8 +62,8 @@ public class DatabaseSeeder {
             long dvNuocId = insertDichVu(db, adminId, "Nước máy", 15000, "Khối", 1);
             long dvWifiId = insertDichVu(db, adminId, "Wifi cáp quang", 50000, "Phòng", 0);
             long dvRacId = insertDichVu(db, adminId, "Vệ sinh - Rác", 30000, "Phòng", 0);
-            insertDichVu(db, adminId, "Giữ xe máy", 100000, "Xe", 0);
-            insertDichVu(db, adminId, "Phí quản lý & bảo trì", 50000, "Phòng", 0);
+            long dvXeId = insertDichVu(db, adminId, "Giữ xe máy", 100000, "Xe", 0);
+            long dvQlyId = insertDichVu(db, adminId, "Phí quản lý & bảo trì", 50000, "Phòng", 0);
 
             ContentValues defaultTenantAcc = new ContentValues();
             defaultTenantAcc.put(DBHelper.FIELD_TAIKHOAN_TEN_DANG_NHAP, "khach1");
@@ -220,6 +221,29 @@ public class DatabaseSeeder {
             insertPhanHoi(db, p401Id, tenantIds[10], "Áp lực nước tắm trên tầng 4 hơi yếu", "Khoảng 18h - 19h tối áp lực nước sinh hoạt trên tầng áp mái hơi yếu, nhờ bật thêm bơm tăng áp.", "2026-10-22 17:40:00", "CHO_XU_LY");
             insertPhanHoi(db, p404Id, tenantIds[12], "Kiểm tra chuông báo cháy phòng định kỳ", "Kỹ thuật đã kiểm tra đầu báo khói và còi báo cháy phòng 404 hoạt động tốt.", "2026-09-15 08:00:00", "HOAN_TAT");
 
+            long[] allRooms = new long[]{
+                    p101Id, p102Id, p103Id, p104Id, p105Id,
+                    p201Id, p202Id, p203Id, p204Id, p205Id,
+                    p301Id, p302Id, p303Id, p304Id, p305Id,
+                    p401Id, p402Id, p403Id, p404Id, p405Id
+            };
+
+            for (long roomId : allRooms) {
+                insertPhongTroDichVu(db, roomId, dvDienId, 1);
+                insertPhongTroDichVu(db, roomId, dvNuocId, 1);
+                insertPhongTroDichVu(db, roomId, dvWifiId, 1);
+                insertPhongTroDichVu(db, roomId, dvRacId, 1);
+            }
+            insertPhongTroDichVu(db, p101Id, dvXeId, 2);
+            insertPhongTroDichVu(db, p103Id, dvXeId, 1);
+            insertPhongTroDichVu(db, p104Id, dvXeId, 1);
+            insertPhongTroDichVu(db, p201Id, dvXeId, 2);
+            insertPhongTroDichVu(db, p204Id, dvXeId, 2);
+            insertPhongTroDichVu(db, p301Id, dvXeId, 1);
+            insertPhongTroDichVu(db, p304Id, dvXeId, 2);
+            insertPhongTroDichVu(db, p401Id, dvXeId, 1);
+            insertPhongTroDichVu(db, p404Id, dvXeId, 2);
+
             db.setTransactionSuccessful();
         } finally {
             db.endTransaction();
@@ -328,5 +352,13 @@ public class DatabaseSeeder {
         ph.put(DBHelper.FIELD_PHANHOI_NGAY_GUI, ngayGui);
         ph.put(DBHelper.FIELD_PHANHOI_TRANG_THAI_XU_LY, status);
         db.insertWithOnConflict(DBHelper.TABLE_PHANHOI, null, ph, SQLiteDatabase.CONFLICT_IGNORE);
+    }
+
+    private static void insertPhongTroDichVu(SQLiteDatabase db, long pId, long dvId, double sl) {
+        ContentValues v = new ContentValues();
+        v.put(DBHelper.FIELD_PHONGTRO_DICHVU_ID_PHONG, pId);
+        v.put(DBHelper.FIELD_PHONGTRO_DICHVU_ID_DICH_VU, dvId);
+        v.put(DBHelper.FIELD_PHONGTRO_DICHVU_SO_LUONG, sl);
+        db.insertWithOnConflict(DBHelper.TABLE_PHONGTRO_DICHVU, null, v, SQLiteDatabase.CONFLICT_REPLACE);
     }
 }

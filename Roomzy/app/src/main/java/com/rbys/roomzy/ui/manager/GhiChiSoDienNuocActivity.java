@@ -37,6 +37,7 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
     private HopDongDataSource hopDongDataSource;
     private PhongTroDataSource phongTroDataSource;
     private DichVuDataSource dichVuDataSource;
+    private PhongTroDichVuDataSource phongTroDichVuDataSource;
     private HoaDonDataSource hoaDonDataSource;
     private SessionManager sessionManager;
     private int managerId;
@@ -53,6 +54,7 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
         hopDongDataSource = new HopDongDataSource(this);
         phongTroDataSource = new PhongTroDataSource(this);
         dichVuDataSource = new DichVuDataSource(this);
+        phongTroDichVuDataSource = new PhongTroDichVuDataSource(this);
         hoaDonDataSource = new HoaDonDataSource(this);
 
         initViews();
@@ -242,30 +244,56 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
         PhongTro room = phongTroDataSource.layTheoId(hd.getIdPhong(), managerId);
         double roomPrice = room != null ? room.getGiaThueGoc() : 0;
 
-        List<DichVu> services = dichVuDataSource.layTatCa(managerId);
+        List<PhongTroDichVu> roomAppliedServices = phongTroDichVuDataSource.layTheoPhong(hd.getIdPhong());
+
         double elecRate = 3500;
         double waterRate = 15000;
         int elecDvId = -1;
         int waterDvId = -1;
-        List<DichVu> fixedServices = new ArrayList<>();
 
-        for (DichVu dv : services) {
-            if ("Điện sinh hoạt".equalsIgnoreCase(dv.getTenDichVu()) || (dv.getLaDichVuDongHo() == 1 && dv.getDonViTinh().equalsIgnoreCase("kWh"))) {
-                elecRate = dv.getDonGia();
-                elecDvId = dv.getId();
-            } else if ("Nước máy".equalsIgnoreCase(dv.getTenDichVu()) || "Nước sinh hoạt".equalsIgnoreCase(dv.getTenDichVu()) || (dv.getLaDichVuDongHo() == 1 && dv.getDonViTinh().toLowerCase().contains("khối"))) {
-                waterRate = dv.getDonGia();
-                waterDvId = dv.getId();
-            } else if (dv.getLaDichVuDongHo() == 0) {
-                fixedServices.add(dv);
+        List<ChiTietHoaDon> fixedItems = new ArrayList<>();
+
+        if (roomAppliedServices != null && !roomAppliedServices.isEmpty()) {
+            for (PhongTroDichVu ptdv : roomAppliedServices) {
+                if (ptdv.getLaDichVuDongHo() == 1) {
+                    String name = ptdv.getTenDichVu() != null ? ptdv.getTenDichVu().toLowerCase() : "";
+                    String unit = ptdv.getDonViTinh() != null ? ptdv.getDonViTinh().toLowerCase() : "";
+                    if (name.contains("điện") || unit.contains("kwh")) {
+                        elecRate = ptdv.getDonGia();
+                        elecDvId = ptdv.getIdDichVu();
+                    } else if (name.contains("nước") || unit.contains("khối")) {
+                        waterRate = ptdv.getDonGia();
+                        waterDvId = ptdv.getIdDichVu();
+                    }
+                } else {
+                    double qty = ptdv.getSoLuong() > 0 ? ptdv.getSoLuong() : 1.0;
+                    double rate = ptdv.getDonGia();
+                    double amount = qty * rate;
+                    fixedItems.add(new ChiTietHoaDon(0, ptdv.getIdDichVu(), qty, amount, rate, 0, 0));
+                }
+            }
+        }
+
+        if (elecDvId <= 0 || waterDvId <= 0 || (roomAppliedServices == null || roomAppliedServices.isEmpty())) {
+            List<DichVu> allServices = dichVuDataSource.layTatCa(managerId);
+            for (DichVu dv : allServices) {
+                if (elecDvId <= 0 && ("Điện sinh hoạt".equalsIgnoreCase(dv.getTenDichVu()) || (dv.getLaDichVuDongHo() == 1 && dv.getDonViTinh().equalsIgnoreCase("kWh")))) {
+                    elecRate = dv.getDonGia();
+                    elecDvId = dv.getId();
+                } else if (waterDvId <= 0 && ("Nước máy".equalsIgnoreCase(dv.getTenDichVu()) || "Nước sinh hoạt".equalsIgnoreCase(dv.getTenDichVu()) || (dv.getLaDichVuDongHo() == 1 && dv.getDonViTinh().toLowerCase().contains("khối")))) {
+                    waterRate = dv.getDonGia();
+                    waterDvId = dv.getId();
+                } else if ((roomAppliedServices == null || roomAppliedServices.isEmpty()) && dv.getLaDichVuDongHo() == 0) {
+                    fixedItems.add(new ChiTietHoaDon(0, dv.getId(), 1, dv.getDonGia(), dv.getDonGia(), 0, 0));
+                }
             }
         }
 
         double elecAmount = elecUsage * elecRate;
         double waterAmount = waterUsage * waterRate;
         double fixedAmount = 0;
-        for (DichVu dv : fixedServices) {
-            fixedAmount += dv.getDonGia();
+        for (ChiTietHoaDon item : fixedItems) {
+            fixedAmount += item.getThanhTien();
         }
 
         double total = roomPrice + elecAmount + waterAmount + fixedAmount;
@@ -288,9 +316,9 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
                 hoaDonDataSource.themChiTiet(ctWater);
             }
 
-            for (DichVu dv : fixedServices) {
-                ChiTietHoaDon ctFixed = new ChiTietHoaDon((int) invoiceId, dv.getId(), 1, dv.getDonGia(), dv.getDonGia(), 0, 0);
-                hoaDonDataSource.themChiTiet(ctFixed);
+            for (ChiTietHoaDon item : fixedItems) {
+                item.setIdHoaDon((int) invoiceId);
+                hoaDonDataSource.themChiTiet(item);
             }
 
             Toast.makeText(this, "Tạo hóa đơn " + AppFormatUtils.formatMonth(month) + " thành công!", Toast.LENGTH_LONG).show();

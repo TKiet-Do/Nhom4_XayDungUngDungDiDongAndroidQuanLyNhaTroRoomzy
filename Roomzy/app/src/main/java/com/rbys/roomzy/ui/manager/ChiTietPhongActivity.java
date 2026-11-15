@@ -2,26 +2,48 @@ package com.rbys.roomzy.ui.manager;
 
 import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
-import com.rbys.roomzy.model.*;
-import com.rbys.roomzy.data.*;
+import com.rbys.roomzy.model.DichVu;
+import com.rbys.roomzy.model.HopDong;
+import com.rbys.roomzy.model.PhongTro;
+import com.rbys.roomzy.model.PhongTroDichVu;
+import com.rbys.roomzy.data.DichVuDataSource;
+import com.rbys.roomzy.data.HopDongDataSource;
+import com.rbys.roomzy.data.PhongTroDataSource;
+import com.rbys.roomzy.data.PhongTroDichVuDataSource;
 import com.rbys.roomzy.util.AppFormatUtils;
 import com.rbys.roomzy.util.SessionManager;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.CheckBox;
+import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 
 import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class ChiTietPhongActivity extends BaseActivity {
 
@@ -32,8 +54,13 @@ public class ChiTietPhongActivity extends BaseActivity {
     private MaterialButton btnCreateContract, btnDeleteRoom;
     private ImageButton btnBack, btnEditRoom;
 
+    private LinearLayout layoutRoomServicesList;
+    private TextView tvEmptyRoomServices, btnConfigRoomServices;
+
     private PhongTroDataSource phongTroDataSource;
     private HopDongDataSource hopDongDataSource;
+    private DichVuDataSource dichVuDataSource;
+    private PhongTroDichVuDataSource phongTroDichVuDataSource;
     private SessionManager sessionManager;
     private int managerId;
     private int roomId;
@@ -49,6 +76,8 @@ public class ChiTietPhongActivity extends BaseActivity {
         managerId = sessionManager.getUserId();
         phongTroDataSource = new PhongTroDataSource(this);
         hopDongDataSource = new HopDongDataSource(this);
+        dichVuDataSource = new DichVuDataSource(this);
+        phongTroDichVuDataSource = new PhongTroDichVuDataSource(this);
 
         Bundle bundle = getIntent().getExtras();
         if (bundle != null) {
@@ -68,6 +97,7 @@ public class ChiTietPhongActivity extends BaseActivity {
     protected void onResume() {
         super.onResume();
         loadRoomData();
+        loadRoomServices();
     }
 
     private void initViews() {
@@ -85,6 +115,10 @@ public class ChiTietPhongActivity extends BaseActivity {
         btnDeleteRoom = findViewById(R.id.btnDeleteRoom);
         btnBack = findViewById(R.id.btnBack);
         btnEditRoom = findViewById(R.id.btnEditRoom);
+
+        layoutRoomServicesList = findViewById(R.id.layoutRoomServicesList);
+        tvEmptyRoomServices = findViewById(R.id.tvEmptyRoomServices);
+        btnConfigRoomServices = findViewById(R.id.btnConfigRoomServices);
     }
 
     private void loadRoomData() {
@@ -137,6 +171,61 @@ public class ChiTietPhongActivity extends BaseActivity {
         tvTenantName.setText("Khách thuê: Đang cập nhật");
     }
 
+    private void loadRoomServices() {
+        if (layoutRoomServicesList == null) return;
+        layoutRoomServicesList.removeAllViews();
+
+        List<PhongTroDichVu> serviceList = phongTroDichVuDataSource.layTheoPhong(roomId);
+        if (serviceList == null || serviceList.isEmpty()) {
+            if (tvEmptyRoomServices != null) tvEmptyRoomServices.setVisibility(View.VISIBLE);
+            layoutRoomServicesList.setVisibility(View.GONE);
+            return;
+        }
+
+        if (tvEmptyRoomServices != null) tvEmptyRoomServices.setVisibility(View.GONE);
+        layoutRoomServicesList.setVisibility(View.VISIBLE);
+
+        LayoutInflater inflater = LayoutInflater.from(this);
+        for (PhongTroDichVu ptdv : serviceList) {
+            View itemView = inflater.inflate(R.layout.item_phong_dich_vu_detail, layoutRoomServicesList, false);
+
+            ImageView ivIcon = itemView.findViewById(R.id.ivServiceIcon);
+            TextView tvName = itemView.findViewById(R.id.tvDetailServiceName);
+            TextView tvPrice = itemView.findViewById(R.id.tvDetailServicePrice);
+            TextView tvQuantity = itemView.findViewById(R.id.tvDetailQuantity);
+
+            tvName.setText(ptdv.getTenDichVu());
+            String priceStr = AppFormatUtils.formatCurrency(ptdv.getDonGia()) + " / " + ptdv.getDonViTinh();
+            if (ptdv.getLaDichVuDongHo() == 1) {
+                priceStr += " (Theo đồng hồ)";
+            }
+            tvPrice.setText(priceStr);
+
+            if (ptdv.getLaDichVuDongHo() == 1) {
+                tvQuantity.setText("Đồng hồ");
+            } else {
+                tvQuantity.setText("SL: " + (ptdv.getSoLuong() == (long) ptdv.getSoLuong() ? (long) ptdv.getSoLuong() : ptdv.getSoLuong()));
+            }
+
+            String serviceNameLower = ptdv.getTenDichVu() != null ? ptdv.getTenDichVu().toLowerCase() : "";
+            if (serviceNameLower.contains("điện") || serviceNameLower.contains("dien")) {
+                ivIcon.setImageResource(R.drawable.ic_flash);
+            } else if (serviceNameLower.contains("nước") || serviceNameLower.contains("nuoc")) {
+                ivIcon.setImageResource(R.drawable.ic_water);
+            } else if (serviceNameLower.contains("wifi") || serviceNameLower.contains("internet")) {
+                ivIcon.setImageResource(R.drawable.ic_wifi);
+            } else if (serviceNameLower.contains("xe")) {
+                ivIcon.setImageResource(R.drawable.ic_parking);
+            } else if (serviceNameLower.contains("giặt") || serviceNameLower.contains("giat")) {
+                ivIcon.setImageResource(R.drawable.ic_laundry);
+            } else {
+                ivIcon.setImageResource(R.drawable.ic_services);
+            }
+
+            layoutRoomServicesList.addView(itemView);
+        }
+    }
+
     private void setupListeners() {
         btnBack.setOnClickListener(v -> finish());
         btnEditRoom.setOnClickListener(v -> {
@@ -160,6 +249,89 @@ public class ChiTietPhongActivity extends BaseActivity {
         });
 
         btnDeleteRoom.setOnClickListener(v -> handleDeleteRoom());
+
+        if (btnConfigRoomServices != null) {
+            btnConfigRoomServices.setOnClickListener(v -> showConfigServicesDialog());
+        }
+    }
+
+    private void showConfigServicesDialog() {
+        if (isFinishing() || isDestroyed()) return;
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_chon_dich_vu_cho_phong, null);
+
+        TextView tvTitle = dialogView.findViewById(R.id.tvRoomDialogTitle);
+        TextView tvSelectedCount = dialogView.findViewById(R.id.tvSelectedServiceCount);
+        TextView btnSelectAll = dialogView.findViewById(R.id.btnSelectAllServices);
+        TextView btnDeselectAll = dialogView.findViewById(R.id.btnDeselectAllServices);
+        RecyclerView rvServices = dialogView.findViewById(R.id.rvServicesSelection);
+        TextView tvEmptyServices = dialogView.findViewById(R.id.tvEmptyServices);
+
+        if (currentRoom != null) {
+            tvTitle.setText("Dịch vụ cho Phòng " + currentRoom.getSoPhong());
+        }
+
+        List<DichVu> rawServices = dichVuDataSource.layTatCa(managerId);
+        final List<DichVu> allServices = rawServices != null ? rawServices : new ArrayList<>();
+
+        List<PhongTroDichVu> currentList = phongTroDichVuDataSource.layTheoPhong(roomId);
+        Map<Integer, Double> serviceQuantityMap = new HashMap<>();
+        Set<Integer> selectedServiceIds = new HashSet<>();
+
+        for (PhongTroDichVu ptdv : currentList) {
+            selectedServiceIds.add(ptdv.getIdDichVu());
+            serviceQuantityMap.put(ptdv.getIdDichVu(), ptdv.getSoLuong() > 0 ? ptdv.getSoLuong() : 1.0);
+        }
+
+        Runnable updateCountDisplay = () -> {
+            if (tvSelectedCount != null) {
+                tvSelectedCount.setText("Đã chọn: " + selectedServiceIds.size() + "/" + allServices.size() + " dịch vụ");
+            }
+        };
+        updateCountDisplay.run();
+
+        if (allServices.isEmpty()) {
+            tvEmptyServices.setVisibility(View.VISIBLE);
+            rvServices.setVisibility(View.GONE);
+        } else {
+            tvEmptyServices.setVisibility(View.GONE);
+            rvServices.setVisibility(View.VISIBLE);
+        }
+
+        ServiceSelectionAdapter adapter = new ServiceSelectionAdapter(allServices, selectedServiceIds, serviceQuantityMap, updateCountDisplay);
+        rvServices.setLayoutManager(new LinearLayoutManager(this));
+        rvServices.setAdapter(adapter);
+
+        btnSelectAll.setOnClickListener(v -> {
+            for (DichVu dv : allServices) {
+                selectedServiceIds.add(dv.getId());
+                if (!serviceQuantityMap.containsKey(dv.getId())) {
+                    serviceQuantityMap.put(dv.getId(), 1.0);
+                }
+            }
+            adapter.notifyDataSetChanged();
+            updateCountDisplay.run();
+        });
+
+        btnDeselectAll.setOnClickListener(v -> {
+            selectedServiceIds.clear();
+            adapter.notifyDataSetChanged();
+            updateCountDisplay.run();
+        });
+
+        new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .setPositiveButton("Lưu dịch vụ", (d, which) -> {
+                    List<PhongTroDichVu> toSave = new ArrayList<>();
+                    for (Integer dvId : selectedServiceIds) {
+                        double qty = serviceQuantityMap.containsKey(dvId) ? serviceQuantityMap.get(dvId) : 1.0;
+                        toSave.add(new PhongTroDichVu(roomId, dvId, qty, null));
+                    }
+                    phongTroDichVuDataSource.capNhatApDungChoPhong(roomId, toSave);
+                    Toast.makeText(this, "Đã cập nhật dịch vụ áp dụng cho phòng!", Toast.LENGTH_SHORT).show();
+                    loadRoomServices();
+                })
+                .setNegativeButton("Hủy", null)
+                .show();
     }
 
     private void handleDeleteRoom() {
@@ -181,6 +353,7 @@ public class ChiTietPhongActivity extends BaseActivity {
                 .setPositiveButton("Xóa", (dialog, which) -> {
                     boolean ok = phongTroDataSource.xoa(roomId, managerId);
                     if (ok) {
+                        phongTroDichVuDataSource.xoaTheoPhong(roomId);
                         Toast.makeText(this, "Đã xóa phòng thành công!", Toast.LENGTH_SHORT).show();
                         finish();
                     } else {
@@ -189,5 +362,107 @@ public class ChiTietPhongActivity extends BaseActivity {
                 })
                 .setNegativeButton("Hủy", null)
                 .show();
+    }
+
+    private static class ServiceSelectionAdapter extends RecyclerView.Adapter<ServiceSelectionAdapter.ServiceViewHolder> {
+        private final List<DichVu> serviceList;
+        private final Set<Integer> selectedIds;
+        private final Map<Integer, Double> quantityMap;
+        private final Runnable onSelectionChanged;
+
+        ServiceSelectionAdapter(List<DichVu> serviceList, Set<Integer> selectedIds,
+                                Map<Integer, Double> quantityMap, Runnable onSelectionChanged) {
+            this.serviceList = serviceList;
+            this.selectedIds = selectedIds;
+            this.quantityMap = quantityMap;
+            this.onSelectionChanged = onSelectionChanged;
+        }
+
+        @NonNull
+        @Override
+        public ServiceViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_dich_vu_checkbox, parent, false);
+            return new ServiceViewHolder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull ServiceViewHolder holder, int position) {
+            DichVu dv = serviceList.get(position);
+            holder.tvServiceName.setText(dv.getTenDichVu());
+            String price = AppFormatUtils.formatCurrency(dv.getDonGia()) + " / " + dv.getDonViTinh();
+            if (dv.getLaDichVuDongHo() == 1) {
+                price += " (Theo đồng hồ)";
+                holder.layoutQuantity.setVisibility(View.GONE);
+            } else {
+                holder.layoutQuantity.setVisibility(View.VISIBLE);
+            }
+            holder.tvServicePrice.setText(price);
+
+            double qty = quantityMap.containsKey(dv.getId()) ? quantityMap.get(dv.getId()) : 1.0;
+            holder.etQuantity.setText(String.valueOf(qty == (long) qty ? (long) qty : qty));
+
+            holder.cbSelectService.setOnCheckedChangeListener(null);
+            holder.cbSelectService.setChecked(selectedIds.contains(dv.getId()));
+
+            View.OnClickListener toggle = v -> {
+                if (selectedIds.contains(dv.getId())) {
+                    selectedIds.remove(dv.getId());
+                    holder.cbSelectService.setChecked(false);
+                } else {
+                    selectedIds.add(dv.getId());
+                    holder.cbSelectService.setChecked(true);
+                }
+                if (onSelectionChanged != null) onSelectionChanged.run();
+            };
+
+            holder.itemView.setOnClickListener(toggle);
+            holder.cbSelectService.setOnClickListener(v -> {
+                if (holder.cbSelectService.isChecked()) {
+                    selectedIds.add(dv.getId());
+                } else {
+                    selectedIds.remove(dv.getId());
+                }
+                if (onSelectionChanged != null) onSelectionChanged.run();
+            });
+
+            holder.etQuantity.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+                @Override
+                public void afterTextChanged(Editable s) {
+                    try {
+                        double parsed = Double.parseDouble(s.toString());
+                        if (parsed > 0) {
+                            quantityMap.put(dv.getId(), parsed);
+                        }
+                    } catch (Exception ignored) {}
+                }
+            });
+        }
+
+        @Override
+        public int getItemCount() {
+            return serviceList == null ? 0 : serviceList.size();
+        }
+
+        static class ServiceViewHolder extends RecyclerView.ViewHolder {
+            CheckBox cbSelectService;
+            TextView tvServiceName, tvServicePrice;
+            LinearLayout layoutQuantity;
+            EditText etQuantity;
+
+            ServiceViewHolder(View v) {
+                super(v);
+                cbSelectService = v.findViewById(R.id.cbSelectService);
+                tvServiceName = v.findViewById(R.id.tvServiceName);
+                tvServicePrice = v.findViewById(R.id.tvServicePrice);
+                layoutQuantity = v.findViewById(R.id.layoutQuantity);
+                etQuantity = v.findViewById(R.id.etQuantity);
+            }
+        }
     }
 }

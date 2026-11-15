@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class DBHelper extends SQLiteOpenHelper {
 
     public static final String DATABASE_NAME = "roomzy.db";
-    public static final int DATABASE_VERSION = 6;
+    public static final int DATABASE_VERSION = 7;
     private static DBHelper instance;
 
     public static final String TABLE_TAIKHOAN = "taikhoan";
@@ -19,6 +19,7 @@ public class DBHelper extends SQLiteOpenHelper {
     public static final String TABLE_KHACHTHUE = "khachthue";
     public static final String TABLE_HOPDONG = "hopdong";
     public static final String TABLE_DICHVU = "dichvu";
+    public static final String TABLE_PHONGTRO_DICHVU = "phongtro_dichvu";
     public static final String TABLE_HOADON = "hoadon";
     public static final String TABLE_CHITIETHOADON = "chitiethoadon";
     public static final String TABLE_PHANHOI = "phanhoi";
@@ -66,6 +67,12 @@ public class DBHelper extends SQLiteOpenHelper {
     public static final String FIELD_DICHVU_DON_GIA = "don_gia";
     public static final String FIELD_DICHVU_DON_VI_TINH = "don_vi_tinh";
     public static final String FIELD_DICHVU_LA_DICH_VU_DONG_HO = "la_dich_vu_dong_ho";
+
+    public static final String FIELD_PHONGTRO_DICHVU_ID = "id";
+    public static final String FIELD_PHONGTRO_DICHVU_ID_PHONG = "id_phong";
+    public static final String FIELD_PHONGTRO_DICHVU_ID_DICH_VU = "id_dich_vu";
+    public static final String FIELD_PHONGTRO_DICHVU_SO_LUONG = "so_luong";
+    public static final String FIELD_PHONGTRO_DICHVU_GHI_CHU = "ghi_chu";
 
     public static final String FIELD_HOADON_ID = "id";
     public static final String FIELD_HOADON_ID_HOP_DONG = "id_hop_dong";
@@ -164,6 +171,16 @@ public class DBHelper extends SQLiteOpenHelper {
                 "FOREIGN KEY(" + FIELD_DICHVU_ID_QUAN_LY + ") REFERENCES " + TABLE_TAIKHOAN + "(" + FIELD_TAIKHOAN_ID + ") ON DELETE CASCADE, " +
                 "UNIQUE(" + FIELD_DICHVU_ID_QUAN_LY + ", " + FIELD_DICHVU_TEN_DICH_VU + "))");
 
+        queryList.add("CREATE TABLE IF NOT EXISTS " + TABLE_PHONGTRO_DICHVU + " (" +
+                FIELD_PHONGTRO_DICHVU_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                FIELD_PHONGTRO_DICHVU_ID_PHONG + " INTEGER NOT NULL, " +
+                FIELD_PHONGTRO_DICHVU_ID_DICH_VU + " INTEGER NOT NULL, " +
+                FIELD_PHONGTRO_DICHVU_SO_LUONG + " REAL NOT NULL DEFAULT 1, " +
+                FIELD_PHONGTRO_DICHVU_GHI_CHU + " TEXT, " +
+                "FOREIGN KEY(" + FIELD_PHONGTRO_DICHVU_ID_PHONG + ") REFERENCES " + TABLE_PHONGTRO + "(" + FIELD_PHONGTRO_ID + ") ON DELETE CASCADE, " +
+                "FOREIGN KEY(" + FIELD_PHONGTRO_DICHVU_ID_DICH_VU + ") REFERENCES " + TABLE_DICHVU + "(" + FIELD_DICHVU_ID + ") ON DELETE CASCADE, " +
+                "UNIQUE(" + FIELD_PHONGTRO_DICHVU_ID_PHONG + ", " + FIELD_PHONGTRO_DICHVU_ID_DICH_VU + "))");
+
         queryList.add("CREATE TABLE IF NOT EXISTS " + TABLE_HOADON + " (" +
                 FIELD_HOADON_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 FIELD_HOADON_ID_HOP_DONG + " INTEGER NOT NULL, " +
@@ -210,6 +227,7 @@ public class DBHelper extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_HOADON);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_PHANHOI);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_HOPDONG);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_PHONGTRO_DICHVU);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_DICHVU);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_KHACHTHUE);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_PHONGTRO);
