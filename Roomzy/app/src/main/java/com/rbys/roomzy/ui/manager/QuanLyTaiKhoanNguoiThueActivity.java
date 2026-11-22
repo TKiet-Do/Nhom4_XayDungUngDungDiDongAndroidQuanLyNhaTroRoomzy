@@ -242,12 +242,23 @@ public class QuanLyTaiKhoanNguoiThueActivity extends BaseActivity {
             TaiKhoan tk = data.get(pos);
             h.tvHoTen.setText(tk.getHoTen());
             h.tvUsername.setText("@" + tk.getTenDangNhap() + " • " + tk.getSoDienThoai());
-            h.tvRoom.setText(pos < roomInfos.size() ? roomInfos.get(pos) : "");
+            String roomInfo = pos < roomInfos.size() ? roomInfos.get(pos) : "";
+            h.tvRoom.setText(roomInfo);
+            boolean hasRoom = roomInfo.startsWith("Phòng:");
+            if (hasRoom) {
+                h.tvRoom.setTextColor(h.itemView.getContext().getColor(R.color.primary));
+                h.tvRoom.setTypeface(null, android.graphics.Typeface.BOLD);
+            } else {
+                h.tvRoom.setTextColor(h.itemView.getContext().getColor(R.color.text_secondary));
+                h.tvRoom.setTypeface(null, android.graphics.Typeface.ITALIC);
+            }
             boolean active = "HOAT_DONG".equals(tk.getTrangThai());
             h.tvStatus.setText(active ? "Hoạt động" : "Bị khóa");
             h.tvStatus.setTextColor(h.itemView.getContext().getColor(active ? R.color.status_green_text : R.color.status_red_text));
             h.tvStatus.setBackgroundResource(active ? R.drawable.bg_status_green : R.drawable.bg_status_red);
             h.btnToggle.setText(active ? "Khóa TK" : "Mở khóa");
+            h.btnToggle.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                    h.itemView.getContext().getColor(active ? R.color.status_red : R.color.status_green)));
             h.btnToggle.setOnClickListener(v -> listener.onToggleStatus(tk));
         }
 

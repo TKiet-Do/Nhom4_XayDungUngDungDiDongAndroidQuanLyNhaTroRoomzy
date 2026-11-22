@@ -43,9 +43,12 @@
             android:id="@+id/btnInitDefault"
             style="@style/Widget.Roomzy.Button.Secondary"
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
+            android:layout_height="wrap_content"
+            android:minHeight="0dp"
             android:paddingStart="12dp"
+            android:paddingTop="6dp"
             android:paddingEnd="12dp"
+            android:paddingBottom="6dp"
             android:text="Mẫu mặc định"
             android:textSize="12sp"
             app:cornerRadius="100dp" />
