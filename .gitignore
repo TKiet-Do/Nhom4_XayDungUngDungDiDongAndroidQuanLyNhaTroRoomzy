@@ -13,7 +13,6 @@ local.properties
 **/.idea/
 *.iws
 *.ipr
-.vscode/
 
 # OS & Office temp files
 .DS_Store
