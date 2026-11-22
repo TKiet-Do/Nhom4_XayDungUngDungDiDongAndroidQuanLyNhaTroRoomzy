@@ -33,6 +33,7 @@ public class ThemSuaPhongActivity extends BaseActivity {
     private int managerId;
     private int roomId = -1;
     private PhongTro currentRoom;
+    private boolean hasActiveContract = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,6 +83,9 @@ public class ThemSuaPhongActivity extends BaseActivity {
         } else {
             tvTitle.setText("Thêm phòng trọ mới");
             btnSave.setText("LƯU PHÒNG MỚI");
+            // Khi tạo phòng mới, chỉ cho phép trạng thái Trống
+            if (rbRented != null) { rbRented.setEnabled(false); rbRented.setAlpha(0.4f); }
+            if (rbRepair != null) { rbRepair.setEnabled(false); rbRepair.setAlpha(0.4f); }
         }
     }
 
@@ -97,6 +101,9 @@ public class ThemSuaPhongActivity extends BaseActivity {
             etCapacity.setText(String.valueOf(currentRoom.getSucChuaToiDa()));
             etNote.setText(currentRoom.getGhiChu());
 
+            // Kiểm tra phòng có hợp đồng hiệu lực không
+            hasActiveContract = phongTroDataSource.coHopDongHieuLuc(roomId);
+
             String status = currentRoom.getTrangThai();
             if ("DANG_THUE".equals(status)) {
                 rbRented.setChecked(true);
@@ -104,6 +111,12 @@ public class ThemSuaPhongActivity extends BaseActivity {
                 rbRepair.setChecked(true);
             } else {
                 rbEmpty.setChecked(true);
+            }
+
+            // Nếu có hợp đồng hiệu lực, disable lựa chọn trạng thái "Trống"
+            if (hasActiveContract) {
+                rbEmpty.setEnabled(false);
+                rbEmpty.setAlpha(0.4f);
             }
         } else if (roomId > 0) {
             Toast.makeText(this, "Không tìm thấy dữ liệu phòng cần sửa!", Toast.LENGTH_SHORT).show();
@@ -181,6 +194,12 @@ public class ThemSuaPhongActivity extends BaseActivity {
         }
 
         if (roomId > 0) {
+            // Kiểm tra nếu phòng có hợp đồng hiệu lực, không được chuyển sang trạng thái trống
+            boolean activeContract = phongTroDataSource.coHopDongHieuLuc(roomId);
+            if (activeContract && "TRONG".equals(status)) {
+                Toast.makeText(this, "Phòng đang có người thuê. Chỉ được cập nhật sang trạng thái 'Đang thuê' hoặc 'Sửa chữa'. Trạng thái 'Trống' chỉ tự động cập nhật khi thanh lý hợp đồng!", Toast.LENGTH_LONG).show();
+                return;
+            }
             if (currentRoom == null) {
                 currentRoom = phongTroDataSource.layTheoId(roomId, managerId);
             }

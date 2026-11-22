@@ -70,6 +70,12 @@ public class LapHopDongActivity extends BaseActivity {
         setupListeners();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        setupSpinners();
+    }
+
     private void initViews() {
         btnBack = findViewById(R.id.btnBack);
         spRooms = findViewById(R.id.spRooms);

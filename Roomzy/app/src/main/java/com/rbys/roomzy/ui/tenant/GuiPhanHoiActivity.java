@@ -152,44 +152,32 @@ public class GuiPhanHoiActivity extends BaseActivity {
     private void resolveRoomId() {
         if (tenantId > 0) {
             HopDong hd = hopDongDataSource.layTheoKhachThue(tenantId);
-            if (hd == null) {
-                hd = hopDongDataSource.layHopDongGanNhatTheoKhachThue(tenantId);
-            }
             if (hd != null) {
                 roomId = hd.getIdPhong();
                 return;
             }
         }
-
-        if (roomId <= 0) {
-            availableRooms = phongTroDataSource.layTatCaPhong();
-            if (!availableRooms.isEmpty()) {
-                roomId = availableRooms.get(0).getId();
-            }
-        }
+        // Không có hợp đồng hiệu lực → không gán phòng bất kỳ
+        roomId = -1;
     }
 
     private void updateRoomDisplay() {
         if (tvRoomInfo == null) return;
-        boolean hasContract = tenantId > 0 && roomId > 0;
-        HopDong hd = hasContract ? hopDongDataSource.layTheoKhachThue(tenantId) : null;
-        if (hd == null && hasContract) {
-            hd = hopDongDataSource.layHopDongGanNhatTheoKhachThue(tenantId);
-        }
+        HopDong hd = (tenantId > 0) ? hopDongDataSource.layTheoKhachThue(tenantId) : null;
         boolean roomFromContract = hd != null && hd.getIdPhong() == roomId;
         if (layoutRoomSelector != null) {
-            layoutRoomSelector.setClickable(!roomFromContract);
-            layoutRoomSelector.setFocusable(!roomFromContract);
+            // Nếu có hợp đồng → không cho đổi phòng; nếu không có → không hiển thị selector
+            layoutRoomSelector.setClickable(false);
+            layoutRoomSelector.setFocusable(false);
         }
         if (roomId > 0) {
             PhongTro pt = phongTroDataSource.layTheoId(roomId);
             if (pt != null) {
-                String suffix = roomFromContract ? "" : " (Chạm để đổi)";
-                tvRoomInfo.setText("Phòng " + pt.getSoPhong() + suffix);
+                tvRoomInfo.setText("Phòng " + pt.getSoPhong());
                 return;
             }
         }
-        tvRoomInfo.setText("Chạm để chọn phòng gặp sự cố");
+        tvRoomInfo.setText("Chưa có phòng thuê hiệu lực");
     }
 
     private void showRoomSelectionDialog() {
@@ -289,9 +277,16 @@ public class GuiPhanHoiActivity extends BaseActivity {
             return;
         }
 
-        if (roomId <= 0) {
-            showRoomSelectionDialog();
-            Toast.makeText(this, "Vui lòng chọn phòng gặp sự cố!", Toast.LENGTH_SHORT).show();
+        // Kiểm tra phòng phải thuộc hợp đồng hiệu lực của người dùng
+        HopDong hdHieuLuc = hopDongDataSource.layTheoKhachThue(tenantId);
+        if (hdHieuLuc == null) {
+            Toast.makeText(this, "Bạn chưa có hợp đồng thuê phòng hiệu lực, không thể gửi phản hồi!", Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (hdHieuLuc.getIdPhong() != roomId) {
+            Toast.makeText(this, "Phản hồi chỉ được gửi cho phòng bạn đang thuê!", Toast.LENGTH_LONG).show();
+            roomId = hdHieuLuc.getIdPhong();
+            updateRoomDisplay();
             return;
         }
 

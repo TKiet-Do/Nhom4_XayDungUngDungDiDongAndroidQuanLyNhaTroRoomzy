@@ -177,11 +177,21 @@ public class QuanLyDichVuActivity extends BaseActivity {
         }
 
         List<Integer> appliedIds = phongTroDichVuDataSource.layDanhSachIdPhongTheoDichVu(dv.getId());
-        Set<Integer> selectedRoomIds = new HashSet<>(appliedIds);
+        // Chỉ giữ lại các phòng vẫn còn trong allRooms (đang thuê)
+        Set<Integer> activeRoomIds = new HashSet<>();
+        for (PhongTro pt : allRooms) {
+            activeRoomIds.add(pt.getId());
+        }
+        Set<Integer> selectedRoomIds = new HashSet<>();
+        for (Integer id : appliedIds) {
+            if (activeRoomIds.contains(id)) {
+                selectedRoomIds.add(id);
+            }
+        }
 
         Runnable updateCountDisplay = () -> {
             if (tvSelectedCount != null) {
-                tvSelectedCount.setText("Đã chọn: " + selectedRoomIds.size() + "/" + allRooms.size() + " phòng");
+                tvSelectedCount.setText("Đã chọn: " + selectedRoomIds.size() + " phòng");
             }
         };
         updateCountDisplay.run();

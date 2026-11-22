@@ -27,7 +27,7 @@ import java.util.Locale;
 
 public class NguoiThueTrangChuActivity extends BaseActivity {
 
-    private TextView tvWelcomeTenant, tvRoomInfo;
+    private TextView tvWelcomeTenant, tvRoomInfo, tvRoomStatus;
     private TextView tvLandlordName, tvLandlordPhone;
     private MaterialButton btnCallLandlord, btnSmsLandlord;
     private MaterialCardView cardLatestInvoice, cardRoomDetails, cardRecentFeedback, cardNewInvoiceNotification;
@@ -93,6 +93,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
     private void initViews() {
         tvWelcomeTenant = findViewById(R.id.tvWelcomeTenant);
         tvRoomInfo = findViewById(R.id.tvRoomInfo);
+        tvRoomStatus = findViewById(R.id.tvRoomStatus);
         tvLandlordName = findViewById(R.id.tvLandlordName);
         tvLandlordPhone = findViewById(R.id.tvLandlordPhone);
         btnCallLandlord = findViewById(R.id.btnCallLandlord);
@@ -166,9 +167,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
             loadRecentFeedback(currentTenant.getId());
 
             activeContract = hopDongDataSource.layTheoKhachThue(currentTenant.getId());
-            if (activeContract == null) {
-                activeContract = hopDongDataSource.layHopDongGanNhatTheoKhachThue(currentTenant.getId());
-            }
+            // Chỉ dùng hợp đồng HIEU_LUC, không fallback sang hợp đồng đã thanh lý
 
             if (activeContract != null) {
                 tvRoomInfo.setText(activeContract.getTenPhong());
@@ -182,6 +181,23 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
                     tvContractPeriod.setText(AppFormatUtils.formatDateRange(activeContract.getNgayBatDau(), activeContract.getNgayKetThuc()));
                     String note = currentRoom.getGhiChu();
                     tvRoomAmenities.setText("Tiện nghi: " + (note != null && !note.isEmpty() ? note : "Đang cập nhật"));
+
+                    if (tvRoomStatus != null) {
+                        String status = currentRoom.getTrangThai();
+                        if ("DANG_THUE".equals(status)) {
+                            tvRoomStatus.setText("● Đang thuê");
+                            tvRoomStatus.setTextColor(getColor(R.color.status_green_text));
+                            tvRoomStatus.setBackgroundResource(R.drawable.bg_status_green);
+                        } else if ("SUA_CHUA".equals(status)) {
+                            tvRoomStatus.setText("● Đang sửa chữa");
+                            tvRoomStatus.setTextColor(getColor(R.color.status_orange_text));
+                            tvRoomStatus.setBackgroundResource(R.drawable.bg_status_orange);
+                        } else {
+                            tvRoomStatus.setText("● Còn trống");
+                            tvRoomStatus.setTextColor(getColor(R.color.status_green_text));
+                            tvRoomStatus.setBackgroundResource(R.drawable.bg_status_green);
+                        }
+                    }
 
                     TaiKhoan landlord = taiKhoanDataSource.layTheoId(currentRoom.getIdQuanLy());
                     if (landlord != null) {

@@ -185,6 +185,19 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
             return;
         }
 
+        // Kiểm tra không được tạo hóa đơn tháng trong quá khứ
+        Calendar now = Calendar.getInstance();
+        int currentYear = now.get(Calendar.YEAR);
+        int currentMonth = now.get(Calendar.MONTH) + 1;
+        String[] monthParts = month.split("-");
+        int invoiceYear = Integer.parseInt(monthParts[0]);
+        int invoiceMonth = Integer.parseInt(monthParts[1]);
+        if (invoiceYear < currentYear || (invoiceYear == currentYear && invoiceMonth < currentMonth)) {
+            tilMonth.setError("Không được tạo hóa đơn cho tháng trong quá khứ (tháng hiện tại: "
+                    + String.format(Locale.getDefault(), "%02d/%d", currentMonth, currentYear) + ")");
+            return;
+        }
+
         if (hoaDonDataSource.kiemTraHoaDonTonTai(hd.getId(), month, 0)) {
             tilMonth.setError("Hóa đơn " + AppFormatUtils.formatMonth(month) + " của phòng này đã được tạo trước đó!");
             Toast.makeText(this, "Hóa đơn kỳ này đã tồn tại, tránh tạo trùng lặp!", Toast.LENGTH_LONG).show();
