@@ -167,8 +167,20 @@ public class GhiChiSoDienNuocActivity extends BaseActivity {
 
         if (month.matches("\\d{2}/\\d{4}")) {
             String[] p = month.split("/");
+            int monthNum = Integer.parseInt(p[0]);
+            if (monthNum < 1 || monthNum > 12) {
+                tilMonth.setError("Tháng phải từ 01 đến 12");
+                return;
+            }
             month = p[1] + "-" + p[0];
-        } else if (!month.matches("\\d{4}-\\d{2}")) {
+        } else if (month.matches("\\d{4}-\\d{2}")) {
+            String[] p = month.split("-");
+            int monthNum = Integer.parseInt(p[1]);
+            if (monthNum < 1 || monthNum > 12) {
+                tilMonth.setError("Tháng phải từ 01 đến 12");
+                return;
+            }
+        } else {
             tilMonth.setError("Kỳ cước phải có định dạng MM/yyyy hoặc YYYY-MM (VD: 10/2026)");
             return;
         }

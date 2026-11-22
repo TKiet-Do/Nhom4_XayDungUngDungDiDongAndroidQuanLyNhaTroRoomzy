@@ -167,7 +167,14 @@ public class QuanLyDichVuActivity extends BaseActivity {
                 (dv.getLaDichVuDongHo() == 1 ? " (Theo đồng hồ)" : " (Cố định/tháng)"));
 
         List<PhongTro> rawRooms = phongTroDataSource.layTatCa(managerId);
-        final List<PhongTro> allRooms = rawRooms != null ? rawRooms : new ArrayList<>();
+        final List<PhongTro> allRooms = new ArrayList<>();
+        if (rawRooms != null) {
+            for (PhongTro pt : rawRooms) {
+                if ("DANG_THUE".equals(pt.getTrangThai())) {
+                    allRooms.add(pt);
+                }
+            }
+        }
 
         List<Integer> appliedIds = phongTroDichVuDataSource.layDanhSachIdPhongTheoDichVu(dv.getId());
         Set<Integer> selectedRoomIds = new HashSet<>(appliedIds);

@@ -141,9 +141,9 @@ public class ChiTietHoaDonActivity extends BaseActivity {
     }
 
     private void setupListeners() {
-        btnBack.setOnClickListener(v -> finish());
+        if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
-        btnConfirmPayment.setOnClickListener(v -> {
+        if (btnConfirmPayment != null) btnConfirmPayment.setOnClickListener(v -> {
             if (isFinishing() || isDestroyed()) return;
             if (invoice == null) return;
             if (sessionManager != null && !sessionManager.laQuanLy()) {
@@ -173,7 +173,7 @@ public class ChiTietHoaDonActivity extends BaseActivity {
                     .show();
         });
 
-        btnShareInvoice.setOnClickListener(v -> {
+        if (btnShareInvoice != null) btnShareInvoice.setOnClickListener(v -> {
             if (invoice == null) return;
             String shareBody = "THÔNG BÁO TIỀN PHÒNG ROOMZY\n"
                     + "Phòng: " + invoice.getTenPhong() + "\n"

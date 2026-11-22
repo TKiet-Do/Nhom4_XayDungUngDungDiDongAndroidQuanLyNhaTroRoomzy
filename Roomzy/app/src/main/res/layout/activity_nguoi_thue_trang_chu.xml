@@ -440,6 +440,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
+                    android:visibility="gone"
                     app:cardBackgroundColor="@color/surface"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="1dp"

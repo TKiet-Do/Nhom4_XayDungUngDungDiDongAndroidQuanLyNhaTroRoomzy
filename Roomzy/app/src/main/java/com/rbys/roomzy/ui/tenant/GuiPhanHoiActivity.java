@@ -150,13 +150,14 @@ public class GuiPhanHoiActivity extends BaseActivity {
     }
 
     private void resolveRoomId() {
-        if (roomId <= 0 && tenantId > 0) {
+        if (tenantId > 0) {
             HopDong hd = hopDongDataSource.layTheoKhachThue(tenantId);
             if (hd == null) {
                 hd = hopDongDataSource.layHopDongGanNhatTheoKhachThue(tenantId);
             }
             if (hd != null) {
                 roomId = hd.getIdPhong();
+                return;
             }
         }
 
@@ -170,10 +171,21 @@ public class GuiPhanHoiActivity extends BaseActivity {
 
     private void updateRoomDisplay() {
         if (tvRoomInfo == null) return;
+        boolean hasContract = tenantId > 0 && roomId > 0;
+        HopDong hd = hasContract ? hopDongDataSource.layTheoKhachThue(tenantId) : null;
+        if (hd == null && hasContract) {
+            hd = hopDongDataSource.layHopDongGanNhatTheoKhachThue(tenantId);
+        }
+        boolean roomFromContract = hd != null && hd.getIdPhong() == roomId;
+        if (layoutRoomSelector != null) {
+            layoutRoomSelector.setClickable(!roomFromContract);
+            layoutRoomSelector.setFocusable(!roomFromContract);
+        }
         if (roomId > 0) {
             PhongTro pt = phongTroDataSource.layTheoId(roomId);
             if (pt != null) {
-                tvRoomInfo.setText("Phòng " + pt.getSoPhong() + " (Chạm để đổi)");
+                String suffix = roomFromContract ? "" : " (Chạm để đổi)";
+                tvRoomInfo.setText("Phòng " + pt.getSoPhong() + suffix);
                 return;
             }
         }

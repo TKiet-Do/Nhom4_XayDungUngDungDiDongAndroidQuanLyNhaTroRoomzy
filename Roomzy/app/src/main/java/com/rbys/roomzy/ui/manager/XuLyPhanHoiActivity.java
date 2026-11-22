@@ -111,10 +111,13 @@ public class XuLyPhanHoiActivity extends BaseActivity {
 
     private void showStatusUpdateDialog(PhanHoi ph) {
         if (isFinishing() || isDestroyed() || ph == null) return;
+        if ("HOAN_TAT".equals(ph.getTrangThaiXuLy())) {
+            Toast.makeText(this, "Phản hồi đã hoàn tất, không thể thay đổi trạng thái!", Toast.LENGTH_SHORT).show();
+            return;
+        }
         String[] options = {"Chờ xử lý", "Đang sửa chữa", "Đã hoàn tất"};
         int checkedItem = 0;
         if ("DANG_SUA".equals(ph.getTrangThaiXuLy())) checkedItem = 1;
-        else if ("HOAN_TAT".equals(ph.getTrangThaiXuLy())) checkedItem = 2;
 
         new AlertDialog.Builder(this)
                 .setTitle("Cập nhật tiến độ: " + ph.getTieuDe())

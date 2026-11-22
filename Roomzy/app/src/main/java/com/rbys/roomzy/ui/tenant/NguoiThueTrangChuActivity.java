@@ -227,6 +227,8 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
         if (invoices != null && !invoices.isEmpty()) {
             latestInvoice = invoices.get(0);
             if (cardLatestInvoice != null) cardLatestInvoice.setVisibility(View.VISIBLE);
+            boolean isUnpaid = latestInvoice != null && !"DA_THU".equals(latestInvoice.getTrangThaiThanhToan());
+            if (cardNewInvoiceNotification != null) cardNewInvoiceNotification.setVisibility(isUnpaid ? View.VISIBLE : View.GONE);
             if (tvLatestInvoiceMonth != null && latestInvoice != null) {
                 tvLatestInvoiceMonth.setText("Kỳ cước: " + AppFormatUtils.formatMonth(latestInvoice.getThangNam()));
             }

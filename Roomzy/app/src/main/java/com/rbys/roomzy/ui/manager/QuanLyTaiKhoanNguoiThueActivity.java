@@ -4,8 +4,10 @@ import com.rbys.roomzy.R;
 import com.rbys.roomzy.ui.BaseActivity;
 import com.rbys.roomzy.model.TaiKhoan;
 import com.rbys.roomzy.model.KhachThue;
+import com.rbys.roomzy.model.HopDong;
 import com.rbys.roomzy.data.TaiKhoanDataSource;
 import com.rbys.roomzy.data.KhachThueDataSource;
+import com.rbys.roomzy.data.HopDongDataSource;
 import com.rbys.roomzy.util.SessionManager;
 
 import android.app.AlertDialog;
@@ -38,6 +40,7 @@ public class QuanLyTaiKhoanNguoiThueActivity extends BaseActivity {
 
     private TaiKhoanDataSource taiKhoanDataSource;
     private KhachThueDataSource khachThueDataSource;
+    private HopDongDataSource hopDongDataSource;
     private SessionManager sessionManager;
     private TenantAccountAdapter adapter;
 
@@ -49,6 +52,7 @@ public class QuanLyTaiKhoanNguoiThueActivity extends BaseActivity {
         sessionManager = new SessionManager(this);
         taiKhoanDataSource = new TaiKhoanDataSource(this);
         khachThueDataSource = new KhachThueDataSource(this);
+        hopDongDataSource = new HopDongDataSource(this);
 
         initViews();
         setupRecyclerView();
@@ -102,7 +106,7 @@ public class QuanLyTaiKhoanNguoiThueActivity extends BaseActivity {
     private void loadAccounts() {
         List<TaiKhoan> list = taiKhoanDataSource.layTatCaNguoiThue();
         if (list == null) list = new ArrayList<>();
-        if (adapter != null) adapter.updateData(list, khachThueDataSource);
+        if (adapter != null) adapter.updateData(list, khachThueDataSource, hopDongDataSource);
         if (tvEmpty != null && rvTaiKhoan != null) {
             if (list.isEmpty()) {
                 tvEmpty.setVisibility(View.VISIBLE);
@@ -205,16 +209,22 @@ public class QuanLyTaiKhoanNguoiThueActivity extends BaseActivity {
             this.roomInfos = new ArrayList<>();
         }
 
-        void updateData(List<TaiKhoan> newData, KhachThueDataSource khachThueDs) {
+        void updateData(List<TaiKhoan> newData, KhachThueDataSource khachThueDs, HopDongDataSource hopDongDs) {
             this.data = newData;
             this.roomInfos = new ArrayList<>();
             for (TaiKhoan tk : newData) {
                 KhachThue kt = khachThueDs.layTheoIdTaiKhoan(tk.getId());
-                if (kt != null && kt.getTenPhong() != null) {
-                    roomInfos.add("Phòng: " + kt.getTenPhong());
-                } else {
-                    roomInfos.add("Chưa có phòng");
+                String roomInfo = "Chưa có phòng";
+                if (kt != null) {
+                    HopDong hd = hopDongDs.layTheoKhachThue(kt.getId());
+                    if (hd == null) {
+                        hd = hopDongDs.layHopDongGanNhatTheoKhachThue(kt.getId());
+                    }
+                    if (hd != null && hd.getTenPhong() != null) {
+                        roomInfo = "Phòng: " + hd.getTenPhong();
+                    }
                 }
+                roomInfos.add(roomInfo);
             }
             notifyDataSetChanged();
         }
@@ -235,6 +245,7 @@ public class QuanLyTaiKhoanNguoiThueActivity extends BaseActivity {
             h.tvRoom.setText(pos < roomInfos.size() ? roomInfos.get(pos) : "");
             boolean active = "HOAT_DONG".equals(tk.getTrangThai());
             h.tvStatus.setText(active ? "Hoạt động" : "Bị khóa");
+            h.tvStatus.setTextColor(h.itemView.getContext().getColor(active ? R.color.status_green_text : R.color.status_red_text));
             h.tvStatus.setBackgroundResource(active ? R.drawable.bg_status_green : R.drawable.bg_status_red);
             h.btnToggle.setText(active ? "Khóa TK" : "Mở khóa");
             h.btnToggle.setOnClickListener(v -> listener.onToggleStatus(tk));
