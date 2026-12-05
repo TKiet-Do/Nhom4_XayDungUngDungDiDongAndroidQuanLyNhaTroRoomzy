@@ -12,9 +12,14 @@ import com.rbys.roomzy.ui.auth.DangNhapActivity;
 
 
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -30,10 +35,14 @@ public class ChiTietHoaDonActivity extends BaseActivity {
 
     private ImageButton btnBack;
     private TextView tvRoomAndMonth, tvPaymentStatus, tvTenantName, tvPaymentDate;
+    private TextView tvRentLabel, tvRentAmount;
     private TextView tvElecLabel, tvElecAmount, tvWaterLabel, tvWaterAmount, tvTotalAmount;
+    private LinearLayout llOtherServicesSection, llOtherServicesContainer;
     private MaterialButton btnConfirmPayment, btnShareInvoice;
 
     private HoaDonDataSource hoaDonDataSource;
+    private PhongTroDataSource phongTroDataSource;
+    private HopDongDataSource hopDongDataSource;
     private SessionManager sessionManager;
     private int invoiceId;
     private HoaDon invoice;
@@ -46,6 +55,8 @@ public class ChiTietHoaDonActivity extends BaseActivity {
 
         sessionManager = new SessionManager(this);
         hoaDonDataSource = new HoaDonDataSource(this);
+        phongTroDataSource = new PhongTroDataSource(this);
+        hopDongDataSource = new HopDongDataSource(this);
 
         Bundle bundle = getIntent().getExtras();
         if (bundle != null) {
@@ -68,10 +79,14 @@ public class ChiTietHoaDonActivity extends BaseActivity {
         tvPaymentStatus = findViewById(R.id.tvPaymentStatus);
         tvTenantName = findViewById(R.id.tvTenantName);
         tvPaymentDate = findViewById(R.id.tvPaymentDate);
+        tvRentLabel = findViewById(R.id.tvRentLabel);
+        tvRentAmount = findViewById(R.id.tvRentAmount);
         tvElecLabel = findViewById(R.id.tvElecLabel);
         tvElecAmount = findViewById(R.id.tvElecAmount);
         tvWaterLabel = findViewById(R.id.tvWaterLabel);
         tvWaterAmount = findViewById(R.id.tvWaterAmount);
+        llOtherServicesSection = findViewById(R.id.llOtherServicesSection);
+        llOtherServicesContainer = findViewById(R.id.llOtherServicesContainer);
         tvTotalAmount = findViewById(R.id.tvTotalAmount);
         btnConfirmPayment = findViewById(R.id.btnConfirmPayment);
         btnShareInvoice = findViewById(R.id.btnShareInvoice);
@@ -98,6 +113,7 @@ public class ChiTietHoaDonActivity extends BaseActivity {
         double elecUsage = 0, waterUsage = 0;
         double elecOld = 0, elecNew = 0, waterOld = 0, waterNew = 0;
         double elecMoney = 0, waterMoney = 0;
+        List<ChiTietHoaDon> otherServices = new java.util.ArrayList<>();
 
         for (ChiTietHoaDon ct : details) {
             if (ct.getTenDichVu() != null && ct.getTenDichVu().contains("Điện")) {
@@ -110,7 +126,26 @@ public class ChiTietHoaDonActivity extends BaseActivity {
                 waterNew = ct.getChiSoMoi();
                 waterUsage = ct.getSoLuong();
                 waterMoney = ct.getThanhTien();
+            } else {
+                otherServices.add(ct);
             }
+        }
+
+        renderOtherServices(otherServices);
+
+        HopDong hopDong = hopDongDataSource.layTheoId(invoice.getIdHopDong());
+        double giaThuePhong = 0;
+        if (hopDong != null) {
+            PhongTro phong = phongTroDataSource.layTheoId(hopDong.getIdPhong());
+            if (phong != null) {
+                giaThuePhong = phong.getGiaThueGoc();
+            }
+        }
+        if (tvRentLabel != null) {
+            tvRentLabel.setText("Tiền thuê phòng " + (invoice.getTenPhong() != null ? "(" + invoice.getTenPhong() + ")" : "") + " × 1 tháng");
+        }
+        if (tvRentAmount != null) {
+            tvRentAmount.setText(AppFormatUtils.formatCurrency(giaThuePhong));
         }
 
         tvElecLabel.setText("Điện: " + (long) elecOld + " -> " + (long) elecNew + " (" + (long) elecUsage + " kWh)");
@@ -137,6 +172,59 @@ public class ChiTietHoaDonActivity extends BaseActivity {
             } else {
                 btnConfirmPayment.setText("XÁC NHẬN ĐÃ THU TIỀN");
             }
+        }
+    }
+
+    private void renderOtherServices(List<ChiTietHoaDon> otherServices) {
+        if (llOtherServicesSection == null || llOtherServicesContainer == null) return;
+        llOtherServicesContainer.removeAllViews();
+        if (otherServices == null || otherServices.isEmpty()) {
+            llOtherServicesSection.setVisibility(View.GONE);
+            return;
+        }
+        llOtherServicesSection.setVisibility(View.VISIBLE);
+        int marginBottom = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 8, getResources().getDisplayMetrics());
+        int iconSize = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 16, getResources().getDisplayMetrics());
+        int iconMargin = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 6, getResources().getDisplayMetrics());
+
+        for (ChiTietHoaDon ct : otherServices) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            rowParams.bottomMargin = marginBottom;
+            row.setLayoutParams(rowParams);
+
+            ImageView iv = new ImageView(this);
+            LinearLayout.LayoutParams ivParams = new LinearLayout.LayoutParams(iconSize, iconSize);
+            iv.setLayoutParams(ivParams);
+            iv.setImageResource(R.drawable.ic_services);
+            iv.setColorFilter(ContextCompat.getColor(this, R.color.primary));
+            row.addView(iv);
+
+            TextView tvName = new TextView(this);
+            LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            nameParams.setMarginStart(iconMargin);
+            tvName.setLayoutParams(nameParams);
+            String tenDv = ct.getTenDichVu() != null ? ct.getTenDichVu() : "Dịch vụ khác";
+            String unit = ct.getDonViTinh() != null && !ct.getDonViTinh().isEmpty() ? " (" + (long) ct.getSoLuong() + " " + ct.getDonViTinh() + ")" : "";
+            tvName.setText(tenDv + unit);
+            tvName.setTextColor(ContextCompat.getColor(this, R.color.text_primary));
+            tvName.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            row.addView(tvName);
+
+            TextView tvAmount = new TextView(this);
+            tvAmount.setLayoutParams(new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+            tvAmount.setText(AppFormatUtils.formatCurrency(ct.getThanhTien()));
+            tvAmount.setTextColor(ContextCompat.getColor(this, R.color.text_primary));
+            tvAmount.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            tvAmount.setTypeface(null, Typeface.BOLD);
+            row.addView(tvAmount);
+
+            llOtherServicesContainer.addView(row);
         }
     }
 

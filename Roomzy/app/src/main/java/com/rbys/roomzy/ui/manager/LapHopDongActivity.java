@@ -42,6 +42,7 @@ public class LapHopDongActivity extends BaseActivity {
     private SessionManager sessionManager;
     private int managerId;
     private int preselectedRoomId = -1;
+    private int preselectedTenantId = -1;
 
     private List<PhongTro> roomList = new ArrayList<>();
     private List<KhachThue> tenantList = new ArrayList<>();
@@ -60,8 +61,10 @@ public class LapHopDongActivity extends BaseActivity {
         Bundle bundle = getIntent().getExtras();
         if (bundle != null) {
             preselectedRoomId = bundle.getInt("room_id", -1);
+            preselectedTenantId = bundle.getInt("tenant_id", -1);
         } else {
             preselectedRoomId = getIntent().getIntExtra("room_id", -1);
+            preselectedTenantId = getIntent().getIntExtra("tenant_id", -1);
         }
 
         initViews();
@@ -125,15 +128,36 @@ public class LapHopDongActivity extends BaseActivity {
         if (!roomList.isEmpty()) spRooms.setSelection(selectedIndex);
 
         tenantList = khachThueDataSource.layTatCaTheoQuanLy(managerId);
+        if (preselectedTenantId > 0) {
+            boolean tenantExists = false;
+            for (KhachThue kt : tenantList) {
+                if (kt.getId() == preselectedTenantId) {
+                    tenantExists = true;
+                    break;
+                }
+            }
+            if (!tenantExists) {
+                KhachThue selectedTenant = khachThueDataSource.layTheoId(preselectedTenantId);
+                if (selectedTenant != null) {
+                    tenantList.add(0, selectedTenant);
+                }
+            }
+        }
         List<String> tenantLabels = new ArrayList<>();
-        for (KhachThue kt : tenantList) {
+        int selectedTenantIndex = 0;
+        for (int i = 0; i < tenantList.size(); i++) {
+            KhachThue kt = tenantList.get(i);
             tenantLabels.add(kt.getHoVaTen() + " - " + kt.getSoDienThoai());
+            if (kt.getId() == preselectedTenantId) {
+                selectedTenantIndex = i;
+            }
         }
         if (tenantLabels.isEmpty()) {
             tenantLabels.add("Chưa có khách thuê nào (Hãy thêm khách trước)");
         }
         ArrayAdapter<String> tenantAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, tenantLabels);
         spTenants.setAdapter(tenantAdapter);
+        if (!tenantList.isEmpty()) spTenants.setSelection(selectedTenantIndex);
 
         String[] cycles = {"1 tháng / lần", "3 tháng / lần", "6 tháng / lần", "12 tháng / lần"};
         ArrayAdapter<String> cycleAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, cycles);

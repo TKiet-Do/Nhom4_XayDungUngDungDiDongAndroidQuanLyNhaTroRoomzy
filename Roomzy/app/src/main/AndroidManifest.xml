@@ -136,6 +136,11 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".ui.manager.DuyetYeuCauThueActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".ui.tenant.NguoiThueTrangChuActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -157,6 +162,11 @@
 
         <activity
             android:name=".ui.tenant.NguoiThueDichVuActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.tenant.DangKyThuePhongActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 

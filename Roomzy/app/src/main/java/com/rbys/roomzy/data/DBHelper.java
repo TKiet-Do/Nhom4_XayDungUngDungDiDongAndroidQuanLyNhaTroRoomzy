@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class DBHelper extends SQLiteOpenHelper {
 
     public static final String DATABASE_NAME = "roomzy.db";
-    public static final int DATABASE_VERSION = 7;
+    public static final int DATABASE_VERSION = 8;
     private static DBHelper instance;
 
     public static final String TABLE_TAIKHOAN = "taikhoan";
@@ -23,6 +23,7 @@ public class DBHelper extends SQLiteOpenHelper {
     public static final String TABLE_HOADON = "hoadon";
     public static final String TABLE_CHITIETHOADON = "chitiethoadon";
     public static final String TABLE_PHANHOI = "phanhoi";
+    public static final String TABLE_YEU_CAU_THUE = "yeu_cau_thue";
 
     public static final String FIELD_TAIKHOAN_ID = "id";
     public static final String FIELD_TAIKHOAN_TEN_DANG_NHAP = "ten_dang_nhap";
@@ -99,6 +100,13 @@ public class DBHelper extends SQLiteOpenHelper {
     public static final String FIELD_PHANHOI_HINH_ANH = "hinh_anh";
     public static final String FIELD_PHANHOI_NGAY_GUI = "ngay_gui";
     public static final String FIELD_PHANHOI_TRANG_THAI_XU_LY = "trang_thai_xu_ly";
+
+    public static final String FIELD_YCT_ID = "id";
+    public static final String FIELD_YCT_ID_PHONG = "id_phong";
+    public static final String FIELD_YCT_ID_KHACH_THUE = "id_khach_thue";
+    public static final String FIELD_YCT_NGAY_GUI = "ngay_gui";
+    public static final String FIELD_YCT_GHI_CHU = "ghi_chu";
+    public static final String FIELD_YCT_TRANG_THAI = "trang_thai";
 
     public static synchronized DBHelper getInstance(Context context) {
         if (instance == null) {
@@ -216,6 +224,16 @@ public class DBHelper extends SQLiteOpenHelper {
                 "FOREIGN KEY(" + FIELD_PHANHOI_ID_PHONG + ") REFERENCES " + TABLE_PHONGTRO + "(" + FIELD_PHONGTRO_ID + ") ON DELETE CASCADE, " +
                 "FOREIGN KEY(" + FIELD_PHANHOI_ID_KHACH_THUE + ") REFERENCES " + TABLE_KHACHTHUE + "(" + FIELD_KHACHTHUE_ID + ") ON DELETE CASCADE)");
 
+        queryList.add("CREATE TABLE IF NOT EXISTS " + TABLE_YEU_CAU_THUE + " (" +
+                FIELD_YCT_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                FIELD_YCT_ID_PHONG + " INTEGER NOT NULL, " +
+                FIELD_YCT_ID_KHACH_THUE + " INTEGER NOT NULL, " +
+                FIELD_YCT_NGAY_GUI + " TEXT NOT NULL, " +
+                FIELD_YCT_GHI_CHU + " TEXT, " +
+                FIELD_YCT_TRANG_THAI + " TEXT NOT NULL DEFAULT 'CHO_DUYET', " +
+                "FOREIGN KEY(" + FIELD_YCT_ID_PHONG + ") REFERENCES " + TABLE_PHONGTRO + "(" + FIELD_PHONGTRO_ID + ") ON DELETE CASCADE, " +
+                "FOREIGN KEY(" + FIELD_YCT_ID_KHACH_THUE + ") REFERENCES " + TABLE_KHACHTHUE + "(" + FIELD_KHACHTHUE_ID + ") ON DELETE CASCADE)");
+
         for (String sql : queryList) {
             db.execSQL(sql);
         }
@@ -223,6 +241,7 @@ public class DBHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_YEU_CAU_THUE);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_CHITIETHOADON);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_HOADON);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_PHANHOI);

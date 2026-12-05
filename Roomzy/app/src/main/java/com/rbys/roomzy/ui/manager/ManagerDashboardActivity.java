@@ -33,19 +33,21 @@ public class ManagerDashboardActivity extends BaseActivity {
     private PieChartView pieChartOccupancy;
     private BarChartView barChartRevenue;
     private MaterialCardView cardMenuRooms, cardMenuTenants, cardMenuContracts;
-    private MaterialCardView cardMenuMeters, cardMenuInvoices, cardMenuFeedback, cardMenuReports, cardMenuServices, cardMenuTenantAccounts;
+    private MaterialCardView cardMenuMeters, cardMenuInvoices, cardMenuFeedback, cardMenuReports, cardMenuServices, cardMenuTenantAccounts, cardMenuRentRequests;
     private MaterialCardView cardUnpaidInvoicesAlert, cardPendingFeedbacksAlert;
+    private TextView tvPendingRequestsBadge;
     private ImageButton btnProfile, btnMenu, btnNotificationManager;
     private BottomNavigationView bottomNavManager;
     private DrawerLayout drawerLayoutManager;
     private TextView tvDrawerAdminName;
     private View menuDrawerDashboard, menuDrawerRooms, menuDrawerTenants, menuDrawerContracts;
-    private View menuDrawerServices, menuDrawerInvoices, menuDrawerFeedback, menuDrawerSettings, menuDrawerLogout;
+    private View menuDrawerServices, menuDrawerInvoices, menuDrawerFeedback, menuDrawerRentRequests, menuDrawerSettings, menuDrawerLogout;
 
     private SessionManager sessionManager;
     private PhongTroDataSource phongTroDataSource;
     private HoaDonDataSource hoaDonDataSource;
     private PhanHoiDataSource phanHoiDataSource;
+    private YeuCauThueDataSource yeuCauThueDataSource;
     private int managerId;
 
     @Override
@@ -59,6 +61,7 @@ public class ManagerDashboardActivity extends BaseActivity {
         phongTroDataSource = new PhongTroDataSource(this);
         hoaDonDataSource = new HoaDonDataSource(this);
         phanHoiDataSource = new PhanHoiDataSource(this);
+        yeuCauThueDataSource = new YeuCauThueDataSource(this);
 
         initViews();
         setupListeners();
@@ -96,6 +99,8 @@ public class ManagerDashboardActivity extends BaseActivity {
         cardMenuReports = findViewById(R.id.cardMenuReports);
         cardMenuServices = findViewById(R.id.cardMenuServices);
         cardMenuTenantAccounts = findViewById(R.id.cardMenuTenantAccounts);
+        cardMenuRentRequests = findViewById(R.id.cardMenuRentRequests);
+        tvPendingRequestsBadge = findViewById(R.id.tvPendingRequestsBadge);
 
         cardUnpaidInvoicesAlert = findViewById(R.id.cardUnpaidInvoicesAlert);
         cardPendingFeedbacksAlert = findViewById(R.id.cardPendingFeedbacksAlert);
@@ -115,6 +120,7 @@ public class ManagerDashboardActivity extends BaseActivity {
         menuDrawerServices = findViewById(R.id.menuDrawerServices);
         menuDrawerInvoices = findViewById(R.id.menuDrawerInvoices);
         menuDrawerFeedback = findViewById(R.id.menuDrawerFeedback);
+        menuDrawerRentRequests = findViewById(R.id.menuDrawerRentRequests);
         menuDrawerSettings = findViewById(R.id.menuDrawerSettings);
         menuDrawerLogout = findViewById(R.id.menuDrawerLogout);
 
@@ -174,6 +180,16 @@ public class ManagerDashboardActivity extends BaseActivity {
             double rev = hoaDonDataSource.tongDoanhThuTatCa(managerId);
             tvMonthlyRevenue.setText(AppFormatUtils.formatCurrency(rev > 0 ? rev : 24500000));
         }
+
+        if (tvPendingRequestsBadge != null) {
+            int pendingReq = yeuCauThueDataSource.demChoDuyet(managerId);
+            if (pendingReq > 0) {
+                tvPendingRequestsBadge.setVisibility(View.VISIBLE);
+                tvPendingRequestsBadge.setText(pendingReq + " chờ duyệt");
+            } else {
+                tvPendingRequestsBadge.setVisibility(View.GONE);
+            }
+        }
     }
 
     private void setupListeners() {
@@ -228,6 +244,12 @@ public class ManagerDashboardActivity extends BaseActivity {
             menuDrawerFeedback.setOnClickListener(v -> {
                 if (drawerLayoutManager != null) drawerLayoutManager.closeDrawer(GravityCompat.START);
                 startActivity(new Intent(this, XuLyPhanHoiActivity.class));
+            });
+        }
+        if (menuDrawerRentRequests != null) {
+            menuDrawerRentRequests.setOnClickListener(v -> {
+                if (drawerLayoutManager != null) drawerLayoutManager.closeDrawer(GravityCompat.START);
+                startActivity(new Intent(this, DuyetYeuCauThueActivity.class));
             });
         }
         if (menuDrawerSettings != null) {
@@ -334,6 +356,13 @@ public class ManagerDashboardActivity extends BaseActivity {
         if (cardMenuTenantAccounts != null) {
             cardMenuTenantAccounts.setOnClickListener(v -> {
                 Intent intent = new Intent(this, QuanLyTaiKhoanNguoiThueActivity.class);
+                startActivity(intent);
+            });
+        }
+
+        if (cardMenuRentRequests != null) {
+            cardMenuRentRequests.setOnClickListener(v -> {
+                Intent intent = new Intent(this, DuyetYeuCauThueActivity.class);
                 startActivity(intent);
             });
         }

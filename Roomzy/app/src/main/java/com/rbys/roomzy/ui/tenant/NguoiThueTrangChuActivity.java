@@ -30,7 +30,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
     private TextView tvWelcomeTenant, tvRoomInfo, tvRoomStatus;
     private TextView tvLandlordName, tvLandlordPhone;
     private MaterialButton btnCallLandlord, btnSmsLandlord;
-    private MaterialCardView cardLatestInvoice, cardRoomDetails, cardRecentFeedback, cardNewInvoiceNotification;
+    private MaterialCardView cardLatestInvoice, cardRoomDetails, cardRecentFeedback, cardNewInvoiceNotification, cardRegisterRoom;
     private View cardMenuTenantContract, cardMenuTenantInvoices, cardMenuSendFeedback, cardMenuTenantServices;
     private TextView tvPaymentHistoryLink;
     private BottomNavigationView bottomNavTenant;
@@ -105,6 +105,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
         cardRoomDetails = findViewById(R.id.cardRoomDetails);
         cardRecentFeedback = findViewById(R.id.cardRecentFeedback);
         cardNewInvoiceNotification = findViewById(R.id.cardNewInvoiceNotification);
+        cardRegisterRoom = findViewById(R.id.cardRegisterRoom);
 
         cardMenuTenantContract = findViewById(R.id.cardMenuTenantContract);
         cardMenuTenantInvoices = findViewById(R.id.cardMenuTenantInvoices);
@@ -170,6 +171,7 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
             // Chỉ dùng hợp đồng HIEU_LUC, không fallback sang hợp đồng đã thanh lý
 
             if (activeContract != null) {
+                if (cardRegisterRoom != null) cardRegisterRoom.setVisibility(View.GONE);
                 tvRoomInfo.setText(activeContract.getTenPhong());
                 if (cardRoomDetails != null) cardRoomDetails.setVisibility(View.VISIBLE);
 
@@ -212,11 +214,13 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
                 loadLatestInvoice(activeContract.getId());
             } else {
                 tvRoomInfo.setText("Hiện chưa có hợp đồng thuê phòng hiệu lực");
+                if (cardRegisterRoom != null) cardRegisterRoom.setVisibility(View.VISIBLE);
                 if (cardLatestInvoice != null) cardLatestInvoice.setVisibility(View.GONE);
                 if (cardRoomDetails != null) cardRoomDetails.setVisibility(View.GONE);
             }
         } else {
             tvRoomInfo.setText("Hồ sơ khách thuê đang được quản lý cập nhật");
+            if (cardRegisterRoom != null) cardRegisterRoom.setVisibility(View.GONE);
             if (cardLatestInvoice != null) cardLatestInvoice.setVisibility(View.GONE);
             if (cardRoomDetails != null) cardRoomDetails.setVisibility(View.GONE);
         }
@@ -463,6 +467,13 @@ public class NguoiThueTrangChuActivity extends BaseActivity {
         if (cardMenuTenantServices != null) {
             cardMenuTenantServices.setOnClickListener(v -> {
                 Intent intent = new Intent(this, NguoiThueDichVuActivity.class);
+                startActivity(intent);
+            });
+        }
+
+        if (cardRegisterRoom != null) {
+            cardRegisterRoom.setOnClickListener(v -> {
+                Intent intent = new Intent(this, DangKyThuePhongActivity.class);
                 startActivity(intent);
             });
         }
